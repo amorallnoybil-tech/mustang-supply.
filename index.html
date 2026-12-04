@@ -12,7 +12,6 @@
   --line:#303338;
   --text:#f1f1ed;
   --muted:#96999e;
-  --accent:#c9c9c2;
 }
 * { box-sizing:border-box; }
 body {
@@ -33,7 +32,7 @@ header {
   z-index:5;
 }
 .logo { font-weight:800; letter-spacing:3px; }
-header button, button {
+button {
   cursor:pointer;
   border:1px solid var(--line);
   background:var(--panel);
@@ -66,8 +65,16 @@ input, select {
   min-width:0;
 }
 #search { flex:1; min-width:180px; }
-.filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:25px; }
-.filters button.active { background:#deded6; color:#111; }
+.filters {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+.filters button.active {
+  background:#deded6;
+  color:#111;
+}
 .grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -88,7 +95,11 @@ input, select {
   letter-spacing:3px;
 }
 .info { padding:17px; }
-.brand { color:var(--muted); font-size:11px; letter-spacing:2px; }
+.brand {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+}
 .info h3 { font-size:16px; min-height:38px; }
 .price { margin:15px 0; font-weight:bold; }
 .product button { width:100%; }
@@ -147,7 +158,9 @@ footer {
 
 <header>
   <div class="logo">MUSTANG SUPPLY</div>
-  <button onclick="openCart()">CART (<span id="cartCount">0</span>)</button>
+  <button onclick="openCart()">
+    CART (<span id="cartCount">0</span>)
+  </button>
 </header>
 
 <section class="hero">
@@ -184,9 +197,14 @@ footer {
     <div class="price" id="detailPrice"></div>
     <label for="detailSize">Размер</label>
     <select id="detailSize">
-      <option>S</option><option>M</option><option>L</option><option>XL</option>
+      <option>S</option>
+      <option>M</option>
+      <option>L</option>
+      <option>XL</option>
     </select>
-    <button class="primary" onclick="addToCart()">ДОБАВИТЬ В КОРЗИНУ</button>
+    <button class="primary" onclick="addToCart()">
+      ДОБАВИТЬ В КОРЗИНУ
+    </button>
   </div>
 </div>
 
@@ -196,7 +214,9 @@ footer {
     <h2>YOUR CART</h2>
     <div id="cartItems"></div>
     <div class="total" id="cartTotal">Итого: 0 ₴</div>
-    <button class="primary" onclick="openCheckout()">ОФОРМИТЬ ЗАКАЗ</button>
+    <button class="primary" onclick="openCheckout()">
+      ОФОРМИТЬ ЗАКАЗ
+    </button>
   </div>
 </div>
 
@@ -204,17 +224,19 @@ footer {
   <div class="modal">
     <button class="close" onclick="closeModal('checkoutOverlay')">✕</button>
     <h2>CHECKOUT</h2>
-    <p class="muted">Тестовое оформление заказа</p>
-    <input id="buyerName" placeholder="Имя">
-    <input id="buyerPhone" placeholder="Телефон">
-    <input id="buyerCity" placeholder="Город">
-    <input id="buyerBranch" placeholder="Отделение Новой почты">
-    <button class="primary" onclick="placeOrder()">ПОДТВЕРДИТЬ ЗАКАЗ</button>
+    <p class="muted">
+      Демонстрационное оформление. Контактные данные не отправляются.
+    </p>
+    <button class="primary" onclick="placeOrder()">
+      ОТПРАВИТЬ ТЕСТОВЫЙ ЗАКАЗ
+    </button>
     <div id="notice"></div>
   </div>
 </div>
 
 <script>
+const MAKE_WEBHOOK_URL = "ВСТАВЬ_НОВЫЙ_URL_MAKE_СЮДА";
+
 const products = [
   {id:1,brand:"STONE ISLAND",name:"Ghost Overshirt",price:4200},
   {id:2,brand:"STONE ISLAND",name:"Cotton Sweatshirt",price:3800},
@@ -232,6 +254,7 @@ let cart = [];
 
 function render() {
   const q = document.getElementById("search").value.toLowerCase();
+
   const filtered = products.filter(p =>
     (selectedBrand === "ALL" || p.brand === selectedBrand) &&
     (p.name + " " + p.brand).toLowerCase().includes(q)
@@ -252,45 +275,57 @@ function render() {
 
 function setBrand(brand, button) {
   selectedBrand = brand;
-  document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+
   button.classList.add("active");
   render();
 }
 
 function showProduct(id) {
   selectedProduct = products.find(p => p.id === id);
+
   document.getElementById("detailBrand").textContent = selectedProduct.brand;
   document.getElementById("detailName").textContent = selectedProduct.name;
-  document.getElementById("detailPrice").textContent = selectedProduct.price.toLocaleString("uk-UA") + " ₴";
+  document.getElementById("detailPrice").textContent =
+    selectedProduct.price.toLocaleString("uk-UA") + " ₴";
+
   document.getElementById("productOverlay").style.display = "block";
 }
 
 function addToCart() {
   if (!selectedProduct) return;
+
   const size = document.getElementById("detailSize").value;
-  cart.push({...selectedProduct,size});
+  cart.push({...selectedProduct, size});
+
   updateCart();
   closeModal("productOverlay");
 }
 
 function updateCart() {
   document.getElementById("cartCount").textContent = cart.length;
+
   document.getElementById("cartItems").innerHTML = cart.length
     ? cart.map((p,i) => `
       <div class="cart-item">
         <b>${p.name}</b><br>
-        <span class="muted">${p.brand} · Размер ${p.size} · ${p.price} ₴</span><br>
+        <span class="muted">
+          ${p.brand} · Размер ${p.size} · ${p.price} ₴
+        </span><br>
         <button onclick="removeItem(${i})">Удалить</button>
       </div>
     `).join("")
     : '<p class="muted">Корзина пуста</p>';
 
-  const total = cart.reduce((s,p) => s + p.price,0);
-  document.getElementById("cartTotal").textContent = "Итого: " + total.toLocaleString("uk-UA") + " ₴";
+  const total = cart.reduce((s,p) => s + p.price, 0);
+
+  document.getElementById("cartTotal").textContent =
+    "Итого: " + total.toLocaleString("uk-UA") + " ₴";
 }
 
 function removeItem(index) {
-  cart.splice(index,1);
+  cart.splice(index, 1);
   updateCart();
 }
 
@@ -304,6 +339,7 @@ function openCheckout() {
     alert("Корзина пуста");
     return;
   }
+
   closeModal("cartOverlay");
   document.getElementById("checkoutOverlay").style.display = "block";
 }
@@ -312,87 +348,58 @@ function closeModal(id) {
   document.getElementById(id).style.display = "none";
 }
 
-
-function placeOrder(){
-  if(cart.length===0){
+async function placeOrder() {
+  if (!cart.length) {
     alert("Корзина пуста");
     return;
   }
 
-  const name=document.getElementById("buyerName").value.trim();
-  const phone=document.getElementById("buyerPhone").value.trim();
-  const city=document.getElementById("buyerCity").value.trim();
-  const branch=document.getElementById("buyerBranch").value.trim();
-
-  if(!name||!phone||!city||!branch){
-    alert("Заполни все поля");
+  if (!MAKE_WEBHOOK_URL.startsWith("https://hook.")) {
+    document.getElementById("notice").textContent =
+      "Сначала укажи новый адрес Make Webhook в коде.";
     return;
   }
 
-  const total=cart.reduce((s,p)=>s+p.price,0);
-
-  const order={
-    items:cart.map(p=>({
-      name:p.name,
-      brand:p.brand,
-      size:p.size,
-      price:p.price
+  const order = {
+    order_type: "TEST",
+    items: cart.map(p => ({
+      name: p.name,
+      brand: p.brand,
+      size: p.size,
+      price: p.price
     })),
-    total,
-    name,
-    phone,
-    city,
-    branch
+    total: cart.reduce((s,p) => s + p.price, 0)
   };
 
-  fetch("https://hook.eu1.make.com/9d7nf1on08dntjg7o46hv06omf6626hk",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(order)
-  })
-  .then(response=>{
-    if(!response.ok) throw new Error("Ошибка отправки");
-    document.getElementById("notice").textContent=
-      "Тестовый заказ отправлен!";
-    cart=[];
-    updateCart();
-  })
-  .catch(error=>{
-    document.getElementById("notice").textContent=
-      "Не удалось отправить заказ. Проверь Webhook.";
-  });
-}
-  
-  }
-
-  const name = document.getElementById("buyerName").value.trim();
-  const phone = document.getElementById("buyerPhone").value.trim();
-  const city = document.getElementById("buyerCity").value.trim();
-  const branch = document.getElementById("buyerBranch").value.trim();
-
-  if (!name || !phone || !city || !branch) {
-    alert("Заполни все поля");
-    return;
-  }
-
-  const items = cart.map(p => p.name + " (" + p.size + ")").join(", ");
-  const total = cart.reduce((s,p) => s + p.price,0);
+  const formData = new URLSearchParams();
+  formData.append("order", JSON.stringify(order));
 
   document.getElementById("notice").textContent =
-    "Тестовый заказ сформирован: " + items +
-    ". Сумма: " + total.toLocaleString("uk-UA") +
-    " ₴. Данные никуда не отправлены.";
+    "Отправляем тестовый заказ...";
 
-  console.log("DEMO ORDER", {
-    items, total, name, phone, city, branch
-  });
+  try {
+    await fetch(MAKE_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData
+    });
 
-  cart = [];
-  updateCart();
+    document.getElementById("notice").textContent =
+      "Запрос отправлен. Проверь Make и Telegram.";
+
+    cart = [];
+    updateCart();
+
+  } catch (error) {
+    document.getElementById("notice").textContent =
+      "Ошибка отправки. Проверь адрес Webhook и подключение.";
+  }
 }
 
 render();
 updateCart();
 </script>
+
 </body>
-</html>
+  </html>
+  
