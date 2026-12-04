@@ -8,42 +8,44 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101112;color:#eee;font-family:Arial,sans-serif}
-header{height:80px;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292a2c}
+header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292a2c}
 .logo{font-size:19px;font-weight:bold;letter-spacing:2px}
 .logo small{display:block;font-size:9px;color:#888;letter-spacing:4px;margin-top:5px}
 button{cursor:pointer}
 .cart{background:#eee;color:#111;border:0;padding:12px 17px}
-main{max-width:1100px;margin:auto;padding:35px 18px}
+main{max-width:1100px;margin:auto;padding:30px 18px}
 .eyebrow{font-size:10px;color:#999;letter-spacing:3px}
-h1{font-size:30px;letter-spacing:2px;margin:12px 0}
+h1{font-size:30px;letter-spacing:2px}
 .filters{display:flex;gap:8px;overflow:auto;margin:25px 0}
 .filters button{white-space:nowrap;background:#1d1e20;color:#aaa;border:1px solid #333;padding:11px 14px;font-size:10px}
 .filters button.active{background:#eee;color:#111}
-input{width:100%;padding:14px;background:#1b1c1e;color:white;border:1px solid #333;margin-bottom:22px}
+input{width:100%;padding:14px;background:#1b1c1e;color:white;border:1px solid #333;margin:7px 0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.product{background:#1b1c1e;padding:9px;min-width:0}
+.product{background:#1b1c1e;padding:9px}
 .photo{height:190px;background:linear-gradient(145deg,#303236,#171819);display:flex;align-items:center;justify-content:center;color:#858585;font-size:10px;letter-spacing:2px;text-align:center}
 .brand{font-size:9px;color:#999;letter-spacing:2px;margin-top:14px}
 .name{font-size:14px;margin:8px 0}
 .price{font-size:15px;font-weight:bold}
 .product button{width:100%;padding:12px;margin-top:13px;border:0;background:#eee;color:#111;font-size:10px;letter-spacing:1px}
+.panel{background:#1b1c1e;padding:20px;margin:22px 0}
+.panel h2{font-size:20px;letter-spacing:2px}
+.action{width:100%;padding:14px;background:#eee;color:#111;border:0;margin-top:12px}
+#cartPanel{display:none}
 #modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;overflow:auto;padding:25px 15px}
 .modal-box{max-width:430px;margin:25px auto;background:#1b1c1e;padding:20px}
-.modal-photo{height:260px;background:linear-gradient(145deg,#303236,#171819);display:grid;place-items:center;color:#888;font-size:11px}
+.modal-photo{height:230px;background:linear-gradient(145deg,#303236,#171819);display:grid;place-items:center;color:#888}
 .sizes{display:flex;gap:8px;margin:15px 0}
 .sizes button{flex:1;background:#292a2c;color:#eee;border:1px solid #444;padding:12px}
 .sizes button.active{background:#eee;color:#111}
 .modal-actions{display:flex;gap:8px}
 .modal-actions button{flex:1;padding:13px;border:0}
-.add{background:#eee;color:#111}
 .close{background:#333;color:white}
-#cartPanel{display:none;background:#1b1c1e;padding:20px;margin-top:20px}
-#cartPanel button{padding:8px}
 footer{text-align:center;padding:35px;color:#777;font-size:10px;letter-spacing:2px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}.photo{height:260px}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">MUSTANG SUPPLY<small>WEAR THE FREEDOM</small></div>
 <button class="cart" onclick="toggleCart()">CART (<span id="count">0</span>)</button>
@@ -65,11 +67,22 @@ footer{text-align:center;padding:35px;color:#777;font-size:10px;letter-spacing:2
 <input id="search" placeholder="Search products..." oninput="render()">
 <div class="grid" id="products"></div>
 
-<div id="cartPanel">
-<h3>YOUR CART</h3>
+<div class="panel" id="cartPanel">
+<h2>YOUR CART</h2>
 <div id="cartItems">Корзина пуста</div>
 <p id="total">Итого: 0 ₴</p>
 <button onclick="clearCart()">Очистить корзину</button>
+</div>
+
+<div class="panel" id="checkout">
+<h2>CHECKOUT</h2>
+<p class="eyebrow">DELIVERY INFORMATION</p>
+<input id="buyerName" placeholder="Ваше имя">
+<input id="buyerPhone" placeholder="Номер телефона" type="tel">
+<input id="buyerCity" placeholder="Город">
+<input id="buyerBranch" placeholder="Отделение Новой почты">
+<button class="action" onclick="placeOrder()">PLACE ORDER</button>
+<p id="orderMessage"></p>
 </div>
 </main>
 
@@ -87,7 +100,7 @@ footer{text-align:center;padding:35px;color:#777;font-size:10px;letter-spacing:2
 <button onclick="chooseSize('XL',this)">XL</button>
 </div>
 <div class="modal-actions">
-<button class="add" onclick="addSelected()">ADD TO CART</button>
+<button class="action" onclick="addSelected()">ADD TO CART</button>
 <button class="close" onclick="closeModal()">CLOSE</button>
 </div>
 </div>
@@ -105,7 +118,10 @@ const products=[
 {brand:"NIKE",name:"Sports Jacket",price:3500}
 ];
 
-let selected="ALL",cart=[],current=null,currentSize="";
+let selected="ALL";
+let cart=[];
+let current=null;
+let currentSize="";
 
 function render(){
 const q=document.getElementById("search").value.toLowerCase();
@@ -164,11 +180,43 @@ cart.map((p,i)=>`${p.name} (${p.size}) — ${p.price} ₴ <button onclick="remov
 document.getElementById("total").textContent="Итого: "+cart.reduce((s,p)=>s+p.price,0).toLocaleString("uk-UA")+" ₴";
 }
 
-function removeItem(i){cart.splice(i,1);updateCart()}
-function clearCart(){cart=[];updateCart()}
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function clearCart(){
+cart=[];
+updateCart();
+}
+
 function toggleCart(){
 const p=document.getElementById("cartPanel");
 p.style.display=p.style.display==="block"?"none":"block";
+}
+
+function placeOrder(){
+if(cart.length===0){
+alert("Корзина пуста");
+return;
+}
+
+const name=document.getElementById("buyerName").value.trim();
+const phone=document.getElementById("buyerPhone").value.trim();
+const city=document.getElementById("buyerCity").value.trim();
+const branch=document.getElementById("buyerBranch").value.trim();
+
+if(!name||!phone||!city||!branch){
+alert("Заполни все поля");
+return;
+}
+
+const items=cart.map(p=>p.name+" ("+p.size+")").join(", ");
+const total=cart.reduce((s,p)=>s+p.price,0);
+
+document.getElementById("orderMessage").textContent=
+"Демонстрационный заказ сформирован: "+items+
+". Сумма: "+total+" ₴. Данные никуда не отправлены.";
 }
 
 render();
