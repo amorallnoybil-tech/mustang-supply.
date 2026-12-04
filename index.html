@@ -312,10 +312,57 @@ function closeModal(id) {
   document.getElementById(id).style.display = "none";
 }
 
-function placeOrder() {
-  if (cart.length === 0) {
+
+function placeOrder(){
+  if(cart.length===0){
     alert("Корзина пуста");
     return;
+  }
+
+  const name=document.getElementById("buyerName").value.trim();
+  const phone=document.getElementById("buyerPhone").value.trim();
+  const city=document.getElementById("buyerCity").value.trim();
+  const branch=document.getElementById("buyerBranch").value.trim();
+
+  if(!name||!phone||!city||!branch){
+    alert("Заполни все поля");
+    return;
+  }
+
+  const total=cart.reduce((s,p)=>s+p.price,0);
+
+  const order={
+    items:cart.map(p=>({
+      name:p.name,
+      brand:p.brand,
+      size:p.size,
+      price:p.price
+    })),
+    total,
+    name,
+    phone,
+    city,
+    branch
+  };
+
+  fetch("https://hook.eu1.make.com/9d7nf1on08dntjg7o46hv06omf6626hk",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(order)
+  })
+  .then(response=>{
+    if(!response.ok) throw new Error("Ошибка отправки");
+    document.getElementById("notice").textContent=
+      "Тестовый заказ отправлен!";
+    cart=[];
+    updateCart();
+  })
+  .catch(error=>{
+    document.getElementById("notice").textContent=
+      "Не удалось отправить заказ. Проверь Webhook.";
+  });
+}
+  
   }
 
   const name = document.getElementById("buyerName").value.trim();
