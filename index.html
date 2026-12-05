@@ -182,8 +182,8 @@ footer{
   </div>
 </div>
 
-<script>
-const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/9d7nf1on08dntjg7o46hv06omf6626hk";
+const TELEGRAM_BOT_TOKEN = "9156405072:AAGOMyLQhPjgbnUZHRkdtKEsZM73Fk6_XKo";
+const TELEGRAM_CHAT_ID = "8181511778";
 
 const products = [
   {id:1,name:"Ghost Overshirt",brand:"STONE ISLAND",price:4200},
@@ -288,6 +288,58 @@ function outsideClose(event){
 }
 
 async function placeOrder(){
+  if(!cart.length) return;
+
+  const button = document.getElementById("checkout");
+  const status = document.getElementById("status");
+  button.disabled = true;
+  button.textContent = "ОТПРАВКА...";
+
+  const total = cart.reduce((sum, p) => sum + p.price, 0);
+
+  const lines = cart.map((p, i) =>
+    `${i+1}. ${p.name}\n` +
+    `Бренд: ${p.brand}\n` +
+    `Размер: ${p.size}\n` +
+    `Цена: ${p.price} ₴`
+  );
+
+  const orderText =
+    "🛍 MUSTANG SUPPLY\n" +
+    "НОВЫЙ ТЕСТОВЫЙ ЗАКАЗ\n\n" +
+    lines.join("\n\n") +
+    "\n\nИтого: " + total + " ₴" +
+    "\nСтатус: ТЕСТ";
+
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: orderText
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.ok) {
+      status.textContent = "✅ Заказ успешно отправлен в Telegram!";
+      cart = [];
+      updateCart();
+    } else {
+      status.textContent = "Ошибка Telegram: " + (data.description || "неизвестная ошибка");
+    }
+  } catch (error) {
+    status.textContent = "Не удалось отправить заказ. Проверь интернет или настройки бота.";
+    console.error(error);
+  } finally {
+    button.disabled = cart.length === 0;
+    button.textContent = "ОФОРМИТЬ ТЕСТОВЫЙ ЗАКАЗ";
+  }
+}
   if(!cart.length) return;
 
   if(!MAKE_WEBHOOK_URL.startsWith("https://")){
