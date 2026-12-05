@@ -128,6 +128,10 @@ footer{border-top:1px solid #292929;padding:28px 5.5%;display:flex;justify-conte
     <div class="drawerhead"><h2>ВАША КОРЗИНА</h2><button class="close" onclick="closeCart()" aria-label="Закрыть">×</button></div>
     <div id="cartItems"></div>
     <div class="total"><span>ИТОГО</span><strong id="total">0 ₴</strong></div>
+    <div class="customer-fields">
+  <input type="text" id="customerName" placeholder="Ваше имя">
+  <input type="text" id="customerContact" placeholder="Телефон или Telegram">
+    </div>
     <button class="checkout" id="checkout" onclick="placeOrder()" disabled>ОФОРМИТЬ ЗАКАЗ</button>
     <div class="status" id="status">Корзина работает. Подключение защищённой отправки заказов в Telegram добавим отдельно.</div>
   </aside>
@@ -203,6 +207,19 @@ async function placeOrder() {
   const status = document.getElementById("status");
   const checkout = document.getElementById("checkout");
 
+  const customerName = document.getElementById("customerName").value.trim();
+  const customerContact = document.getElementById("customerContact").value.trim();
+
+  if (!customerName || !customerContact) {
+    status.textContent = "Заполни имя и контакт!";
+    return;
+  }
+
+  if (!cart.length) {
+    status.textContent = "Корзина пуста!";
+    return;
+  }
+
   checkout.disabled = true;
   status.textContent = "Отправляем заказ...";
 
@@ -215,6 +232,8 @@ async function placeOrder() {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
+          customerName,
+          customerContact,
           items: cart.map(item => ({
             name: item.name,
             brand: item.brand,
@@ -229,7 +248,7 @@ async function placeOrder() {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error("Не удалось отправить заказ");
+      throw new Error("Ошибка отправки");
     }
 
     status.textContent = "Заказ успешно отправлен в Telegram!";
