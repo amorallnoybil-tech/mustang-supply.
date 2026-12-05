@@ -4,402 +4,348 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUSTANG SUPPLY — WEAR THE FREEDOM</title>
+<title>MUSTANG SUPPLY</title>
 <style>
 :root {
-  --bg:#101112;
-  --panel:#191b1e;
-  --line:#303338;
-  --text:#f1f1ed;
-  --muted:#96999e;
+  --bg:#101010;
+  --panel:#191919;
+  --line:#303030;
+  --text:#f2f0eb;
+  --muted:#999;
+  --accent:#c8c2b5;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
-header {
-  padding:22px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:5;
+  background:rgba(16,16,16,.96);
   border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  background:#101112ee;
-  z-index:5;
+  padding:18px 6%;
+  display:flex;align-items:center;justify-content:space-between;
 }
-.logo { font-weight:800; letter-spacing:3px; }
-button {
-  cursor:pointer;
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:var(--text);
-  padding:12px 16px;
+.logo{font-size:21px;letter-spacing:4px;font-weight:700}
+.logo span{color:var(--accent)}
+.header-right{display:flex;align-items:center;gap:18px}
+.cart-button{
+  border:1px solid var(--line);background:transparent;
+  color:var(--text);padding:11px 16px;
 }
-.hero {
-  padding:75px 6% 55px;
-  border-bottom:1px solid var(--line);
-}
-.hero small { color:var(--muted); letter-spacing:4px; }
-.hero h1 {
-  font-size:clamp(38px,8vw,82px);
-  margin:18px 0;
-  letter-spacing:5px;
-}
-.hero p { color:var(--muted); letter-spacing:3px; }
-main { padding:35px 6%; }
-.toolbar {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:25px;
-}
-input, select {
-  background:var(--panel);
-  color:var(--text);
-  border:1px solid var(--line);
-  padding:13px;
-  min-width:0;
-}
-#search { flex:1; min-width:180px; }
-.filters {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
-.filters button.active {
-  background:#deded6;
-  color:#111;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-.product {
-  background:var(--panel);
-  border:1px solid var(--line);
-  overflow:hidden;
-}
-.photo {
-  height:230px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(145deg,#292c30,#17191b);
-  color:#858990;
-  letter-spacing:3px;
-}
-.info { padding:17px; }
-.brand {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:2px;
-}
-.info h3 { font-size:16px; min-height:38px; }
-.price { margin:15px 0; font-weight:bold; }
-.product button { width:100%; }
-footer {
-  border-top:1px solid var(--line);
-  padding:30px 6%;
-  color:var(--muted);
-  text-align:center;
-  letter-spacing:2px;
-  font-size:12px;
-}
-.overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:10;
-  overflow:auto;
-  padding:20px;
-}
-.modal {
-  max-width:550px;
-  margin:35px auto;
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:24px;
-}
-.modal h2 { letter-spacing:2px; }
-.modal input, .modal select {
-  display:block;
-  width:100%;
-  margin:10px 0;
-}
-.modal .close {
-  float:right;
-  background:transparent;
-}
-.cart-item {
-  padding:12px 0;
+.hero{
+  padding:90px 7% 75px;
+  min-height:330px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(110deg,#242424,#111 65%);
   border-bottom:1px solid var(--line);
 }
-.muted { color:var(--muted); font-size:13px; }
-.total { font-size:20px; margin:20px 0; }
-.primary {
-  background:#deded6;
-  color:#111;
-  border:0;
-  width:100%;
-  font-weight:bold;
-  padding:15px;
+.eyebrow{color:var(--muted);letter-spacing:4px;font-size:11px}
+.hero h1{font-size:clamp(38px,7vw,76px);margin:20px 0 10px;letter-spacing:5px}
+.hero p{color:var(--muted);letter-spacing:2px;font-size:12px}
+main{max-width:1250px;margin:auto;padding:45px 6%}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
 }
-#notice { color:#c8c8bd; margin-top:15px; }
+h2{font-size:22px;letter-spacing:2px}
+.search{
+  background:#171717;border:1px solid var(--line);
+  padding:12px;color:white;width:min(100%,260px);
+}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 30px}
+.filter{
+  background:transparent;border:1px solid var(--line);
+  color:var(--muted);padding:10px 14px;font-size:11px;
+}
+.filter.active{background:var(--text);color:#111}
+.products{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.product{background:var(--panel);border:1px solid var(--line);min-width:0}
+.product-art{
+  height:210px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#303030,#171717);
+  color:#777;font-size:12px;letter-spacing:3px;
+}
+.product-info{padding:16px}
+.brand{font-size:10px;color:var(--muted);letter-spacing:2px}
+.product h3{font-size:14px;margin:9px 0}
+.price{font-size:14px;margin:12px 0;color:var(--accent)}
+.product select{
+  width:100%;background:#111;border:1px solid var(--line);
+  color:white;padding:10px;margin-bottom:10px;
+}
+.add{
+  width:100%;background:var(--text);color:#111;
+  border:0;padding:12px;font-size:11px;letter-spacing:1px;
+}
+.add:hover{background:#d1c9b9}
+.empty{color:var(--muted);padding:40px 0}
+footer{
+  border-top:1px solid var(--line);padding:30px 6%;
+  color:var(--muted);font-size:11px;letter-spacing:2px;
+}
+.overlay{
+  display:none;position:fixed;inset:0;background:#000b;
+  z-index:10;justify-content:flex-end;
+}
+.overlay.open{display:flex}
+.drawer{
+  width:min(100%,480px);height:100%;overflow:auto;
+  background:#171717;padding:25px;
+}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.close{
+  background:none;border:0;color:white;font-size:25px;
+}
+.cart-item{
+  display:flex;justify-content:space-between;gap:12px;
+  border-bottom:1px solid var(--line);padding:17px 0;
+}
+.cart-item small{display:block;color:var(--muted);margin-top:7px}
+.remove{background:none;border:0;color:#aaa}
+.total{
+  display:flex;justify-content:space-between;
+  border-top:1px solid var(--line);padding:20px 0;
+  font-size:17px;
+}
+.checkout{
+  width:100%;padding:15px;background:var(--text);
+  color:#111;border:0;letter-spacing:2px;
+}
+.status{font-size:12px;line-height:1.6;color:var(--muted);margin-top:14px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){
+  header{padding:15px 4%}
+  .logo{font-size:17px;letter-spacing:2px}
+  .hero{padding:65px 6%}
+  main{padding:30px 4%}
+  .products{gap:10px}
+  .product-art{height:155px}
+  .product-info{padding:11px}
+  .product h3{font-size:12px}
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">MUSTANG SUPPLY</div>
-  <button onclick="openCart()">
-    CART (<span id="cartCount">0</span>)
-  </button>
+  <div class="logo">MUSTANG <span>SUPPLY</span></div>
+  <div class="header-right">
+    <button class="cart-button" onclick="openCart()">
+      КОРЗИНА (<span id="cartCount">0</span>)
+    </button>
+  </div>
 </header>
 
 <section class="hero">
-  <small>QUIET POWER</small>
-  <h1>MUSTANG<br>SUPPLY</h1>
+  <div class="eyebrow">MEN'S FASHION STORE</div>
+  <h1>MUSTANG SUPPLY</h1>
   <p>WEAR THE FREEDOM.</p>
 </section>
 
 <main>
-  <div class="toolbar">
-    <input id="search" placeholder="Поиск товара..." oninput="render()">
+  <div class="section-head">
+    <h2>КАТАЛОГ</h2>
+    <input class="search" id="search" placeholder="Поиск товара..." oninput="render()">
   </div>
 
-  <div class="filters" id="filters">
-    <button class="active" onclick="setBrand('ALL',this)">ALL</button>
-    <button onclick="setBrand('STONE ISLAND',this)">STONE ISLAND</button>
-    <button onclick="setBrand('MAISON MARGIELA',this)">MAISON MARGIELA</button>
-    <button onclick="setBrand('NIKE',this)">NIKE</button>
-    <button onclick="setBrand('POLO RALPH LAUREN',this)">POLO RALPH LAUREN</button>
-  </div>
-
-  <div class="grid" id="products"></div>
+  <div class="filters" id="filters"></div>
+  <div class="products" id="products"></div>
 </main>
 
 <footer>
   MUSTANG SUPPLY — WEAR THE FREEDOM
+  <p>ДЕМОНСТРАЦИОННЫЙ МАГАЗИН · TEST MODE</p>
 </footer>
 
-<div class="overlay" id="productOverlay">
-  <div class="modal">
-    <button class="close" onclick="closeModal('productOverlay')">✕</button>
-    <div class="brand" id="detailBrand"></div>
-    <h2 id="detailName"></h2>
-    <div class="price" id="detailPrice"></div>
-    <label for="detailSize">Размер</label>
-    <select id="detailSize">
-      <option>S</option>
-      <option>M</option>
-      <option>L</option>
-      <option>XL</option>
-    </select>
-    <button class="primary" onclick="addToCart()">
-      ДОБАВИТЬ В КОРЗИНУ
-    </button>
-  </div>
-</div>
-
-<div class="overlay" id="cartOverlay">
-  <div class="modal">
-    <button class="close" onclick="closeModal('cartOverlay')">✕</button>
-    <h2>YOUR CART</h2>
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2>ВАША КОРЗИНА</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
     <div id="cartItems"></div>
-    <div class="total" id="cartTotal">Итого: 0 ₴</div>
-    <button class="primary" onclick="openCheckout()">
-      ОФОРМИТЬ ЗАКАЗ
+    <div class="total">
+      <span>ИТОГО</span>
+      <strong id="total">0 ₴</strong>
+    </div>
+    <button class="checkout" id="checkout" onclick="placeOrder()">
+      ОФОРМИТЬ ТЕСТОВЫЙ ЗАКАЗ
     </button>
-  </div>
-</div>
-
-<div class="overlay" id="checkoutOverlay">
-  <div class="modal">
-    <button class="close" onclick="closeModal('checkoutOverlay')">✕</button>
-    <h2>CHECKOUT</h2>
-    <p class="muted">
-      Демонстрационное оформление. Контактные данные не отправляются.
-    </p>
-    <button class="primary" onclick="placeOrder()">
-      ОТПРАВИТЬ ТЕСТОВЫЙ ЗАКАЗ
-    </button>
-    <div id="notice"></div>
+    <div class="status" id="status">
+      Это демонстрационный заказ. Оплата не производится.
+    </div>
   </div>
 </div>
 
 <script>
-const MAKE_WEBHOOK_URL = "https://https://hook.eu1.make.com/9d7nf1on08dntjg7o46hv06omf6626hk";
+const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/9d7nf1on08dntjg7o46hv06omf6626hk";
 
 const products = [
-  {id:1,brand:"STONE ISLAND",name:"Ghost Overshirt",price:4200},
-  {id:2,brand:"STONE ISLAND",name:"Cotton Sweatshirt",price:3800},
-  {id:3,brand:"MAISON MARGIELA",name:"Replica Sneakers",price:5100},
-  {id:4,brand:"MAISON MARGIELA",name:"Logo Hoodie",price:4600},
-  {id:5,brand:"NIKE",name:"Tech Fleece",price:2900},
-  {id:6,brand:"NIKE",name:"Air Max",price:3400},
-  {id:7,brand:"POLO RALPH LAUREN",name:"Classic Hoodie",price:3200},
-  {id:8,brand:"POLO RALPH LAUREN",name:"Cotton Polo",price:2100}
+  {id:1,name:"Ghost Overshirt",brand:"STONE ISLAND",price:4200},
+  {id:2,name:"Cotton Sweatshirt",brand:"STONE ISLAND",price:3800},
+  {id:3,name:"Replica Sneakers",brand:"MAISON MARGIELA",price:5100},
+  {id:4,name:"Logo Hoodie",brand:"MAISON MARGIELA",price:4600},
+  {id:5,name:"Tech Fleece",brand:"NIKE",price:2900},
+  {id:6,name:"Air Max",brand:"NIKE",price:3400},
+  {id:7,name:"Classic Hoodie",brand:"POLO RALPH LAUREN",price:3200},
+  {id:8,name:"Cotton Polo",brand:"POLO RALPH LAUREN",price:2100}
 ];
 
-let selectedBrand = "ALL";
-let selectedProduct = null;
 let cart = [];
+let selectedBrand = "ALL";
 
-function render() {
-  const q = document.getElementById("search").value.toLowerCase();
+const brands = [
+  "ALL","STONE ISLAND","MAISON MARGIELA","NIKE","POLO RALPH LAUREN"
+];
 
-  const filtered = products.filter(p =>
-    (selectedBrand === "ALL" || p.brand === selectedBrand) &&
-    (p.name + " " + p.brand).toLowerCase().includes(q)
-  );
-
-  document.getElementById("products").innerHTML = filtered.map(p => `
-    <article class="product">
-      <div class="photo">MUSTANG SUPPLY</div>
-      <div class="info">
-        <div class="brand">${p.brand}</div>
-        <h3>${p.name}</h3>
-        <div class="price">${p.price.toLocaleString("uk-UA")} ₴</div>
-        <button onclick="showProduct(${p.id})">ПОДРОБНЕЕ</button>
-      </div>
-    </article>
-  `).join("");
+function renderFilters(){
+  document.getElementById("filters").innerHTML = brands.map(b =>
+    `<button class="filter ${selectedBrand===b?"active":""}"
+    onclick="setBrand('${b}')">${b==="ALL"?"ВСЕ":b}</button>`
+  ).join("");
 }
 
-function setBrand(brand, button) {
-  selectedBrand = brand;
-  document.querySelectorAll(".filters button")
-    .forEach(b => b.classList.remove("active"));
-
-  button.classList.add("active");
+function setBrand(brand){
+  selectedBrand=brand;
+  renderFilters();
   render();
 }
 
-function showProduct(id) {
-  selectedProduct = products.find(p => p.id === id);
+function render(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const list=products.filter(p =>
+    (selectedBrand==="ALL"||p.brand===selectedBrand) &&
+    (p.name+" "+p.brand).toLowerCase().includes(q)
+  );
 
-  document.getElementById("detailBrand").textContent = selectedProduct.brand;
-  document.getElementById("detailName").textContent = selectedProduct.name;
-  document.getElementById("detailPrice").textContent =
-    selectedProduct.price.toLocaleString("uk-UA") + " ₴";
-
-  document.getElementById("productOverlay").style.display = "block";
+  document.getElementById("products").innerHTML=list.map(p=>`
+    <article class="product">
+      <div class="product-art">${p.brand}</div>
+      <div class="product-info">
+        <div class="brand">${p.brand}</div>
+        <h3>${p.name}</h3>
+        <div class="price">${p.price.toLocaleString("ru-RU")} ₴</div>
+        <select id="size-${p.id}">
+          <option value="S">Размер S</option>
+          <option value="M" selected>Размер M</option>
+          <option value="L">Размер L</option>
+          <option value="XL">Размер XL</option>
+        </select>
+        <button class="add" onclick="addToCart(${p.id})">
+          ДОБАВИТЬ В КОРЗИНУ
+        </button>
+      </div>
+    </article>
+  `).join("") || '<div class="empty">Товары не найдены.</div>';
 }
 
-function addToCart() {
-  if (!selectedProduct) return;
-
-  const size = document.getElementById("detailSize").value;
-  cart.push({...selectedProduct, size});
-
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const size=document.getElementById("size-"+id).value;
+  cart.push({...p,size,cartId:Date.now()+Math.random()});
   updateCart();
-  closeModal("productOverlay");
 }
 
-function updateCart() {
-  document.getElementById("cartCount").textContent = cart.length;
+function removeItem(cartId){
+  cart=cart.filter(p=>p.cartId!==cartId);
+  updateCart();
+}
 
-  document.getElementById("cartItems").innerHTML = cart.length
-    ? cart.map((p,i) => `
+function updateCart(){
+  document.getElementById("cartCount").textContent=cart.length;
+  document.getElementById("cartItems").innerHTML=cart.length
+    ? cart.map(p=>`
       <div class="cart-item">
-        <b>${p.name}</b><br>
-        <span class="muted">
-          ${p.brand} · Размер ${p.size} · ${p.price} ₴
-        </span><br>
-        <button onclick="removeItem(${i})">Удалить</button>
+        <div>
+          <strong>${p.name}</strong>
+          <small>${p.brand} · Размер ${p.size}</small>
+          <small>${p.price.toLocaleString("ru-RU")} ₴</small>
+        </div>
+        <button class="remove" onclick="removeItem(${p.cartId})">Убрать</button>
       </div>
     `).join("")
-    : '<p class="muted">Корзина пуста</p>';
+    : '<p class="empty">Корзина пока пуста.</p>';
 
-  const total = cart.reduce((s,p) => s + p.price, 0);
-
-  document.getElementById("cartTotal").textContent =
-    "Итого: " + total.toLocaleString("uk-UA") + " ₴";
+  const total=cart.reduce((sum,p)=>sum+p.price,0);
+  document.getElementById("total").textContent=
+    total.toLocaleString("ru-RU")+" ₴";
+  document.getElementById("checkout").disabled=cart.length===0;
 }
 
-function removeItem(index) {
-  cart.splice(index, 1);
-  updateCart();
+function openCart(){
+  document.getElementById("overlay").classList.add("open");
+}
+function closeCart(){
+  document.getElementById("overlay").classList.remove("open");
+}
+function outsideClose(event){
+  if(event.target.id==="overlay") closeCart();
 }
 
-function openCart() {
-  updateCart();
-  document.getElementById("cartOverlay").style.display = "block";
-}
+async function placeOrder(){
+  if(!cart.length) return;
 
-function openCheckout() {
-  if (!cart.length) {
-    alert("Корзина пуста");
+  if(!MAKE_WEBHOOK_URL.startsWith("https://")){
+    document.getElementById("status").textContent=
+      "Сначала укажи адрес Custom Webhook в коде.";
     return;
   }
 
-  closeModal("cartOverlay");
-  document.getElementById("checkoutOverlay").style.display = "block";
-}
+  const button=document.getElementById("checkout");
+  const status=document.getElementById("status");
+  button.disabled=true;
+  button.textContent="ОТПРАВКА...";
 
-function closeModal(id) {
-  document.getElementById(id).style.display = "none";
-}
+  const total=cart.reduce((sum,p)=>sum+p.price,0);
 
-async function placeOrder() {
-  if (!cart.length) {
-    alert("Корзина пуста");
-    return;
-  }
+  const lines=cart.map((p,i)=>
+    `${i+1}. ${p.name}\n`+
+    `Бренд: ${p.brand}\n`+
+    `Размер: ${p.size}\n`+
+    `Цена: ${p.price} ₴`
+  );
 
-  if (!MAKE_WEBHOOK_URL.startsWith("https://hook.")) {
-    document.getElementById("notice").textContent =
-      "Сначала укажи новый адрес Make Webhook в коде.";
-    return;
-  }
+  const orderText=
+    "🛍 MUSTANG SUPPLY\n"+
+    "НОВЫЙ ТЕСТОВЫЙ ЗАКАЗ\n\n"+
+    lines.join("\n\n")+
+    "\n\nИтого: "+total+" ₴"+
+    "\nСтатус: ТЕСТ";
 
-  const order = {
-    order_type: "TEST",
-    items: cart.map(p => ({
-      name: p.name,
-      brand: p.brand,
-      size: p.size,
-      price: p.price
-    })),
-    total: cart.reduce((s,p) => s + p.price, 0)
-  };
+  const formData=new URLSearchParams();
+  formData.append("order_text",orderText);
+  formData.append("total",String(total));
+  formData.append("order_type","TEST");
 
-  const formData = new URLSearchParams();
-  formData.append("order", JSON.stringify(order));
-
-  document.getElementById("notice").textContent =
-    "Отправляем тестовый заказ...";
-
-  try {
-    await fetch(MAKE_WEBHOOK_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formData
+  try{
+    await fetch(MAKE_WEBHOOK_URL,{
+      method:"POST",
+      mode:"no-cors",
+      body:formData
     });
 
-    document.getElementById("notice").textContent =
-      "Запрос отправлен. Проверь Make и Telegram.";
-
-    cart = [];
+    status.textContent=
+      "Запрос отправлен. Проверь Make и Telegram. Браузер не может подтвердить получение запроса.";
+    cart=[];
     updateCart();
-
-  } catch (error) {
-    document.getElementById("notice").textContent =
-      "Ошибка отправки. Проверь адрес Webhook и подключение.";
+  }catch(error){
+    status.textContent=
+      "Не удалось отправить запрос. Проверь соединение и настройки вебхука.";
+  }finally{
+    button.disabled=cart.length===0;
+    button.textContent="ОФОРМИТЬ ТЕСТОВЫЙ ЗАКАЗ";
   }
 }
 
+renderFilters();
 render();
 updateCart();
 </script>
-
 </body>
-  </html>
-  
+</html>
+
