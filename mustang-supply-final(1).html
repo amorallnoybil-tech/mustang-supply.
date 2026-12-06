@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="MUSTANG SUPPLY — каталог одежды и streetwear.">
+  <title>MUSTANG SUPPLY — Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090909;--panel:#121212;--panel2:#191919;--line:#303030;--white:#f4f2ee;--muted:#a09d99;--red:#c51220;--red2:#ed1c2e;--green:#5abf83}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+    body.lock{overflow:hidden}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1320px,90%);margin:auto}
+    header{height:76px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid #292929;background:rgba(8,8,8,.97);position:sticky;top:0;z-index:30}
+    .brandmark{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px;font-size:17px;line-height:.95;flex-shrink:0}
+    .horse{font-size:30px;color:var(--red2)}
+    .brandmark .red{color:var(--red2)}
+    .nav{display:flex;gap:24px;color:#c4c2bf;font-size:10px;letter-spacing:1.5px;font-weight:800}
+    .nav a:hover{color:var(--red2)}
+    .head-actions{display:flex;align-items:center;gap:10px}
+    .searchbox{width:210px;display:flex;align-items:center;gap:8px;background:#171717;border:1px solid #303030;border-radius:3px;padding:10px 12px;color:#aaa}
+    .searchbox input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:12px;min-width:0}
+    .iconbtn{background:#151515;color:white;border:1px solid #383838;padding:10px 13px;border-radius:3px}
+    .iconbtn:hover{border-color:var(--red2)}
+    .cart-count{display:inline-grid;place-items:center;background:var(--red);min-width:19px;height:19px;border-radius:50%;font-size:10px;margin-left:5px;padding:0 4px}
+    .menu-btn{display:none}
+    .hero{min-height:430px;position:relative;overflow:hidden;display:flex;align-items:center;padding:65px 7%;border-bottom:1px solid #292929;background:radial-gradient(ellipse at 78% 35%,#383838 0,#1a1a1a 30%,#090909 68%)}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 48%,rgba(255,255,255,.045) 48.2%,transparent 49%),repeating-linear-gradient(135deg,transparent 0 80px,rgba(255,255,255,.018) 81px 82px);pointer-events:none}
+    .hero:after{content:"M";position:absolute;right:7%;top:-105px;font:560px/.95 "Oswald",sans-serif;color:rgba(255,255,255,.035);pointer-events:none}
+    .hero-copy{position:relative;z-index:1;max-width:700px}
+    .eyebrow{color:#aaa;font-size:10px;letter-spacing:4px;text-transform:uppercase;font-weight:800}
+    h1,h2,.section-title,.hero h1{font-family:"Oswald",Impact,sans-serif;font-weight:400}
+    .hero h1{font-size:clamp(66px,10vw,125px);line-height:.78;letter-spacing:1px;margin:22px 0;text-transform:uppercase}
+    .hero h1 span{display:block;color:var(--red2)}
+    .hero-sub{font-size:12px;color:#c1bfbb;letter-spacing:3px;margin:0 0 28px}
+    .primary{display:inline-flex;align-items:center;gap:18px;background:var(--red);border:0;color:white;padding:15px 22px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:.2s}
+    .primary:hover{background:var(--red2);transform:translateY(-2px)}
+    .hero-note{position:absolute;right:8%;bottom:42px;z-index:1;color:#aaa;font-size:10px;letter-spacing:3px;writing-mode:vertical-rl}
+    .hero-index{position:absolute;left:7%;bottom:20px;color:#888;font-size:9px;letter-spacing:2px}
+
+    .editorial-banner{min-height:360px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:42px 8%;background:linear-gradient(105deg,#170608 0%,#090909 58%,#25070b 100%);border-bottom:1px solid #4a1118}
+    .editorial-banner:after{content:"MUSTANG";position:absolute;right:-20px;bottom:-58px;font:clamp(100px,19vw,260px)/.8 Oswald,sans-serif;letter-spacing:-5px;color:rgba(255,255,255,.035);white-space:nowrap}
+    .editorial-copy{position:relative;z-index:2}.editorial-copy>span{font-size:10px;letter-spacing:4px;color:#ff3444;font-weight:800}
+    .editorial-copy strong{display:block;font:700 clamp(58px,8vw,104px)/.78 Oswald,sans-serif;letter-spacing:-2px;margin:20px 0}
+    .editorial-copy strong i{color:#ed1c2e;font-style:normal}.editorial-copy p{font-size:10px;letter-spacing:2px;color:#c7c0c0;margin:24px 0}
+    .editorial-copy a{display:inline-block;background:#d31325;padding:13px 18px;font-size:10px;font-weight:800;letter-spacing:1px}
+    .editorial-figure{position:absolute;right:13%;bottom:-45px;width:250px;height:330px;z-index:1}
+    .figure-head{position:absolute;top:0;left:93px;width:64px;height:76px;border-radius:45% 45% 38% 38%;background:linear-gradient(90deg,#29201d,#78635b,#211b19)}
+    .figure-body{position:absolute;top:65px;left:38px;width:175px;height:270px;border-radius:48px 48px 0 0;background:linear-gradient(90deg,#161616,#373737 48%,#111);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+    .figure-jacket{position:absolute;top:74px;left:58px;width:135px;height:220px;background:linear-gradient(90deg,#252525 0 47%,#080808 48% 52%,#292929 53%);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);border-left:2px solid #555;border-right:2px solid #555}
+    .editorial-figure span{position:absolute;bottom:8px;right:-28px;color:#aaa;font-size:9px;letter-spacing:3px;transform:rotate(-90deg)}
+    @media(max-width:650px){.editorial-banner{min-height:310px;padding:35px 5%}.editorial-figure{right:-5%;opacity:.55;transform:scale(.82);transform-origin:bottom right}.editorial-copy{max-width:75%}.editorial-copy p{font-size:8px;letter-spacing:1px}}
+
+    .brandstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;padding:17px 5%;border-bottom:1px solid #292929}
+    .brandtile{border:1px solid #282828;background:#101010;min-height:54px;display:grid;place-items:center;color:#c7c5c1;font-size:10px;font-weight:800;letter-spacing:1px;text-align:center;padding:8px}
+    .brandtile:hover{border-color:var(--red);color:white}
+    main{max-width:1440px;margin:auto;padding:48px 5% 70px}
+    .sectiontop{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+    .kicker{font-size:9px;color:var(--red2);letter-spacing:3px;font-weight:800}
+    h2{font-size:clamp(30px,4vw,43px);margin:5px 0 0;letter-spacing:1px}
+    .resultcount{color:#888;font-size:10px;letter-spacing:1px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 25px}
+    .filters{display:flex;gap:7px;flex-wrap:wrap}
+    .filter{background:transparent;border:1px solid #383838;color:#aaa;padding:10px 12px;font-size:9px;letter-spacing:.7px;font-weight:800}
+    .filter.active,.filter:hover{background:var(--white);border-color:var(--white);color:#111}
+    .sort{background:#151515;border:1px solid #383838;color:#ddd;padding:10px;font-size:10px}
+    .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .product{background:#111;border:1px solid #292929;min-width:0;transition:.2s;position:relative}
+    .product:hover{border-color:#666;transform:translateY(-3px)}
+    .product-art{height:255px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f1f1f1}.product-art img{width:100%;height:100%;object-fit:contain;padding:10px;display:block}.product-art .art-letter{display:none}
+    .product-art:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.055) 40.2%,transparent 41%),repeating-linear-gradient(0deg,transparent 0 48px,rgba(255,255,255,.018) 49px 50px)}
+    .art-letter{font:90px/.9 "Oswald",sans-serif;color:rgba(255,255,255,.15);z-index:1;letter-spacing:2px}
+    .art-label{position:absolute;bottom:13px;left:14px;color:#888;font-size:8px;letter-spacing:2px}
+    .tag{position:absolute;top:12px;left:12px;background:var(--red);padding:6px 8px;font-size:8px;letter-spacing:1px;font-weight:800;z-index:2}
+    .product-info{padding:15px}
+    .brandname{font-size:8px;letter-spacing:2px;color:#999;font-weight:800}
+    .product h3{font-size:13px;margin:8px 0 11px;min-height:34px}
+    .price{font-size:15px;font-weight:800;margin:0 0 13px}
+    .product select{width:100%;background:#0b0b0b;color:#eee;border:1px solid #333;padding:10px;margin-bottom:9px;font-size:10px}
+    .add{width:100%;background:#e9e6e0;color:#111;border:0;padding:12px;font-size:9px;font-weight:800;letter-spacing:1px}
+    .add:hover{background:var(--red2);color:white}
+    .empty{grid-column:1/-1;padding:50px 15px;text-align:center;color:#999;border:1px dashed #383838}
+    .product{cursor:pointer}
+    .product-art{cursor:pointer}
+    .product-info .add{margin-top:2px}
+    .product-detail{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.94);display:none;overflow:auto;padding:28px 5% 50px}
+    .product-detail.open{display:block}
+    .detail-wrap{max-width:1120px;margin:0 auto}
+    .detail-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:15px;margin-bottom:25px}
+    .detail-back{background:none;border:0;color:#ddd;font-size:11px;letter-spacing:1px;padding:10px 0}
+    .detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:38px}
+    .gallery-main{height:480px;background:#f2f2f2;display:grid;place-items:center;position:relative;border:1px solid #333;overflow:hidden}.gallery-main img{width:100%;height:100%;object-fit:contain;padding:14px}.gallery-main .art-letter{display:none}
+    .gallery-main .art-letter{font-size:170px}
+    .gallery-main .art-label{bottom:20px}
+    .gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}
+    .gallery-thumb img{width:100%;height:100%;object-fit:contain}.gallery-thumb{height:90px;background:#1b1b1b;border:1px solid #383838;display:grid;place-items:center;color:#777;font:30px 'Bebas Neue',sans-serif;cursor:pointer}
+    .gallery-thumb.active{border-color:var(--red2)}
+    .detail-info{padding:8px 0}
+    .detail-brand{font-size:10px;color:#aaa;letter-spacing:3px;font-weight:800}
+    .detail-info h2{font-size:clamp(35px,5vw,58px);line-height:.95;margin:12px 0}
+    .detail-price{font-size:23px;font-weight:800;margin:22px 0}
+    .detail-description{font-size:13px;color:#bbb;line-height:1.8;margin:20px 0}
+    .detail-label{font-size:9px;color:#aaa;letter-spacing:2px;font-weight:800;margin:24px 0 10px}
+    .size-options{display:flex;gap:8px;flex-wrap:wrap}
+    .size-option{min-width:52px;padding:13px 15px;background:#151515;color:#eee;border:1px solid #444;font-size:11px}
+    .size-option.active{background:#eee;color:#111;border-color:#eee}
+    .detail-add{width:100%;margin-top:22px;padding:17px;background:var(--red);color:#fff;border:0;font-size:10px;font-weight:800;letter-spacing:1px}
+    .detail-add:hover{background:var(--red2)}
+    .detail-points{padding:18px 0;border-top:1px solid #333;margin-top:25px;color:#aaa;font-size:11px;line-height:2}
+    @media(max-width:700px){.product-detail{padding:18px 4% 35px}.detail-grid{grid-template-columns:1fr;gap:22px}.gallery-main{height:330px}.gallery-main .art-letter{font-size:130px}.gallery-thumb img{width:100%;height:100%;object-fit:contain}.gallery-thumb{height:68px}.detail-info h2{font-size:42px}}
+    .about-strip{border-top:1px solid #292929;border-bottom:1px solid #292929;padding:32px 5%;text-align:center;background:#101010}
+    .about-strip strong{font:30px "Oswald",sans-serif;letter-spacing:2px}
+    .about-strip p{color:#999;font-size:11px;line-height:1.8;max-width:650px;margin:10px auto 0}
+    footer{border-top:1px solid #292929;padding:28px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777;font-size:9px;letter-spacing:1.5px}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.76);z-index:50;display:none;justify-content:flex-end}
+    .overlay.open{display:flex}
+    .drawer{width:min(470px,100%);height:100%;overflow:auto;background:#101010;border-left:1px solid #393939;padding:24px}
+    .drawerhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #333;padding-bottom:16px}
+    .drawerhead h2{font-size:27px;margin:0}
+    .close{background:none;border:0;color:white;font-size:29px}
+    .cartrow{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #292929;padding:17px 0}
+    .cartrow strong{font-size:12px}
+    .cartrow small{display:block;color:#999;margin-top:6px;font-size:10px}
+    .remove{background:none;border:0;color:#d77;font-size:9px}
+    .qty{display:flex;align-items:center;gap:9px;margin-top:9px}
+    .qty button{background:#222;border:1px solid #383838;color:white;width:26px;height:26px}
+    .total{display:flex;justify-content:space-between;border-top:1px solid #444;padding:20px 0;margin-top:12px;font-size:16px}
+    .customer-fields{display:grid;gap:9px;margin:8px 0 14px}
+    .customer-fields label{font-size:9px;color:#aaa;letter-spacing:1px}
+    .customer-fields input{width:100%;background:#090909;color:white;border:1px solid #383838;padding:13px;outline:none;font-size:12px}
+    .customer-fields input:focus{border-color:var(--red2)}
+    .checkout{width:100%;background:var(--red);color:white;border:0;padding:16px;font-weight:800;letter-spacing:1px;font-size:10px}
+    .checkout:hover:not(:disabled){background:var(--red2)}
+    .checkout:disabled{opacity:.45;cursor:not-allowed}
+    .status{color:#999;font-size:10px;line-height:1.6;margin-top:12px;min-height:18px}
+    .status.success{color:var(--green)}
+    .status.error{color:#ff7777}
+    @media(max-width:1000px){.nav{display:none}.menu-btn{display:inline-block}.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:700px){header{height:68px;padding:0 4%;gap:8px}.brandmark{font-size:14px}.horse{font-size:25px}.searchbox{width:145px}.brandstrip{grid-template-columns:repeat(3,1fr);padding:12px 4%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}main{padding:32px 4% 50px}.product-art{height:190px}.hero{min-height:370px;padding:48px 5%}.hero h1{letter-spacing:0}.hero-note{display:none}.sectiontop{align-items:start;flex-direction:column}}
+    @media(max-width:390px){.searchbox{width:112px}.brandmark{letter-spacing:1px}.product-art{height:160px}.art-letter{font-size:68px}}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brandmark" href="#" aria-label="MUSTANG SUPPLY home"><span class="horse">♞</span><span>MUSTANG<br><span class="red">SUPPLY</span></span></a>
+  <nav class="nav" aria-label="Основная навигация"><a href="#catalog">КАТАЛОГ</a><a href="#brands">БРЕНДЫ</a><a href="#about">О НАС</a><a href="#footer">КОНТАКТЫ</a></nav>
+  <div class="head-actions">
+    <label class="searchbox">⌕ <input id="search" type="search" placeholder="Поиск товаров..." autocomplete="off"></label>
+    <button class="iconbtn" id="openCart" type="button" aria-label="Открыть корзину">♧ <span class="cart-count" id="cartCount">0</span></button>
+    <button class="iconbtn menu-btn" id="menuBtn" type="button" aria-label="К каталогу">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="about">
+  <div class="hero-copy">
+    <div class="eyebrow">MENSWEAR / NEW DROP 2026</div>
+    <h1>MUSTANG <span>SUPPLY //</span></h1>
+    <p class="hero-sub">НОВАЯ КОЛЛЕКЦИЯ / MUSTANG SUPPLY</p>
+    <a class="primary" href="#catalog">ПЕРЕЙТИ К КАТАЛОГУ <b>→</b></a>
+  </div>
+  <div class="hero-note">MORE THAN CLOTHES.</div>
+  <div class="hero-index">01 / MUSTANG SUPPLY — EST. 2025</div>
+</section>
+<section class="editorial-banner" aria-label="Коллекция MUSTANG SUPPLY">
+  <div class="editorial-copy">
+    <span>THE NEW STANDARD</span><strong>OWN<br><i>YOUR</i><br>STYLE.</strong>
+    <p>SNEAKERS · OUTERWEAR · STREETWEAR</p>
+    <a href="#catalog">СМОТРЕТЬ КОЛЛЕКЦИЮ ↗</a>
+  </div>
+  <div class="editorial-figure" aria-hidden="true"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-jacket"></div><span>M / SUPPLY</span></div>
+</section>
+<section class="brandstrip" id="brands">
+  <div class="brandtile">NIKE</div><div class="brandtile">NIKE × CORTEIZ</div><div class="brandtile">STONE ISLAND</div><div class="brandtile">POLO RALPH LAUREN</div><div class="brandtile">MAISON MARGIELA</div><div class="brandtile">MONCLER</div>
+</section>
+
+<main id="catalog">
+  <div class="sectiontop"><div><div class="kicker">MUSTANG SELECTION</div><h2>НОВАЯ КОЛЛЕКЦИЯ</h2></div><div class="resultcount" id="resultCount">9 ТОВАРОВ</div></div>
+  <div class="toolbar"><div class="filters" id="filters"></div><select class="sort" id="sort" aria-label="Сортировка"><option value="default">СНАЧАЛА ПОПУЛЯРНЫЕ</option><option value="low">СНАЧАЛА ДЕШЕВЛЕ</option><option value="high">СНАЧАЛА ДОРОЖЕ</option></select></div>
+  <section class="products" id="products" aria-live="polite"></section>
+</main>
+
+<section class="about-strip"><strong>MUSTANG SUPPLY — STYLE. QUALITY. DETAILS.</strong><p>Каталог MUSTANG SUPPLY. Цены, расцветки и наличие уточняются. Перед оформлением заказа уточняйте наличие, размер и условия доставки у продавца.</p></section>
+<footer id="footer"><span>MUSTANG SUPPLY</span><span>ПО ВОПРОСАМ ЗАКАЗА — УКАЗЫВАЙТЕ АКТУАЛЬНЫЙ КОНТАКТ ПРИ ОФОРМЛЕНИИ</span></footer>
+
+<section class="product-detail" id="productDetail" aria-hidden="true">
+  <div class="detail-wrap">
+    <div class="detail-top"><button class="detail-back" id="detailBack" type="button">← НАЗАД В КАТАЛОГ</button><span class="kicker">MUSTANG SUPPLY / PRODUCT</span></div>
+    <div class="detail-grid">
+      <div>
+        <div class="gallery-main" id="galleryMain"><span class="art-letter" id="galleryLetter">MS</span><span class="art-label">ФОТО ТОВАРА</span></div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+      <div class="detail-info">
+        <div class="detail-brand" id="detailBrand"></div>
+        <h2 id="detailName"></h2>
+        <div class="detail-price" id="detailPrice"></div>
+        <p class="detail-description" id="detailDescription"></p>
+        <div class="detail-label">ВЫБЕРИТЕ РАЗМЕР</div>
+        <div class="size-options" id="sizeOptions"></div>
+        <button class="detail-add" id="detailAdd" type="button">ДОБАВИТЬ В КОРЗИНУ</button>
+        <div class="detail-points" id="detailPoints"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawerhead"><h2 id="cartTitle">ВАША КОРЗИНА</h2><button class="close" id="closeCart" type="button" aria-label="Закрыть">×</button></div>
+    <div id="cartItems"></div>
+    <div class="total"><span>ИТОГО</span><strong id="total">0 ₴</strong></div>
+    <div class="customer-fields">
+      <label for="customerName">ВАШЕ ИМЯ</label>
+      <input type="text" id="customerName" placeholder="Например, Иван" maxlength="80" autocomplete="name">
+      <label for="customerContact">ТЕЛЕФОН ИЛИ TELEGRAM</label>
+      <input type="text" id="customerContact" placeholder="@username или номер телефона" maxlength="100" autocomplete="tel">
+    </div>
+    <button class="checkout" id="checkout" type="button" disabled>ОФОРМИТЬ ЗАКАЗ</button>
+    <div class="status" id="status" role="status" aria-live="polite">Добавьте товары в корзину и укажите контакт для связи.</div>
+  </aside>
+</div>
+
+<script>
+"use strict";
+
+const ORDER_ENDPOINT = "https://mustang-orders.amorallnoybil.workers.dev";
+const products = [
+  {id:1,name:"Air Max 95",brand:"NIKE",price:null,mark:"95",image:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto%2Cq_auto%3Aeco%2Cu_9ddf04c7-2a9a-4d76-add1-d15af8f0263d%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/accb54c8-858b-4c42-997c-23b94dbd2eab/AIR%2BMAX%2B95%2BBIG%2BBUBBLE.png",description:"Nike Air Max 95. Доступные расцветки уточняются.",details:["Разные расцветки","Размеры и наличие уточняются"]},
+  {id:2,name:"Air Max 95 x Corteiz",brand:"NIKE X CORTEIZ",price:null,mark:"95",image:"https://media-photos.depop.com/b1/17018690/2739630719_3f5d0ccdbb7449eba39e4f90119bf6f7/P0.jpg",description:"Коллаборация Nike x Corteiz в силуэте Air Max 95. Расцветки уточняются.",details:["Коллаборация Nike x Corteiz","Разные расцветки"]},
+  {id:3,name:"Zip Sweatshirt",brand:"STONE ISLAND",price:null,mark:"SI",image:"https://colore.co.kr/web/product/big/201811/837dadc15a8077a5d218ce3ecbd54066.jpg",description:"Свитшот Stone Island на молнии. Доступные расцветки уточняются.",details:["Застёжка на молнии","Разные расцветки"]},
+  {id:4,name:"Hoodie",brand:"STONE ISLAND",price:null,mark:"SI",image:"https://cdn.media.amplience.net/i/frasersdev/53341603_o.jpg?v=20260304170406",description:"Худи Stone Island. Доступные расцветки уточняются.",details:["Капюшон","Разные расцветки"]},
+  {id:5,name:"Down Jacket",brand:"POLO RALPH LAUREN",price:null,mark:"PRL",image:"https://cdn.clothbase.com/uploads/fd229414-1681-495b-b1ed-2bbef5b1652c/08-10-24-LS_710940237003_1_1.jpg",description:"Пуховик Polo Ralph Lauren. Доступные расцветки уточняются.",details:["Верхняя одежда","Разные расцветки"]},
+  {id:6,name:"Zip Hoodie",brand:"STONE ISLAND",price:null,mark:"SI",image:"https://feature.com/cdn/shop/products/Stone-Island-64251-Full-Zip-Hooded-Sweatshirt---Ivory-MO741564251-V0093---01-22-2021---01-2.jpg?v=1611687884",description:"Худи Stone Island на молнии. Доступные расцветки уточняются.",details:["Молния по всей длине","Капюшон","Разные расцветки"]},
+  {id:7,name:"Nike x Corteiz Sneakers",brand:"NIKE X CORTEIZ",price:null,mark:"CRTZ",image:"https://captaincreps.com/wp-content/uploads/2024/09/Corteiz-x-Nike-Air-Max-95-Tour-Yellow-1.png",description:"Кроссовки Nike x Corteiz. Конкретная модель и расцветки уточняются.",details:["Коллаборация Nike x Corteiz","Модель и расцветки уточняются"]},
+  {id:8,name:"Sneakers",brand:"MAISON MARGIELA",price:null,mark:"MM",image:"https://image.babathe.com/goods/G259122055/G259122055_1.jpg/babathe/optimize",description:"Кроссовки Maison Margiela. Доступные расцветки уточняются.",details:["Разные расцветки","Размеры уточняются"]},
+  {id:9,name:"Down Jacket",brand:"MONCLER",price:null,mark:"M",image:"https://www.houyhnhnm.jp/wp-content/uploads/2021/11/1_211029_HYN-0003.jpg",description:"Пуховик Moncler. Доступные расцветки уточняются.",details:["Верхняя одежда","Разные расцветки"]}
+];
+const brands = ["ALL","NIKE","NIKE X CORTEIZ","STONE ISLAND","POLO RALPH LAUREN","MAISON MARGIELA","MONCLER"];
+let selectedBrand = "ALL";
+let cart = [];
+let sending = false;
+let currentProduct = null;
+let selectedSize = "M";
+let selectedGallery = 0;
+
+const $ = id => document.getElementById(id);
+const money = value => new Intl.NumberFormat("uk-UA").format(value) + " ₴";
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
+
+function renderFilters() {
+  $("filters").innerHTML = brands.map(brand => {
+    const label = brand === "ALL" ? "ВСЕ ТОВАРЫ" : brand;
+    return `<button class="filter ${selectedBrand === brand ? "active" : ""}" type="button" data-brand="${escapeHTML(brand)}">${escapeHTML(label)}</button>`;
+  }).join("");
+}
+
+function renderProducts() {
+  const query = $("search").value.trim().toLowerCase();
+  let list = products.filter(product =>
+    (selectedBrand === "ALL" || product.brand === selectedBrand) &&
+    (product.name + " " + product.brand).toLowerCase().includes(query)
+  );
+  const sort = $("sort").value;
+  if (sort === "low" || sort === "high") list.sort((a,b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+  $("resultCount").textContent = `${list.length} ТОВАРОВ`;
+
+  $("products").innerHTML = list.length ? list.map(product => `
+    <article class="product" data-product="${product.id}" tabindex="0" role="button" aria-label="Подробнее: ${escapeHTML(product.name)}">
+      <div class="product-art">
+        <span class="tag">NEW DROP</span>
+        <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.brand + ' ' + product.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='#202020';this.insertAdjacentHTML('afterend','<span class="art-letter">${escapeHTML(product.mark)}</span>')">
+        <span class="art-label">${escapeHTML(product.brand)}</span>
+      </div>
+      <div class="product-info">
+        <div class="brandname">${escapeHTML(product.brand)}</div>
+        <h3>${escapeHTML(product.name)}</h3>
+        <div class="price">${product.price == null ? "УТОЧНЯЕТСЯ" : money(product.price)}</div>
+        <button class="add" type="button" data-open-product="${product.id}">ПОДРОБНЕЕ →</button>
+      </div>
+    </article>
+  `).join("") : '<div class="empty">Ничего не найдено. Измените поиск или фильтр.</div>';
+}
+
+function setBrand(brand) {
+  selectedBrand = brand;
+  renderFilters();
+  renderProducts();
+}
+
+
+function openProduct(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+  currentProduct = product;
+  selectedSize = "M";
+  selectedGallery = 0;
+  $("detailBrand").textContent = product.brand;
+  $("detailName").textContent = product.name;
+  $("detailPrice").textContent = product.price == null ? "ЦЕНА УТОЧНЯЕТСЯ" : money(product.price);
+  $("detailDescription").textContent = product.description || "Описание товара скоро появится.";
+  $("detailPoints").innerHTML = `<div class="detail-label">ХАРАКТЕРИСТИКИ</div>${(product.details || []).map(item => `• ${escapeHTML(item)}`).join("<br>")}<br><br>Наличие и доступные размеры подтверждаются при обработке заказа.`;
+  $("galleryLetter").textContent = product.mark;
+  $("galleryMain").innerHTML = `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.brand + ' ' + product.name)}" onerror="this.style.display='none';this.parentElement.style.background='#202020'"><span class="art-label">${escapeHTML(product.brand)}</span>`;
+  $("galleryThumbs").innerHTML = `<button class="gallery-thumb active" type="button" data-gallery="0" aria-label="Основное фото"><img src="${escapeHTML(product.image)}" alt=""></button>`;
+  $("sizeOptions").innerHTML = ["S","M","L","XL"].map(size => `<button type="button" class="size-option ${size===selectedSize?'active':''}" data-size-choice="${size}">${size}</button>`).join("");
+  $("productDetail").classList.add("open");
+  $("productDetail").setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");
+  window.scrollTo(0,0);
+}
+function closeProduct() {
+  $("productDetail").classList.remove("open");
+  $("productDetail").setAttribute("aria-hidden","true");
+  document.body.classList.remove("lock");
+}
+function addCurrentProduct() {
+  if (!currentProduct) return;
+  const existing = cart.find(item => item.id === currentProduct.id && item.size === selectedSize);
+  if (existing) existing.qty += 1;
+  else cart.push({...currentProduct, size:selectedSize, qty:1});
+  updateCart();
+  closeProduct();
+  setStatus("Товар добавлен в корзину.", "");
+  openCart();
+}
+
+
+function changeQty(id, size, delta) {
+  const item = cart.find(entry => entry.id === id && entry.size === size);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(entry => !(entry.id === id && entry.size === size));
+  updateCart();
+}
+
+function removeItem(id, size) {
+  cart = cart.filter(entry => !(entry.id === id && entry.size === size));
+  updateCart();
+}
+
+function cartTotal() {
+  return cart.some(item => item.price == null) ? null : cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+function updateCart() {
+  $("cartCount").textContent = cart.reduce((sum,item) => sum + item.qty, 0);
+  $("cartItems").innerHTML = cart.length ? cart.map(item => `
+    <div class="cartrow">
+      <div>
+        <strong>${escapeHTML(item.name)}</strong>
+        <small>${escapeHTML(item.brand)} · Размер ${escapeHTML(item.size)}</small>
+        <small>${item.price == null ? "Цена уточняется" : money(item.price)} × ${item.qty}</small>
+        <div class="qty">
+          <button type="button" data-qty="-1" data-id="${item.id}" data-size="${item.size}" aria-label="Уменьшить количество">−</button>
+          <span>${item.qty}</span>
+          <button type="button" data-qty="1" data-id="${item.id}" data-size="${item.size}" aria-label="Увеличить количество">＋</button>
+        </div>
+      </div>
+      <button class="remove" type="button" data-remove="${item.id}" data-size="${item.size}">УДАЛИТЬ</button>
+    </div>
+  `).join("") : '<div class="empty">Корзина пока пуста.</div>';
+  $("total").textContent = cartTotal() == null ? "УТОЧНЯЕТСЯ" : money(cartTotal());
+  const hasUnknownPrice = cart.some(item => item.price == null);
+  $("checkout").disabled = !cart.length || sending || hasUnknownPrice;
+  if (hasUnknownPrice) setStatus("Цены на товары пока уточняются. Оформление заказа станет доступно после добавления цен.", "");
+}
+
+function openCart() {
+  $("overlay").classList.add("open");
+  $("overlay").setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");
+}
+function closeCart() {
+  $("overlay").classList.remove("open");
+  $("overlay").setAttribute("aria-hidden","true");
+  document.body.classList.remove("lock");
+}
+function setStatus(message, type) {
+  $("status").textContent = message;
+  $("status").className = "status" + (type ? " " + type : "");
+}
+
+async function placeOrder() {
+  if (sending) return;
+  const customerName = $("customerName").value.trim();
+  const customerContact = $("customerContact").value.trim();
+
+  if (!customerName || !customerContact) {
+    setStatus("Заполните имя и контакт для связи.", "error");
+    return;
+  }
+  if (!cart.length) {
+    setStatus("Корзина пуста.", "error");
+    return;
+  }
+
+  const order = {
+    customerName,
+    customerContact,
+    items: cart.map(item => ({
+      name:item.name,
+      brand:item.brand,
+      size:item.size,
+      qty:item.qty,
+      price:item.price
+    })),
+    total:cartTotal(),
+    currency:"UAH"
+  };
+
+  sending = true;
+  $("checkout").disabled = true;
+  $("checkout").textContent = "ОТПРАВЛЯЕМ...";
+  setStatus("Отправляем заказ. Не закрывайте страницу.", "");
+
+  try {
+    const response = await fetch(ORDER_ENDPOINT, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(order)
+    });
+
+    const raw = await response.text();
+    let result = null;
+    try { result = raw ? JSON.parse(raw) : null; } catch (_) {}
+
+    if (!response.ok) {
+      const serverMessage = result && (result.error || result.message);
+      throw new Error(serverMessage || `Сервер вернул ошибку ${response.status}.`);
+    }
+    if (result && result.success === false) {
+      throw new Error(result.error || result.message || "Сервер не подтвердил заказ.");
+    }
+
+    cart = [];
+    updateCart();
+    $("customerName").value = "";
+    $("customerContact").value = "";
+    setStatus("Заказ отправлен. Мы свяжемся с вами по указанному контакту.", "success");
+  } catch (error) {
+    const message = error && error.message ? error.message : "Неизвестная ошибка.";
+    setStatus("Не удалось отправить заказ: " + message + " Проверьте подключение и попробуйте ещё раз.", "error");
+  } finally {
+    sending = false;
+    $("checkout").textContent = "ОФОРМИТЬ ЗАКАЗ";
+    $("checkout").disabled = cart.length === 0;
+  }
+}
+
+$("filters").addEventListener("click", event => {
+  const button = event.target.closest("[data-brand]");
+  if (button) setBrand(button.dataset.brand);
+});
+$("products").addEventListener("click", event => {
+  const target = event.target.closest("[data-open-product], [data-product]");
+  if (target) openProduct(Number(target.dataset.openProduct || target.dataset.product));
+});
+$("products").addEventListener("keydown", event => {
+  if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-product]")) {
+    event.preventDefault(); openProduct(Number(event.target.dataset.product));
+  }
+});
+$("sizeOptions").addEventListener("click", event => {
+  const button = event.target.closest("[data-size-choice]");
+  if (!button) return;
+  selectedSize = button.dataset.sizeChoice;
+  $("sizeOptions").querySelectorAll(".size-option").forEach(item => item.classList.toggle("active", item === button));
+});
+$("galleryThumbs").addEventListener("click", event => {
+  const button = event.target.closest("[data-gallery]");
+  if (!button) return;
+  selectedGallery = Number(button.dataset.gallery);
+  $("galleryThumbs").querySelectorAll(".gallery-thumb").forEach(item => item.classList.toggle("active", item === button));
+  $("galleryMain").style.background = ["radial-gradient(ellipse at 50% 35%,#383838,#171717 65%,#101010)","linear-gradient(135deg,#252525,#101010)","radial-gradient(ellipse at 70% 20%,#454545,#151515 70%)","linear-gradient(45deg,#303030,#111)"][selectedGallery];
+});
+$("detailAdd").addEventListener("click", addCurrentProduct);
+$("detailBack").addEventListener("click", closeProduct);
+$("cartItems").addEventListener("click", event => {
+  const qtyButton = event.target.closest("[data-qty]");
+  const removeButton = event.target.closest("[data-remove]");
+  if (qtyButton) changeQty(Number(qtyButton.dataset.id), qtyButton.dataset.size, Number(qtyButton.dataset.qty));
+  if (removeButton) removeItem(Number(removeButton.dataset.remove), removeButton.dataset.size);
+});
+$("search").addEventListener("input", renderProducts);
+$("sort").addEventListener("change", renderProducts);
+$("openCart").addEventListener("click", openCart);
+$("closeCart").addEventListener("click", closeCart);
+$("checkout").addEventListener("click", placeOrder);
+$("menuBtn").addEventListener("click", () => $("catalog").scrollIntoView({behavior:"smooth"}));
+$("overlay").addEventListener("click", event => { if (event.target === $("overlay")) closeCart(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape") { closeCart(); closeProduct(); } });
+
+renderFilters();
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
