@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SILHOUETTE — Кураторский каталог премиальной одежды</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #111111;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --text: #f5f5f5;
+      --text-muted: #999999;
+      --accent: #e8e8e8;
+      --accent-hover: #ffffff;
+      --highlight: #c9a86c;
+      --radius: 4px;
+      --font: 'Inter', system-ui, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --container: 1280px;
+      --header-h: 72px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+      background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); z-index: 100;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; letter-spacing: 0.08em; }
+    .nav { display: flex; gap: 32px; }
+    .nav a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+    .nav a:hover, .nav a.active { color: var(--text); }
+    .menu-toggle { display: none; font-size: 1.5rem; color: var(--text); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; height: 100vh; min-height: 620px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      margin-top: var(--header-h);
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1920&q=80') center 20%/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(10,10,10,0.9));
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 24px; }
+    .hero-label {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--highlight); margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 500; line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-desc { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 36px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 32px; font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      border-radius: var(--radius); transition: all 0.25s;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { border: 1px solid var(--text); color: var(--text); }
+    .btn-outline:hover { background: var(--text); color: var(--bg); }
+    .btn-full { width: 100%; }
+
+    /* ===== BRANDS STRIP ===== */
+    .brands-strip { padding: 28px 0; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .brands-row {
+      display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+
+    /* ===== FULL BANNERS ===== */
+    .banner-full {
+      position: relative; height: 70vh; min-height: 480px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.65)),
+        url('https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1920&q=80') center/cover;
+    }
+    .banner-2 {
+      background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=80');
+    }
+    .banner-content h2 {
+      font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 500; letter-spacing: 0.05em; margin-bottom: 12px;
+    }
+    .banner-content p { color: var(--text-muted); margin-bottom: 28px; font-size: 1.05rem; }
+
+    /* ===== CATALOG ===== */
+    .catalog { padding: 80px 0 100px; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 {
+      font-family: var(--font-display); font-size: 2.4rem; font-weight: 500; margin-bottom: 8px;
+    }
+    .section-header p { color: var(--text-muted); }
+    .filters { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-btn {
+      padding: 8px 18px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: 999px; transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      color: var(--bg); background: var(--text); border-color: var(--text);
+    }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px;
+    }
+    .product-card {
+      background: var(--surface); border-radius: var(--radius); overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .product-img-wrap {
+      position: relative; aspect-ratio: 3/4; overflow: hidden; background: #1a1a1a;
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.5s;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.04); }
+    .product-badge {
+      position: absolute; top: 12px; left: 12px; padding: 4px 10px;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      background: var(--highlight); color: #111; border-radius: 2px;
+    }
+    .product-info { padding: 18px 16px 22px; }
+    .product-brand {
+      display: block; font-size: 0.75rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;
+    }
+    .product-info h3 { font-size: 1rem; font-weight: 500; margin-bottom: 8px; line-height: 1.3; }
+    .product-price { font-size: 0.95rem; font-weight: 600; }
+
+    /* ===== ABOUT ===== */
+    .about-short { padding: 80px 0; border-top: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .about-grid h2 {
+      font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; margin-bottom: 16px;
+    }
+    .about-grid p { color: var(--text-muted); line-height: 1.7; }
+
+    /* ===== PRODUCT PAGE (modal style) ===== */
+    .product-view {
+      display: none; padding: 120px 0 80px; min-height: 100vh;
+    }
+    .product-view.active { display: block; }
+    .product-layout {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: start;
+    }
+    .product-gallery .main-image {
+      aspect-ratio: 3/4; overflow: hidden; background: var(--surface); border-radius: var(--radius);
+    }
+    .product-gallery .main-image img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+    }
+    .thumbs { display: flex; gap: 12px; margin-top: 16px; }
+    .thumb {
+      width: 80px; height: 100px; border-radius: var(--radius); overflow: hidden;
+      border: 2px solid transparent; opacity: 0.7; transition: all 0.2s;
+    }
+    .thumb.active, .thumb:hover { opacity: 1; border-color: var(--text); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .product-details .product-brand { margin-bottom: 8px; }
+    .product-details h1 {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 500; margin-bottom: 12px;
+    }
+    .product-details .product-price { font-size: 1.3rem; margin-bottom: 24px; }
+    .product-desc { color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; }
+    .size-selector { margin-bottom: 36px; }
+    .size-selector .label { font-size: 0.85rem; font-weight: 500; margin-bottom: 12px; }
+    .sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+    .size-btn {
+      width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      font-size: 0.9rem; font-weight: 500; color: var(--text-muted); transition: all 0.2s;
+    }
+    .size-btn:hover, .size-btn.active {
+      border-color: var(--text); color: var(--text); background: rgba(255,255,255,0.05);
+    }
+    .order-box {
+      background: var(--surface); padding: 28px; border-radius: var(--radius); border: 1px solid var(--border);
+    }
+    .order-box h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .order-hint { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+
+    /* ===== FORMS ===== */
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 500; margin-bottom: 6px; color: var(--text-muted);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 14px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text); font-size: 0.95rem; font-family: inherit; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--text-muted);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 14px; text-align: center; }
+
+    /* ===== CONTACT ===== */
+    .contact-section { padding: 100px 0; display: none; }
+    .contact-section.active { display: block; }
+    .contact-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1000px; margin: 0 auto;
+    }
+    .contact-info h1 {
+      font-family: var(--font-display); font-size: 2.4rem; font-weight: 500; margin-bottom: 16px;
+    }
+    .contact-info > p { color: var(--text-muted); margin-bottom: 40px; line-height: 1.7; }
+    .contact-methods { display: flex; flex-direction: column; gap: 20px; }
+    .method strong {
+      display: block; font-size: 0.8rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .method span { font-size: 1.05rem; }
+    .contact-form {
+      background: var(--surface); padding: 36px; border-radius: var(--radius); border: 1px solid var(--border);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 60px 0 40px; border-top: 1px solid var(--border); background: var(--bg-soft);
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 32px; }
+    .footer-brand .logo { display: inline-block; margin-bottom: 12px; }
+    .footer-brand p { color: var(--text-muted); font-size: 0.9rem; max-width: 320px; }
+    .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.9rem; color: var(--text-muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .copyright { font-size: 0.8rem; color: #555; }
+
+    /* ===== PAGE SECTIONS CONTROL ===== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.9rem; color: var(--text-muted); margin-bottom: 32px;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--text); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .product-layout, .contact-wrapper, .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .nav { display: none; }
+      .menu-toggle { display: block; }
+      .hero { min-height: 520px; }
+      .banner-full { height: 50vh; min-height: 360px; }
+      .nav.mobile-open {
+        display: flex !important; position: absolute; top: 72px; left: 0; right: 0;
+        background: rgba(10,10,10,0.98); flex-direction: column; padding: 24px;
+        gap: 20px; border-bottom: 1px solid #2a2a2a;
+      }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .product-info { padding: 12px 10px 16px; }
+      .product-info h3 { font-size: 0.9rem; }
+      .brands-row { gap: 24px; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" onclick="showPage('home'); return false;">SILHOUETTE</a>
+      <nav class="nav" id="mainNav">
+        <a href="#" onclick="showPage('home'); return false;">Каталог</a>
+        <a href="#" onclick="showPage('home'); document.getElementById('brands').scrollIntoView(); return false;">Бренды</a>
+        <a href="#" onclick="showPage('contact'); return false;">Связь</a>
+      </nav>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Меню">☰</button>
+    </div>
+  </header>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-label">SS26 COLLECTION</p>
+        <h1>Одежда без лица.<br>Только силуэт.</h1>
+        <p class="hero-desc">Кураторский отбор Stone Island · Maison Margiela · Nike · Polo Ralph Lauren</p>
+        <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+      </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="brands-strip" id="brands">
+      <div class="container">
+        <div class="brands-row">
+          <span>Stone Island</span>
+          <span>Maison Margiela</span>
+          <span>Nike</span>
+          <span>Polo Ralph Lauren</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner 1 -->
+    <section class="banner-full">
+      <div class="banner-content">
+        <h2>STONE ISLAND</h2>
+        <p>Техническая одежда. Функциональность. Статус.</p>
+        <a href="#" class="btn btn-outline" onclick="openProduct(1); return false;">Смотреть изделия</a>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <h2>Каталог</h2>
+          <p>Модели без лиц. Фокус на крое, ткани и детали.</p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="stone-island">Stone Island</button>
+          <button class="filter-btn" data-filter="margiela">Maison Margiela</button>
+          <button class="filter-btn" data-filter="nike">Nike</button>
+          <button class="filter-btn" data-filter="polo">Polo Ralph Lauren</button>
+        </div>
+
+        <div class="products-grid" id="products">
+          <article class="product-card" data-brand="stone-island">
+            <a href="#" class="product-link" onclick="openProduct(1); return false;">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80" alt="Stone Island Jacket" loading="lazy">
+                <span class="product-badge">New</span>
+              </div>
+              <div class="product-info">
+                <span class="product-brand">Stone Island</span>
+                <h3>Ghost Piece Soft Shell Jacket</h3>
+                <p class="product-price">89 000 ₽</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" data-brand="margiela">
+            <a href="#" class="product-link" onclick="openProduct(2); return false;">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80" alt="Maison Margiela Coat" loading="lazy">
+              </div>
+              <div class="product-info">
+                <span class="product-brand">Maison Margiela</span>
+                <h3>Replica Coat</h3>
+                <p class="product-price">124 000 ₽</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" data-brand="nike">
+            <a href="#" class="product-link" onclick="openProduct(3); return false;">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="Nike Sneakers" loading="lazy">
+                <span class="product-badge">Hot</span>
+              </div>
+              <div class="product-info">
+                <span class="product-brand">Nike</span>
+                <h3>Air Force 1 '07</h3>
+                <p class="product-price">14 900 ₽</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" data-brand="polo">
+            <a href="#" class="product-link" onclick="openProduct(4); return false;">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80" alt="Polo Ralph Lauren Shirt" loading="lazy">
+              </div>
+              <div class="product-info">
+                <span class="product-brand">Polo Ralph Lauren</span>
+                <h3>Classic Fit Oxford Shirt</h3>
+                <p class="product-price">18 500 ₽</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" data-brand="stone-island">
+            <a href="#" class="product-link" onclick="openProduct(5); return false;">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80" alt="Stone Island Hoodie" loading="lazy">
+              </div>
+              <div class="product-info">
+                <span class="product-brand">Stone Island</span>
+                <h3>Cotton Fleece Hoodie</h3>
+                <p class="product-price">42 000 ₽</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" data-brand="margiela">
+            <a href="#" class="product-link" onclick="openProduct(6); return false;">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=800&q=80" alt="Maison Margiela Knit" loading="lazy">
+              </div>
+              <div class="product-info">
+                <span class="product-brand">Maison Margiela</span>
+                <h3>Distressed Knit Sweater</h3>
+                <p class="product-price">67 000 ₽</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" data-brand="nike">
+            <a href="#" class="product-link" onclick="openProduct(7); return false;">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80&h=1000&fit=crop&crop=top" alt="Nike Tech Fleece" loading="lazy">
+              </div>
+              <div class="product-info">
+                <span class="product-brand">Nike</span>
+                <h3>Tech Fleece Hoodie</h3>
+                <p class="product-price">12 900 ₽</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="product-card" data-brand="polo">
+            <a href="#" class="product-link" onclick="openProduct(8); return false;">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&q=80" alt="Polo Ralph Lauren Sweater" loading="lazy">
+              </div>
+              <div class="product-info">
+                <span class="product-brand">Polo Ralph Lauren</span>
+                <h3>Cable-Knit Cotton Sweater</h3>
+                <p class="product-price">22 000 ₽</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner 2 -->
+    <section class="banner-full banner-2">
+      <div class="banner-content">
+        <h2>MAISON MARGIELA</h2>
+        <p>Деконструкция. Анонимность. Искусство.</p>
+        <a href="#" class="btn btn-outline" onclick="openProduct(2); return false;">Исследовать</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-short">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <h2>Почему без лиц?</h2>
+            <p>Мы показываем одежду, а не личность. Силуэт, пропорции, материал и крой — вот что важно. Каждая модель на сайте — анонимный носитель формы.</p>
+          </div>
+          <div>
+            <h2>Как заказать</h2>
+            <p>Выберите размер на странице товара и оставьте имя + телефон или Telegram. Мы свяжемся в течение нескольких часов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PRODUCT PAGE ==================== -->
+  <div id="page-product" class="page">
+    <div class="product-view active" style="display:block; padding-top: 120px;">
+      <div class="container">
+        <a href="#" class="back-btn" onclick="showPage('home'); return false;">← Назад в каталог</a>
+
+        <div class="product-layout">
+          <div class="product-gallery">
+            <div class="main-image">
+              <img id="mainImg" src="" alt="Product">
+            </div>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+
+          <div class="product-details">
+            <span class="product-brand" id="productBrand"></span>
+            <h1 id="productTitle"></h1>
+            <p class="product-price" id="productPrice"></p>
+            <p class="product-desc" id="productDesc"></p>
+
+            <div class="size-selector">
+              <p class="label">Выберите размер</p>
+              <div class="sizes" id="sizeButtons">
+                <button class="size-btn" data-size="S">S</button>
+                <button class="size-btn" data-size="M">M</button>
+                <button class="size-btn active" data-size="L">L</button>
+                <button class="size-btn" data-size="XL">XL</button>
+                <button class="size-btn" data-size="XXL">XXL</button>
+              </div>
+            </div>
+
+            <div class="order-box">
+              <h3>Оформить заказ</h3>
+              <p class="order-hint">Оставьте контакты — мы напишем в ближайшее время</p>
+              <form id="orderForm" class="order-form">
+                <div class="form-group">
+                  <label for="name">Имя *</label>
+                  <input type="text" id="name" name="name" required placeholder="Как к вам обращаться">
+                </div>
+                <div class="form-group">
+                  <label for="contact">Телефон или Telegram / username *</label>
+                  <input type="text" id="contact" name="contact" required placeholder="+7... или @username">
+                </div>
+                <input type="hidden" id="selectedSize" name="size" value="L">
+                <input type="hidden" id="productName" name="product" value="">
+                <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+              </form>
+              <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по заказу.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT PAGE ==================== -->
+  <div id="page-contact" class="page">
+    <section class="contact-section active" style="display:block; padding-top: 140px;">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h1>Связаться с нами</h1>
+            <p>Оставьте имя и способ связи. Мы ответим в течение нескольких часов — по телефону, в Telegram или WhatsApp.</p>
+            <div class="contact-methods">
+              <div class="method">
+                <strong>Telegram</strong>
+                <span>@your_username</span>
+              </div>
+              <div class="method">
+                <strong>Телефон</strong>
+                <span>+7 (900) 000-00-00</span>
+              </div>
+              <div class="method">
+                <strong>Email</strong>
+                <span>hello@silhouette.store</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form">
+            <div class="form-group">
+              <label for="c-name">Имя *</label>
+              <input type="text" id="c-name" name="name" required placeholder="Ваше имя">
+            </div>
+            <div class="form-group">
+              <label for="c-contact">Телефон или username *</label>
+              <input type="text" id="c-contact" name="contact" required placeholder="+7... или @username">
+            </div>
+            <div class="form-group">
+              <label for="c-message">Сообщение</label>
+              <textarea id="c-message" name="message" rows="4" placeholder="Что вас интересует? (необязательно)"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Отправить</button>
+            <p class="form-note">Мы используем данные только для ответа на ваш запрос.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo" onclick="showPage('home'); return false;">SILHOUETTE</a>
+        <p>Кураторский каталог премиальной уличной и дизайнерской одежды.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('home'); return false;">Каталог</a>
+        <a href="#" onclick="showPage('contact'); return false;">Связаться</a>
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+      </div>
+      <p class="copyright">© 2026 SILHOUETTE. Один файл для GitHub.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== PRODUCTS DATA =====
+    const products = {
+      1: {
+        brand: "Stone Island",
+        title: "Ghost Piece Soft Shell Jacket",
+        price: "89 000 ₽",
+        desc: "Техническая куртка в фирменном стиле Stone Island. Мягкая оболочка, водоотталкивающая отделка, скрытый капюшон и фирменный компас на рукаве. Модель показана на анонимном силуэте — фокус на крое и деталях.",
+        img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200&q=80",
+        thumbs: [
+          "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200&q=80",
+          "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200&q=80",
+          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&q=80"
+        ]
+      },
+      2: {
+        brand: "Maison Margiela",
+        title: "Replica Coat",
+        price: "124 000 ₽",
+        desc: "Культовое пальто Maison Margiela. Деконструированный крой, открытые швы, минималистичный силуэт. Идеально для тех, кто ценит анонимность и архитектурную форму одежды.",
+        img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&q=80",
+        thumbs: [
+          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&q=80",
+          "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=1200&q=80",
+          "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200&q=80"
+        ]
+      },
+      3: {
+        brand: "Nike",
+        title: "Air Force 1 '07",
+        price: "14 900 ₽",
+        desc: "Классические кроссовки Nike Air Force 1. Чистая белая кожа, классическая подошва Air. Базовый элемент гардероба, который работает с любым силуэтом.",
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=80",
+        thumbs: [
+          "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=80",
+          "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&q=80",
+          "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200&q=80"
+        ]
+      },
+      4: {
+        brand: "Polo Ralph Lauren",
+        title: "Classic Fit Oxford Shirt",
+        price: "18 500 ₽",
+        desc: "Классическая оксфордская рубашка Polo Ralph Lauren. Чистый крой, пуговичный воротник, вышитый логотип. Вечная вещь для умного повседневного образа.",
+        img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1200&q=80",
+        thumbs: [
+          "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1200&q=80",
+          "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&q=80",
+          "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200&q=80"
+        ]
+      },
+      5: {
+        brand: "Stone Island",
+        title: "Cotton Fleece Hoodie",
+        price: "42 000 ₽",
+        desc: "Худи из плотного хлопкового флиса Stone Island. Мягкая внутренняя сторона, фирменный патч на рукаве. Идеальный базовый слой или самостоятельный элемент.",
+        img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200&q=80",
+        thumbs: [
+          "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200&q=80",
+          "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200&q=80",
+          "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&q=80"
+        ]
+      },
+      6: {
+        brand: "Maison Margiela",
+        title: "Distressed Knit Sweater",
+        price: "67 000 ₽",
+        desc: "Вязаный свитер с эффектом износа от Maison Margiela. Характерные дырки и неровности — часть дизайна. Анонимный силуэт подчёркивает текстуру и форму.",
+        img: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=1200&q=80",
+        thumbs: [
+          "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=1200&q=80",
+          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&q=80",
+          "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&q=80"
+        ]
+      },
+      7: {
+        brand: "Nike",
+        title: "Tech Fleece Hoodie",
+        price: "12 900 ₽",
+        desc: "Лёгкое и тёплое худи Nike Tech Fleece. Современный крой, минималистичный дизайн. Подходит для активного дня и повседневной носки.",
+        img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&q=80&h=1200&fit=crop&crop=top",
+        thumbs: [
+          "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&q=80&h=1200&fit=crop&crop=top",
+          "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=80",
+          "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200&q=80"
+        ]
+      },
+      8: {
+        brand: "Polo Ralph Lauren",
+        title: "Cable-Knit Cotton Sweater",
+        price: "22 000 ₽",
+        desc: "Классический свитер с косами Polo Ralph Lauren. 100% хлопок, традиционный узор. Вневременная вещь для холодного сезона.",
+        img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&q=80",
+        thumbs: [
+          "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&q=80",
+          "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=1200&q=80",
+          "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=1200&q=80"
+        ]
+      }
+    };
+
+    // ===== PAGE NAVIGATION =====
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      window.scrollTo(0, 0);
+      // close mobile menu
+      document.getElementById('mainNav').classList.remove('mobile-open');
+    }
+
+    function openProduct(id) {
+      const product = products[id] || products[1];
+      document.getElementById('productBrand').textContent = product.brand;
+      document.getElementById('productTitle').textContent = product.title;
+      document.getElementById('productPrice').textContent = product.price;
+      document.getElementById('productDesc').textContent = product.desc;
+      document.getElementById('mainImg').src = product.img;
+      document.getElementById('productName').value = product.brand + ' — ' + product.title;
+      document.title = product.title + ' — SILHOUETTE';
+
+      // thumbs
+      const thumbsEl = document.getElementById('thumbs');
+      thumbsEl.innerHTML = '';
+      product.thumbs.forEach((src, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'thumb' + (i === 0 ? ' active' : '');
+        btn.innerHTML = `<img src="${src}" alt="">`;
+        btn.onclick = () => {
+          document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('mainImg').src = src;
+        };
+        thumbsEl.appendChild(btn);
+      });
+
+      // reset size
+      document.querySelectorAll('.size-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.size === 'L');
+      });
+      document.getElementById('selectedSize').value = 'L';
+
+      showPage('product');
+    }
+
+    function toggleMenu() {
+      document.getElementById('mainNav').classList.toggle('mobile-open');
+    }
+
+    // ===== FILTERS =====
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.product-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.brand === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // ===== SIZE SELECTION =====
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('selectedSize').value = btn.dataset.size;
+      });
+    });
+
+    // ===== FORMS =====
+    function handleForm(e, msg) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.textContent = 'Отправляем...';
+      btn.disabled = true;
+      setTimeout(() => {
+        alert(msg);
+        e.target.reset();
+        btn.textContent = original;
+        btn.disabled = false;
+      }, 800);
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', e => {
+      const size = document.getElementById('selectedSize').value;
+      const product = document.getElementById('productName').value;
+      handleForm(e, `Заявка отправлена!\n\nТовар: ${product}\nРазмер: ${size}\n\nМы свяжемся с вами в ближайшее время.`);
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      handleForm(e, 'Сообщение отправлено! Мы ответим вам в ближайшее время.');
+    });
+  </script>
+</body>
+</html>
