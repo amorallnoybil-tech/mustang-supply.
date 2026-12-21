@@ -197,7 +197,7 @@ async function loadProductReviews(productId){
   html+=[1,2,3,4,5].map(n=>'<button type="button" class="active" aria-label="'+n+' звёзд" onclick="chooseReviewRating('+n+')">★</button>').join('');
   html+='</div><input class="field" id="reviewDisplayName" maxlength="40" required value="'+htmlSafe(defaultName)+'" placeholder="Как тебя подписать"><textarea class="field" id="reviewBody" rows="3" maxlength="1000" minlength="10" required placeholder="Расскажи о товаре (от 10 до 1000 символов)"></textarea><button class="btn" type="submit">ОТПРАВИТЬ НА ПРОВЕРКУ ↗</button><p class="account-muted">Отзыв появится на сайте после проверки администратором. Один отзыв на товар от аккаунта.</p></form>';
  }else{
-  html+='<div class="review-form"><b>ХОЧЕШЬ ОСТАВИТЬ ОТЗЫВ?</b><p>Войди в аккаунт, чтобы оценить этот товар.</p><button class="action" onclick="closeModal(\\'productOverlay\\');openAuth(\\'login\\')">ВОЙТИ В АККАУНТ</button></div>';
+  html+='<div class="review-form"><b>ХОЧЕШЬ ОСТАВИТЬ ОТЗЫВ?</b><p>Войди в аккаунт, чтобы оценить этот товар.</p><button class="action" onclick="closeModal(&quot;productOverlay&quot;);openAuth(&quot;login&quot;)">ВОЙТИ В АККАУНТ</button></div>';
  }
  host.innerHTML=html;selectedReviewRating=5;
 }
