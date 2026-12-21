@@ -83,7 +83,32 @@ body.winter-snow-off .winter-snow{display:none}
 .cart-summary div{display:flex;flex-direction:column;gap:6px}.cart-summary span{font-size:8px;color:#888;letter-spacing:1.5px}.cart-summary b{font:600 17px var(--display)}
 .cart-checkout{width:100%}.cart-footnote{text-align:center;font-size:9px!important;color:#777!important;margin:12px 0 0}
 .cart-empty{text-align:center;padding:42px 15px}.cart-empty-icon{font-size:34px;opacity:.7;margin-bottom:15px}.cart-empty>b{font:600 25px var(--display)}.cart-empty p{color:#999;font-size:11px;margin:10px 0 22px}
-@media(max-width:520px){#cartOverlay .modal{padding:20px 15px}.cart-item{grid-template-columns:86px minmax(0,1fr);gap:12px}.cart-item-photo{height:96px}.cart-item-name{font-size:11px}.cart-item-options{font-size:8px;gap:5px 9px}.cart-item-bottom{margin-top:10px}.cart-item .remove{font-size:7px}.cart-summary b{font-size:15px}}</style></head>
+@media(max-width:520px){#cartOverlay .modal{padding:20px 15px}.cart-item{grid-template-columns:86px minmax(0,1fr);gap:12px}.cart-item-photo{height:96px}.cart-item-name{font-size:11px}.cart-item-options{font-size:8px;gap:5px 9px}.cart-item-bottom{margin-top:10px}.cart-item .remove{font-size:7px}.cart-summary b{font-size:15px}}
+/* ADMIN DASHBOARD */
+#adminOverlay .modal{width:min(1050px,100%);border-color:#66504b}
+.admin-head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;border-bottom:1px solid #333;padding:4px 0 18px;margin-bottom:18px}
+.admin-head h2{font:600 34px/.95 var(--display);margin:8px 0;text-transform:uppercase}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.admin-tabs button.active{background:var(--red);border-color:var(--red);color:#fff}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-card{background:#171717;border:1px solid #333;padding:14px;min-width:0}
+.admin-card h3{font:600 18px var(--display);margin:0 0 8px}
+.admin-card small{color:#999;font-size:9px;line-height:1.7}
+.admin-card .field{margin:5px 0 10px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-actions button{font-size:9px;padding:10px 12px}
+.admin-status{background:#1c1c1c;color:#e8d18a;border:1px solid #444;padding:7px;font-size:9px}
+.admin-order{border-bottom:1px solid #333;padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.admin-order b{font:600 17px var(--display)}
+.admin-order small{display:block;color:#999;font-size:9px;line-height:1.7;margin-top:5px}
+.admin-order-controls{display:flex;gap:7px;align-items:center}
+.admin-order-controls select{max-width:150px}
+.admin-product-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #333}
+.admin-product-row b{font-size:11px}.admin-product-row small{display:block;color:#999;font-size:9px;margin-top:4px}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-note{background:#171717;border-left:2px solid #e8d18a;padding:12px;color:#aaa;font-size:10px;line-height:1.7;margin:12px 0}
+@media(max-width:600px){#adminOverlay .modal{padding:18px 14px}.admin-grid,.admin-form-grid{grid-template-columns:1fr}.admin-order{grid-template-columns:1fr}.admin-order-controls select{max-width:none;flex:1}.admin-head h2{font-size:29px}}
+</style></head>
 <body>
 <div class="announce">❄ MUSTANG SUPPLY — WINTER EDITION · UKRAINE ❄</div>
 <div class="winter-garland" id="winterGarland" aria-hidden="true"><div class="winter-wire"></div></div>
@@ -104,6 +129,7 @@ body.winter-snow-off .winter-snow{display:none}
 <div class="overlay" id="authOverlay" onclick="outside(event,'authOverlay')"><div class="modal" style="max-width:520px"><button class="close" onclick="closeModal('authOverlay')">×</button><div class="kicker">MUSTANG SUPPLY / ACCOUNT</div><h2 id="authTitle">ВХОД В АККАУНТ</h2><div id="authContent"></div></div></div>
 <div class="overlay" id="accountOverlay" onclick="outside(event,'accountOverlay')"><div class="modal" style="max-width:720px"><button class="close" onclick="closeModal('accountOverlay')">×</button><div class="kicker">PERSONAL SPACE</div><h2>ЛИЧНЫЙ КАБИНЕТ</h2><div id="accountContent"></div></div></div>
 <div class="overlay" id="doneOverlay"><div class="modal" style="max-width:500px"><button class="close" onclick="closeModal('doneOverlay')">×</button><div class="kicker">MUSTANG SUPPLY</div><h2>ЗАКАЗ СОХРАНЁН</h2><p id="doneMessage">Заказ появился в твоём личном кабинете.</p><button class="btn" onclick="closeModal('doneOverlay')">ПОНЯТНО</button></div></div>
+<div class="overlay" id="adminOverlay" onclick="outside(event,'adminOverlay')"><div class="modal"><button class="close" onclick="closeModal('adminOverlay')">×</button><div class="admin-head"><div><div class="kicker">MUSTANG SUPPLY / CONTROL ROOM</div><h2>ПАНЕЛЬ АДМИНИСТРАТОРА</h2><p>Управление каталогом и заказами.</p></div><span class="admin-status">ADMIN ACCESS</span></div><div id="adminContent"></div></div></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -113,7 +139,7 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let authMode='login';
 let pendingPhone='';
 let currentUser=null;
-const productsData=[
+let productsData=[
 {id:1,brand:'Nike',name:'Air Max 95',kind:'Кроссовки',colors:['OG Neon','Triple Black','Black / Safety Orange'],colorImages:{"OG Neon":["https://static.nike.com/a/images/t_PDP_1728_v1/f_auto%2Cq_auto%3Aeco%2Cu_9ddf04c7-2a9a-4d76-add1-d15af8f0263d%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/d68f96e7-3ed5-4e9b-92f3-24b882dcf7ff/NIKE%2BAIR%2BMAX%2B95%2BBIG%2BBUBBLE.png"],"Triple Black":["https://d2cva83hdk3bwc.cloudfront.net/nike-air-max-95-triple-black-2016-1.jpg"],"Black / Safety Orange":["https://sportsupply.uk/cdn/shop/files/air-max-95-shoes-mNMh5m_1.jpg?crop=center&height=1200&v=1708680217&width=1200"]},sizes:['36','37','38','39','40','41','42','43','44','45','46'],image:"https://static.nike.com/a/images/t_PDP_1728_v1/f_auto%2Cq_auto%3Aeco%2Cu_9ddf04c7-2a9a-4d76-add1-d15af8f0263d%2Cc_scale%2Cfl_relative%2Cw_1.0%2Ch_1.0%2Cfl_layer_apply/d68f96e7-3ed5-4e9b-92f3-24b882dcf7ff/NIKE%2BAIR%2BMAX%2B95%2BBIG%2BBUBBLE.png",tag:'ICON',desc:'Nike Air Max 95. Выбранные расцветки: OG Neon, Triple Black и Black / Safety Orange.'},
 {id:2,brand:'Nike',name:'Air Max 95 x Corteiz',kind:'Кроссовки',colors:['Gutta Green','Pink Beam','Aegean Storm','Honey Black'],colorImages:{"Gutta Green":["https://dimension-stores.com/cdn/shop/files/Nike_Air_Max_95_SP_Corteiz_Gutta_Green-1.jpg?v=1750322858&width=3094"],"Pink Beam":["https://images.laced.com/products/92a1675f-32f6-44e0-b9fd-623f3792cabe.jpg?auto=format&fit=max&q=75&w=3840"],"Aegean Storm":["https://cdn.shopify.com/s/files/1/0604/3897/0560/products/Air-Max-95-SP-Corteiz-Aegean-Storm.png?v=1681465072"],"Honey Black":["https://www.sedsneakered.com/cdn/shop/files/Nike_air_max_95_sp_Corteiz_honey_black_Lisboa_sneaker_store.jpg?v=1761563048&width=3840"]},sizes:['36','37','38','39','40','41','42','43','44','45','46'],image:"https://dimension-stores.com/cdn/shop/files/Nike_Air_Max_95_SP_Corteiz_Gutta_Green-1.jpg?v=1750322858&width=3094",tag:'COLLAB',desc:'Коллаборация Nike x Corteiz. Конкретные фото и цветовые варианты будут добавлены после финального выбора.'},
 {id:3,brand:'Stone Island',name:'Classic Compass Hoodie',kind:'Худи',colors:['Black'],colorImages:{"Black":["https://www.theluxurystop.com.au/cdn/shop/files/277798D2-4757-477E-A4E3-55358136B3E6.jpg?v=1769673147"]},sizes:['XS','S','M','L','XL','XXL'],image:"https://www.theluxurystop.com.au/cdn/shop/files/277798D2-4757-477E-A4E3-55358136B3E6.jpg?v=1769673147",tag:'SELECTED',desc:'Классическое чёрное худи Stone Island с фирменным компасом на рукаве.'},
@@ -179,7 +205,7 @@ async function submitOrder(e){
  document.getElementById('doneMessage').textContent='Заказ №'+data.order_number+' сохранён. Его статус и подробности можно посмотреть в личном кабинете.';
  openModal('doneOverlay');
 }
-function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}function closeModal(id){document.getElementById(id).classList.remove('open');if(!document.querySelector('.overlay.open'))document.body.style.overflow=''}function outside(e,id){if(e.target.id===id)closeModal(id)}document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(x=>closeModal(x.id))});document.querySelectorAll('.section-head,.filters,.toolbar,.editorial,.footer').forEach(e=>e.classList.add('ms-scroll-reveal'));addHeroSnow();observeReveals();renderProducts();updateCount();
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}function closeModal(id){document.getElementById(id).classList.remove('open');if(!document.querySelector('.overlay.open'))document.body.style.overflow=''}function outside(e,id){if(e.target.id===id)closeModal(id)}document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(x=>closeModal(x.id))});document.querySelectorAll('.section-head,.filters,.toolbar,.editorial,.footer').forEach(e=>e.classList.add('ms-scroll-reveal'));addHeroSnow();observeReveals();renderProducts();updateCount();refreshCatalogFromDb().then(()=>renderProducts());
 
 /* Winter Edition decorations */
 (function(){
@@ -308,7 +334,7 @@ async function openAccount(){
  <div class="account-actions"><button class="btn" onclick="saveProfile()">СОХРАНИТЬ ПРОФИЛЬ</button><button class="action" onclick="startPhoneVerification()">ПОДТВЕРДИТЬ SMS</button></div>
  <div class="label">ИСТОРИЯ ЗАКАЗОВ</div>
  <div id="orderHistory">${ordersError?'<p class="account-muted">Не удалось загрузить заказы.</p>':orders?.length?orders.map(o=>`<div class="account-order"><div><b>ЗАКАЗ №${o.order_number}</b><small>${new Date(o.created_at).toLocaleString('ru-RU')} · ${Array.isArray(o.items)?o.items.reduce((n,x)=>n+(Number(x.quantity)||0),0):0} шт.</small></div><span class="account-order-status">${escapeAttr(orderStatus(o.status))}</span></div>`).join(''):'<p class="account-muted">Пока заказов нет. Они появятся здесь после оформления.</p>'}</div>
- <div class="account-actions"><button class="action" onclick="signOut()">ВЫЙТИ ИЗ АККАУНТА</button></div>`;
+ ${isAdminUser()?`<div class="account-actions"><button class="btn" onclick="openAdminPanel()">ПАНЕЛЬ АДМИНИСТРАТОРА ↗</button></div>`:''}<div class="account-actions"><button class="action" onclick="signOut()">ВЫЙТИ ИЗ АККАУНТА</button></div>`;
  openModal('accountOverlay');
 }
 function orderStatus(s){return ({pending:'Ожидает подтверждения',confirmed:'Подтверждён',processing:'Собирается',shipped:'Отправлен',delivered:'Доставлен',cancelled:'Отменён'})[s]||s||'В обработке'}
@@ -321,6 +347,101 @@ async function saveProfile(){
  toast('Профиль сохранён');
 }
 async function signOut(){await sb.auth.signOut();currentUser=null;closeModal('accountOverlay');document.getElementById('accountButton').textContent='КАБИНЕТ';toast('Ты вышел из аккаунта')}
+
+/* ADMIN DASHBOARD — protected by Supabase app_metadata role + database RLS */
+let adminProductsCache=[];
+function isAdminUser(){return currentUser?.app_metadata?.role==='admin'}
+function htmlSafe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fromDbProduct(p){return {id:Number(p.id),brand:p.brand,name:p.name,kind:p.kind||'',colors:p.colors||[],colorImages:p.color_images||{},sizes:p.sizes||[],image:p.image||'',tag:p.tag||'NEW',desc:p.description||'',price:p.price,active:p.active!==false,sort_order:p.sort_order||0}}
+async function refreshCatalogFromDb(){
+ const {data,error}=await sb.from('products').select('*').eq('active',true).order('sort_order').order('id');
+ if(error){console.warn('Catalog sync:',error.message);return}
+ if(data?.length){const dbItems=data.map(fromDbProduct),ids=new Set(dbItems.map(p=>p.id));productsData=[...productsData.filter(p=>!ids.has(Number(p.id))),...dbItems];}
+}
+async function openAdminPanel(){
+ if(!isAdminUser()){toast('Нет доступа к панели администратора');return}
+ openModal('adminOverlay');document.getElementById('adminContent').innerHTML='<p class="account-muted">Загружаем данные…</p>';
+ await loadAdminData();
+}
+async function loadAdminData(){
+ if(!isAdminUser()){document.getElementById('adminContent').innerHTML='<p class="auth-error">Доступ запрещён.</p>';return}
+ const [pr,or]=await Promise.all([
+  sb.from('products').select('*').order('sort_order').order('id'),
+  sb.from('orders').select('id,order_number,customer_name,customer_email,customer_phone,city,delivery_address,customer_comment,items,total,status,created_at').order('created_at',{ascending:false}).limit(100)
+ ]);
+ if(pr.error||or.error){document.getElementById('adminContent').innerHTML='<p class="auth-error">Не удалось загрузить данные: '+htmlSafe(pr.error?.message||or.error?.message)+'</p>';return}
+ adminProductsCache=pr.data||[];
+ const orders=or.data||[];
+ document.getElementById('adminContent').innerHTML=`
+ <div class="admin-tabs"><button class="action active" id="adminTabProducts" onclick="showAdminTab('products')">ТОВАРЫ (${adminProductsCache.length})</button><button class="action" id="adminTabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ (${orders.length})</button></div>
+ <section id="adminProductsTab">
+  <div class="admin-note">Сначала нажми «Импортировать текущий каталог», чтобы перенести уже выбранные товары сайта в базу. После этого изменения будут сохраняться в Supabase.</div>
+  <div class="admin-actions"><button class="btn" onclick="adminImportCatalog()">ИМПОРТИРОВАТЬ ТЕКУЩИЙ КАТАЛОГ</button><button class="action" onclick="adminNewProduct()">+ ДОБАВИТЬ ТОВАР</button></div>
+  <div id="adminProductEditor"></div>
+  ${adminProductsCache.map(p=>`<div class="admin-product-row"><div><b>${htmlSafe(p.brand)} — ${htmlSafe(p.name)}</b><small>ID ${p.id} · ${p.active?'В каталоге':'Скрыт'} · ${htmlSafe((p.colors||[]).join(', '))}</small></div><div class="admin-actions"><button class="action" onclick="adminEditProduct(${p.id})">ИЗМЕНИТЬ</button><button class="action" onclick="adminToggleProduct(${p.id},${!p.active})">${p.active?'СКРЫТЬ':'ВЕРНУТЬ'}</button></div></div>`).join('')||'<p class="account-muted">Пока нет товаров в базе.</p>'}
+ </section>
+ <section id="adminOrdersTab" hidden>
+  ${orders.map(o=>`<div class="admin-order"><div><b>ЗАКАЗ №${o.order_number}</b><small>${htmlSafe(o.customer_name)} · ${htmlSafe(o.customer_email)} · ${htmlSafe(o.customer_phone||'')}<br>${new Date(o.created_at).toLocaleString('ru-RU')} · ${htmlSafe(o.city||'')} · ${htmlSafe(o.delivery_address||'')}<br>${Array.isArray(o.items)?o.items.map(x=>htmlSafe(x.name||('Товар '+x.id))+' × '+Number(x.quantity||x.qty||1)+' / '+htmlSafe(x.color||'')+' / '+htmlSafe(x.size||'')).join('<br>'):''}<br>Сумма: ${htmlSafe(o.total)} · ${htmlSafe(o.customer_comment||'')}</small></div><div class="admin-order-controls"><select class="sort" id="orderStatus-${o.id}"><option value="pending" ${o.status==='pending'?'selected':''}>Ожидает</option><option value="confirmed" ${o.status==='confirmed'?'selected':''}>Подтверждён</option><option value="processing" ${o.status==='processing'?'selected':''}>Собирается</option><option value="shipped" ${o.status==='shipped'?'selected':''}>Отправлен</option><option value="delivered" ${o.status==='delivered'?'selected':''}>Доставлен</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>Отменён</option></select><button class="action" onclick="adminUpdateOrder('${o.id}')">СОХРАНИТЬ</button></div></div>`).join('')||'<p class="account-muted">Заказов пока нет.</p>'}
+ </section>`;
+}
+function showAdminTab(tab){
+ document.getElementById('adminProductsTab').hidden=tab!=='products';document.getElementById('adminOrdersTab').hidden=tab!=='orders';
+ document.getElementById('adminTabProducts').classList.toggle('active',tab==='products');document.getElementById('adminTabOrders').classList.toggle('active',tab==='orders');
+}
+function adminNewProduct(){adminProductForm(null)}
+function adminEditProduct(id){adminProductForm(adminProductsCache.find(p=>Number(p.id)===Number(id)))}
+function adminProductForm(p){
+ const x=p||{id:'',brand:'',name:'',kind:'',colors:[],color_images:{},sizes:[],image:'',tag:'NEW',description:'',price:'',active:true,sort_order:adminProductsCache.length};
+ document.getElementById('adminProductEditor').innerHTML=`
+ <div class="admin-card" style="margin-top:16px"><h3>${p?'РЕДАКТИРОВАТЬ ТОВАР':'НОВЫЙ ТОВАР'}</h3>
+ <div class="admin-form-grid">
+ <label class="form-label">Бренд<input class="field" id="apBrand" value="${htmlSafe(x.brand)}"></label>
+ <label class="form-label">Название<input class="field" id="apName" value="${htmlSafe(x.name)}"></label>
+ <label class="form-label">Категория<input class="field" id="apKind" value="${htmlSafe(x.kind)}"></label>
+ <label class="form-label">Цена<input class="field" id="apPrice" type="number" min="0" step="0.01" value="${htmlSafe(x.price??'')}" placeholder="Оставь пустым, если уточняется"></label>
+ <label class="form-label">Цвета через запятую<input class="field" id="apColors" value="${htmlSafe((x.colors||[]).join(', '))}"></label>
+ <label class="form-label">Размеры через запятую<input class="field" id="apSizes" value="${htmlSafe((x.sizes||[]).join(', '))}"></label>
+ <label class="form-label">Главное фото URL<input class="field" id="apImage" value="${htmlSafe(x.image||'')}"></label>
+ <label class="form-label">Метка<input class="field" id="apTag" value="${htmlSafe(x.tag||'NEW')}"></label>
+ </div>
+ <label class="form-label">Фотографии по цветам (JSON)<textarea class="field" id="apColorImages" rows="3">${htmlSafe(JSON.stringify(x.color_images||x.colorImages||{},null,2))}</textarea></label>
+ <label class="form-label">Описание<textarea class="field" id="apDescription" rows="2">${htmlSafe(x.description||x.desc||'')}</textarea></label>
+ <label class="form-label"><input type="checkbox" id="apActive" ${x.active!==false?'checked':''}> Показывать в каталоге</label>
+ <div class="admin-actions"><button class="btn" onclick="adminSaveProduct(${p?Number(p.id):'null'})">СОХРАНИТЬ ТОВАР</button><button class="action" onclick="document.getElementById('adminProductEditor').innerHTML=''">ОТМЕНА</button></div></div>`;
+}
+async function adminSaveProduct(id){
+ if(!isAdminUser())return;
+ const v=id?adminProductsCache.find(p=>Number(p.id)===Number(id)):null;
+ let images={};try{images=JSON.parse(document.getElementById('apColorImages').value||'{}')}catch(e){toast('Проверь JSON фотографий по цветам');return}
+ const colors=document.getElementById('apColors').value.split(',').map(x=>x.trim()).filter(Boolean);
+ const payload={brand:document.getElementById('apBrand').value.trim(),name:document.getElementById('apName').value.trim(),kind:document.getElementById('apKind').value.trim(),price:document.getElementById('apPrice').value?Number(document.getElementById('apPrice').value):null,colors,sizes:document.getElementById('apSizes').value.split(',').map(x=>x.trim()).filter(Boolean),image:document.getElementById('apImage').value.trim()||null,tag:document.getElementById('apTag').value.trim(),color_images:images,description:document.getElementById('apDescription').value.trim(),active:document.getElementById('apActive').checked,sort_order:v?.sort_order??adminProductsCache.length,updated_at:new Date().toISOString()};
+ if(!payload.brand||!payload.name){toast('Укажи бренд и название');return}
+ if(id)payload.id=Number(id);else payload.id=Math.max(0,...adminProductsCache.map(p=>Number(p.id)||0),...productsData.map(p=>Number(p.id)||0))+1;
+ const {error}=await sb.from('products').upsert(payload);
+ if(error){toast('Ошибка сохранения: '+error.message);return}
+ toast('Товар сохранён');await refreshCatalogFromDb();renderProducts();await loadAdminData();
+}
+async function adminImportCatalog(){
+ if(!isAdminUser())return;
+ const rows=productsData.map((p,i)=>({id:Number(p.id),brand:p.brand,name:p.name,kind:p.kind||'',colors:p.colors||[],color_images:p.colorImages||{},sizes:p.sizes||[],image:p.image||null,tag:p.tag||'SELECTED',description:p.desc||'',price:p.price??null,active:p.active!==false,sort_order:i,updated_at:new Date().toISOString()}));
+ const {error}=await sb.from('products').upsert(rows);
+ if(error){toast('Не удалось импортировать каталог: '+error.message);return}
+ toast('Каталог перенесён в базу');await refreshCatalogFromDb();renderProducts();await loadAdminData();
+}
+async function adminToggleProduct(id,active){
+ if(!isAdminUser())return;
+ const {error}=await sb.from('products').update({active,updated_at:new Date().toISOString()}).eq('id',id);
+ if(error){toast('Не удалось изменить товар: '+error.message);return}
+ await refreshCatalogFromDb();renderProducts();await loadAdminData();
+}
+async function adminUpdateOrder(id){
+ if(!isAdminUser())return;
+ const status=document.getElementById('orderStatus-'+id)?.value;
+ const {error}=await sb.from('orders').update({status}).eq('id',id);
+ if(error){toast('Не удалось обновить заказ: '+error.message);return}
+ toast('Статус заказа обновлён');await loadAdminData();
+}
+
 sb.auth.onAuthStateChange((event,session)=>{
  currentUser=session?.user||null;
  const b=document.getElementById('accountButton');
