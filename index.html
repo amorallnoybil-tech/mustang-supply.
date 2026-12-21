@@ -37,6 +37,20 @@ nav{display:flex;gap:28px;font-size:10px;font-weight:900;letter-spacing:1.5px;te
 @keyframes winterFall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
 body.winter-snow-off .winter-snow{display:none}
 @media(prefers-reduced-motion:reduce){.winter-bulb,.winter-flake{animation:none!important}.winter-flake{display:none}}
+
+/* Winter campaign banner and frosted product cards */
+.hero{background:radial-gradient(ellipse at 78% 42%,#263746 0,#260b12 27%,#090909 66%)}
+.hero:before{color:#d8e9f508}
+.hero-copy .eyebrow{color:#e8d18a}
+.winter-ribbon{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 22px;padding:11px 14px;width:max-content;max-width:100%;border-top:1px solid #d8e9f05c;border-bottom:1px solid #d8e9f05c;color:#d9e5ec;font-size:8px;font-weight:900;letter-spacing:2px}
+.winter-ribbon span{color:#e8d18a;font-size:12px}.winter-ribbon i{height:3px;width:3px;border-radius:50%;background:#e8d18a;box-shadow:0 0 8px #e8d18a}
+.product{position:relative;isolation:isolate;border-color:#34404a}
+.product:before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border:1px solid #dcebf012;opacity:0;transition:opacity .25s}
+.product:hover:before{opacity:1;border-color:#dcebf066;box-shadow:inset 0 0 24px #dcebf012}
+.visual{background:radial-gradient(ellipse at 50% 42%,#39434a,#171a1d 56%,#090a0b)}
+.visual:before{content:'✦  ·  ✧';position:absolute;right:13px;bottom:12px;z-index:2;color:#e4edf0;opacity:.3;font-size:13px;letter-spacing:7px;pointer-events:none}
+.product:hover .visual:before{opacity:.75;text-shadow:0 0 10px #dcebf0}
+@media(max-width:600px){.winter-ribbon{font-size:7px;gap:8px;letter-spacing:1.3px;margin:18px 0}.hero{background:radial-gradient(ellipse at 78% 42%,#263746 0,#260b12 31%,#090909 72%)}}
 </style></head>
 <body>
 <div class="announce">❄ MUSTANG SUPPLY — WINTER EDITION · UKRAINE ❄</div>
@@ -45,7 +59,7 @@ body.winter-snow-off .winter-snow{display:none}
 <button class="winter-toggle" id="winterToggle" type="button" aria-pressed="true">❄ СНЕГ: ВКЛ</button>
 
 <header><a class="logo" href="#top">MUSTANG<span>SUPPLY</span><small>WEAR THE FREEDOM</small></a><nav><a href="#catalog">Каталог</a><a href="#about">О бренде</a><a href="#contacts">Контакты</a></nav><div class="actions"><button class="action" onclick="openCart()">КОРЗИНА <span class="count" id="cartCount">0</span></button></div></header>
-<main id="top"><section class="hero"><div class="hero-copy"><div class="eyebrow">New season · selected pieces</div><h1>MUSTANG<span>SUPPLY</span></h1><p>Выбранные модели культовых брендов. Чёткий стиль. Никакого лишнего.</p><a class="btn" href="#catalog">ОТКРЫТЬ КАТАЛОГ ↗</a></div><div class="hero-side">INDEPENDENT STYLE<br><b>EST. 2026</b></div></section>
+<main id="top"><section class="hero"><div class="hero-copy"><div class="eyebrow">❄ Winter drop 2026 · selected pieces</div><h1>MUSTANG<span>SUPPLY</span></h1><p>Выбранные модели культовых брендов для холодного сезона. Чёткий стиль. Никакого лишнего.</p><div class="winter-ribbon"><span>✦</span> WINTER EDITION <i></i> SELECTED FOR THE SEASON <span>✦</span></div><a class="btn" href="#catalog">ОТКРЫТЬ КАТАЛОГ ↗</a></div><div class="hero-side">INDEPENDENT STYLE<br><b>EST. 2026</b></div></section>
 <div class="brands"><span>NIKE</span><span>STONE ISLAND</span><span>MAISON MARGIELA</span><span>POLO RALPH LAUREN</span><span>MONCLER</span></div>
 <section class="section" id="catalog"><div class="section-head"><div><div class="kicker">Curated selection / 01</div><h2>КАТАЛОГ</h2></div><p>Выбери модель, открой карточку товара и укажи размер. Стоимость и наличие уточняются перед подтверждением.</p></div>
 <div class="filters" id="filters"><button class="filter active" data-brand="all">Все</button><button class="filter" data-brand="Nike">Nike</button><button class="filter" data-brand="Stone Island">Stone Island</button><button class="filter" data-brand="Maison Margiela">Maison Margiela</button><button class="filter" data-brand="Polo Ralph Lauren">Polo Ralph Lauren</button><button class="filter" data-brand="Moncler">Moncler</button></div>
