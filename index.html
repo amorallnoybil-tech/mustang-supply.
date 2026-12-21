@@ -441,8 +441,8 @@ async function loadAdminData(){
   const productName=p?p.brand+' — '+p.name:'Товар #'+r.product_id;
   const statusLabel=r.status==='pending'?'Ожидает':r.status==='approved'?'Опубликован':'Отклонён';
   let actions='';
-  if(r.status!=='approved')actions+='<button class="action" onclick="adminSetReviewStatus(\\''+r.id+'\\',\\'approved\\')">ОДОБРИТЬ</button>';
-  if(r.status!=='rejected')actions+='<button class="action" onclick="adminSetReviewStatus(\\''+r.id+'\\',\\'rejected\\')">ОТКЛОНИТЬ</button>';
+  if(r.status!=='approved')actions+='<button class="action" onclick="adminSetReviewStatus(&quot;'+r.id+'&quot;,&quot;approved&quot;)">ОДОБРИТЬ</button>';
+  if(r.status!=='rejected')actions+='<button class="action" onclick="adminSetReviewStatus(&quot;'+r.id+'&quot;,&quot;rejected&quot;)">ОТКЛОНИТЬ</button>';
   return '<article class="review-card"><div class="review-card-head"><b>'+htmlSafe(productName)+'</b><span class="review-stars">'+('★'.repeat(r.rating))+'<span style="color:#555">'+('★'.repeat(5-r.rating))+'</span></span><small>'+htmlSafe(r.display_name)+' · '+new Date(r.created_at).toLocaleString('ru-RU')+' · '+statusLabel+'</small></div><p>'+htmlSafe(r.body)+'</p><div class="review-admin-actions">'+actions+'</div></article>';
  }).join('');
  document.getElementById('adminContent').insertAdjacentHTML('beforeend','<section id="adminReviewsTab" hidden><div class="admin-note">Проверь текст и оценку. Только одобренные отзывы видны покупателям.</div>'+(reviewHtml||'<p class="account-muted">Отзывов пока нет.</p>')+'</section>');
