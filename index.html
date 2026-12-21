@@ -275,7 +275,7 @@ async function submitAuth(){
   if(!name||!phone||!/^\+[1-9]\d{7,14}$/.test(phone)){authMessage('Укажи имя и телефон в международном формате, например +380…');return}
   if(!/^\S+@\S+\.\S+$/.test(id)){authMessage('Для регистрации укажи корректный email.');return}
   pendingPhone=phone;
-  result=await sb.auth.signUp({email:id,password,options:{data:{full_name:name,phone},emailRedirectTo:location.origin+location.pathname}});
+  result=await sb.auth.signUp({email:id,password,options:{data:{full_name:name,phone},emailRedirectTo:'https://amorallnoybil-tech.github.io/mustang-supply./'}});
   if(result.error){authMessage(result.error.message);return}
   if(result.data.session){
    currentUser=result.data.user;
