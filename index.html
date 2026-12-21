@@ -201,6 +201,8 @@ async function submitOrder(e){
  const {data,error}=await sb.from('orders').insert(payload).select('order_number,status,created_at').single();
  if(error){button.disabled=false;button.textContent='ПОДТВЕРДИТЬ ЗАКАЗ ↗';toast('Не удалось сохранить заказ: '+error.message);return}
  await sb.from('profiles').upsert({id:currentUser.id,full_name:f.get('name'),phone:f.get('phone'),updated_at:new Date().toISOString()});
+ const notice=await sb.functions.invoke('order-notification',{body:{order_number:data.order_number}});
+ if(notice.error)console.error('Order email notification failed:',notice.error);
  cart=[];saveCart();closeModal('checkoutOverlay');
  document.getElementById('doneMessage').textContent='Заказ №'+data.order_number+' сохранён. Его статус и подробности можно посмотреть в личном кабинете.';
  openModal('doneOverlay');
