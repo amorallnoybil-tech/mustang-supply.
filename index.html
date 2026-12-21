@@ -24,9 +24,26 @@ nav{display:flex;gap:28px;font-size:10px;font-weight:900;letter-spacing:1.5px;te
 .overlay{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:16px}.overlay.open{display:flex}.modal{position:relative;background:#101010;border:1px solid #393939;width:min(920px,100%);max-height:92vh;overflow:auto;padding:28px}.close{position:absolute;right:14px;top:10px;background:none;border:0;color:white;font-size:30px;z-index:3}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.modal-image{min-height:400px;background:#181818;display:flex;align-items:center;justify-content:center;overflow:hidden}.modal-image img{width:100%;height:100%;max-height:520px;object-fit:contain}.modal h2{font:600 38px/.95 var(--display);text-transform:uppercase;margin:12px 0}.modal p{color:#aaa;font-size:11px;line-height:1.8}.modal-price{font:600 27px var(--display);margin:18px 0}.label{font-size:9px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin:18px 0 9px}.sizes{display:flex;flex-wrap:wrap;gap:7px}.size{background:#171717;border:1px solid #444;color:#ddd;min-width:42px;padding:10px;font-size:10px}.size.active,.size:hover{background:var(--red);border-color:var(--red);color:white}.note{padding:12px;background:#181818;border-left:2px solid var(--red);color:#999;font-size:10px;line-height:1.7;margin:18px 0}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #292929;padding:14px 0}.cart-row small{display:block;color:#888;font-size:10px;margin-top:5px}.qty{display:flex;align-items:center;gap:12px}.qty button{background:#222;border:1px solid #444;color:white;width:28px;height:28px}.remove{border:0;background:none;color:#aaa;font-size:20px}.total{display:flex;justify-content:space-between;padding:20px 0;font:600 22px var(--display)}.field{width:100%;background:#171717;border:1px solid #383838;color:white;padding:13px;margin:6px 0 13px;outline:none}.field:focus{border-color:var(--red)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-label{font-size:9px;color:#aaa;font-weight:800;letter-spacing:1px;text-transform:uppercase}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:#eee;color:#111;padding:12px 18px;font-size:11px;font-weight:800;z-index:80;transition:.25s}.toast.show{transform:translateX(-50%) translateY(0)}
 @media(max-width:800px){nav{display:none}.hero{min-height:570px;padding:70px 6%}.hero-side{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual{height:290px}.brands span{font-size:13px}.section{padding:65px 4%}.editorial{margin:0 4% 65px}.modal-grid{grid-template-columns:1fr}.modal-image{min-height:260px;max-height:340px}.modal{padding:22px}.modal h2{font-size:32px}}
 @media(max-width:520px){header{height:65px;padding:0 4%}.logo{font-size:21px}.actions{gap:6px}.action{padding:9px 8px;font-size:9px}.hero{min-height:520px}.hero h1{font-size:68px}.brands{grid-template-columns:repeat(3,1fr)}.brands span{padding:14px 4px;font-size:12px}.section-head{display:block}.section-head p{margin-top:14px}.grid{gap:8px}.visual{height:215px}.info{padding:12px}.name{font-size:11px}.variant{font-size:9px}.price{font-size:16px}.filter{padding:9px 10px}.toolbar{flex-direction:column}.search{max-width:none;width:100%}.sort{width:100%}.editorial{padding:28px 22px}.editorial-mark{display:none}.form-grid{grid-template-columns:1fr}.modal{padding:18px}.modal-image{min-height:220px}}
+
+/* MUSTANG SUPPLY — WINTER EDITION */
+.winter-garland{position:fixed;top:0;left:0;width:100%;height:25px;z-index:100;pointer-events:none;overflow:hidden}
+.winter-wire{position:absolute;top:3px;left:-2%;width:104%;height:17px;border-top:1px solid #777;border-radius:50% 50% 0 0}
+.winter-bulb{position:absolute;top:7px;width:7px;height:11px;border-radius:50%;background:var(--bulb);box-shadow:0 0 5px 2px var(--bulb),0 0 13px 3px var(--bulb);animation:winterGlow var(--speed,2s) ease-in-out infinite alternate}
+.winter-snow{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.winter-flake{position:absolute;top:-14px;left:var(--left);color:#fff;opacity:var(--opacity);font-size:var(--size);animation:winterFall var(--duration) linear var(--delay) infinite}
+.winter-toggle{position:fixed;right:16px;bottom:16px;z-index:110;border:1px solid #777;background:#111;color:#fff;border-radius:30px;padding:10px 14px;font-size:10px;font-weight:800;letter-spacing:1px;box-shadow:0 3px 18px #0008}
+.winter-toggle:hover{border-color:#e8d18a;color:#e8d18a}
+@keyframes winterGlow{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+@keyframes winterFall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+body.winter-snow-off .winter-snow{display:none}
+@media(prefers-reduced-motion:reduce){.winter-bulb,.winter-flake{animation:none!important}.winter-flake{display:none}}
 </style></head>
 <body>
-<div class="announce">MUSTANG SUPPLY — SELECTED STREETWEAR · UKRAINE</div>
+<div class="announce">❄ MUSTANG SUPPLY — WINTER EDITION · UKRAINE ❄</div>
+<div class="winter-garland" id="winterGarland" aria-hidden="true"><div class="winter-wire"></div></div>
+<div class="winter-snow" id="winterSnow" aria-hidden="true"></div>
+<button class="winter-toggle" id="winterToggle" type="button" aria-pressed="true">❄ СНЕГ: ВКЛ</button>
+
 <header><a class="logo" href="#top">MUSTANG<span>SUPPLY</span><small>WEAR THE FREEDOM</small></a><nav><a href="#catalog">Каталог</a><a href="#about">О бренде</a><a href="#contacts">Контакты</a></nav><div class="actions"><button class="action" onclick="openCart()">КОРЗИНА <span class="count" id="cartCount">0</span></button></div></header>
 <main id="top"><section class="hero"><div class="hero-copy"><div class="eyebrow">New season · selected pieces</div><h1>MUSTANG<span>SUPPLY</span></h1><p>Выбранные модели культовых брендов. Чёткий стиль. Никакого лишнего.</p><a class="btn" href="#catalog">ОТКРЫТЬ КАТАЛОГ ↗</a></div><div class="hero-side">INDEPENDENT STYLE<br><b>EST. 2026</b></div></section>
 <div class="brands"><span>NIKE</span><span>STONE ISLAND</span><span>MAISON MARGIELA</span><span>POLO RALPH LAUREN</span><span>MONCLER</span></div>
@@ -71,4 +88,41 @@ function changeQty(i,n){cart[i].qty+=n;if(cart[i].qty<1)cart.splice(i,1);saveCar
 function checkout(){if(!cart.length)return;closeModal('cartOverlay');document.getElementById('checkoutContent').innerHTML=`<form onsubmit="submitOrder(event)"><div class="form-grid"><label class="form-label">Имя<input class="field" name="name" required placeholder="Ваше имя"></label><label class="form-label">Телефон<input class="field" name="phone" required placeholder="+380..."></label><label class="form-label">Email<input class="field" name="email" type="email" placeholder="name@example.com"></label><label class="form-label">Город<input class="field" name="city" required placeholder="Город"></label></div><label class="form-label">Отделение / адрес<input class="field" name="address" required placeholder="Адрес или номер отделения"></label><label class="form-label">Комментарий<textarea class="field" name="comment" rows="3"></textarea></label><div class="note">После нажатия откроется почтовое приложение с готовым письмом на mustangsupplyshop@gmail.com. Проверь его и отправь заказ.</div><button class="btn" type="submit">ПЕРЕЙТИ К ОТПРАВКЕ EMAIL ↗</button></form>`;openModal('checkoutOverlay')}
 function submitOrder(e){e.preventDefault();let f=new FormData(e.target);let lines=cart.map((x,i)=>{let p=productsData.find(p=>p.id===x.id);return `${i+1}. ${p.brand} — ${p.name}\nРазмер: ${x.size}\nЦвет / вариант: ${x.color}\nКоличество: ${x.qty}`}).join('\n\n');let subject=`Заказ MUSTANG SUPPLY — ${f.get('name')}`;let body=`Здравствуйте! Хочу оформить заказ на MUSTANG SUPPLY.\n\n${lines}\n\nКонтактные данные\nИмя: ${f.get('name')}\nТелефон: ${f.get('phone')}\nEmail покупателя: ${f.get('email')||'не указан'}\nГород: ${f.get('city')}\nОтделение / адрес: ${f.get('address')}\nКомментарий: ${f.get('comment')||'нет'}\n\nПрошу подтвердить наличие, стоимость и условия доставки.`;let mailto=`mailto:mustangsupplyshop@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;window.location.href=mailto;cart=[];saveCart();closeModal('checkoutOverlay');openModal('doneOverlay')}
 function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}function closeModal(id){document.getElementById(id).classList.remove('open');if(!document.querySelector('.overlay.open'))document.body.style.overflow=''}function outside(e,id){if(e.target.id===id)closeModal(id)}document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(x=>closeModal(x.id))});renderProducts();updateCount();
+
+/* Winter Edition decorations */
+(function(){
+ const garland=document.getElementById('winterGarland');
+ const snow=document.getElementById('winterSnow');
+ const toggle=document.getElementById('winterToggle');
+ if(!garland||!snow||!toggle)return;
+ const colors=['#ff4d4d','#f4d06f','#6bd68b','#78bfff','#fff1c1'];
+ for(let i=0;i<34;i++){
+  const bulb=document.createElement('span');
+  bulb.className='winter-bulb';
+  bulb.style.left=(2+i*2.9)+'%';
+  bulb.style.setProperty('--bulb',colors[i%colors.length]);
+  bulb.style.setProperty('--speed',(1.2+(i%5)*.45)+'s');
+  bulb.style.animationDelay=(-Math.random()*2)+'s';
+  garland.appendChild(bulb);
+ }
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ for(let i=0;i<65&&!reduced;i++){
+  const flake=document.createElement('span');
+  flake.className='winter-flake';
+  flake.textContent=i%4===0?'❄':'·';
+  flake.style.setProperty('--left',Math.random()*100+'%');
+  flake.style.setProperty('--size',(8+Math.random()*13)+'px');
+  flake.style.setProperty('--opacity',(0.25+Math.random()*.65).toFixed(2));
+  flake.style.setProperty('--duration',(9+Math.random()*15)+'s');
+  flake.style.setProperty('--delay',(-Math.random()*20)+'s');
+  flake.style.setProperty('--drift',(Math.random()*100-50)+'px');
+  snow.appendChild(flake);
+ }
+ let enabled=true;
+ try{enabled=localStorage.getItem('ms_winter_snow')!=='off'}catch(e){}
+ function apply(){document.body.classList.toggle('winter-snow-off',!enabled);toggle.textContent=enabled?'❄ СНЕГ: ВКЛ':'❄ СНЕГ: ВЫКЛ';toggle.setAttribute('aria-pressed',String(enabled))}
+ toggle.addEventListener('click',function(){enabled=!enabled;try{localStorage.setItem('ms_winter_snow',enabled?'on':'off')}catch(e){}apply()});
+ apply();
+})();
+
 </script></body></html>
