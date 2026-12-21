@@ -416,15 +416,16 @@ async function openAdminPanel(){
 }
 async function loadAdminData(){
  if(!isAdminUser()){document.getElementById('adminContent').innerHTML='<p class="auth-error">Доступ запрещён.</p>';return}
- const [pr,or]=await Promise.all([
+ const [pr,or,rr]=await Promise.all([
   sb.from('products').select('*').order('sort_order').order('id'),
-  sb.from('orders').select('id,order_number,customer_name,customer_email,customer_phone,city,delivery_address,customer_comment,items,total,status,created_at').order('created_at',{ascending:false}).limit(100)
+  sb.from('orders').select('id,order_number,customer_name,customer_email,customer_phone,city,delivery_address,customer_comment,items,total,status,created_at').order('created_at',{ascending:false}).limit(100),
+  sb.from('product_reviews').select('id,product_id,user_id,display_name,rating,body,status,created_at').order('created_at',{ascending:false}).limit(100)
  ]);
- if(pr.error||or.error){document.getElementById('adminContent').innerHTML='<p class="auth-error">Не удалось загрузить данные: '+htmlSafe(pr.error?.message||or.error?.message)+'</p>';return}
+ if(pr.error||or.error||rr.error){document.getElementById('adminContent').innerHTML='<p class="auth-error">Не удалось загрузить данные: '+htmlSafe(pr.error?.message||or.error?.message||rr.error?.message)+'</p>';return}
  adminProductsCache=pr.data||[];
- const orders=or.data||[];
+ const orders=or.data||[],reviews=rr.data||[];
  document.getElementById('adminContent').innerHTML=`
- <div class="admin-tabs"><button class="action active" id="adminTabProducts" onclick="showAdminTab('products')">ТОВАРЫ (${adminProductsCache.length})</button><button class="action" id="adminTabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ (${orders.length})</button></div>
+ <div class="admin-tabs"><button class="action active" id="adminTabProducts" onclick="showAdminTab('products')">ТОВАРЫ (${adminProductsCache.length})</button><button class="action" id="adminTabOrders" onclick="showAdminTab('orders')">ЗАКАЗЫ (${orders.length})</button><button class="action" id="adminTabReviews" onclick="showAdminTab('reviews')">ОТЗЫВЫ (${reviews.filter(r=>r.status==='pending').length})</button></div>
  <section id="adminProductsTab">
   <div class="admin-note">Сначала нажми «Импортировать текущий каталог», чтобы перенести уже выбранные товары сайта в базу. После этого изменения будут сохраняться в Supabase.</div>
   <div class="admin-actions"><button class="btn" onclick="adminImportCatalog()">ИМПОРТИРОВАТЬ ТЕКУЩИЙ КАТАЛОГ</button><button class="action" onclick="adminNewProduct()">+ ДОБАВИТЬ ТОВАР</button></div>
