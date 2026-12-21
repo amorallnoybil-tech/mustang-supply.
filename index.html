@@ -160,6 +160,52 @@ body.winter-snow-off .winter-snow{display:none}
 .info>*{position:relative;z-index:1}
 @media(max-width:520px){.info:before{height:23px}.info:after{font-size:23px;right:6px;bottom:5px}}
 @media(prefers-reduced-motion:reduce){.info:before{filter:none}}
+
+/* About page */
+.about-page{margin:0 5% 90px;background:#0c0c0c;border:1px solid #292929;overflow:hidden}
+.about-hero{position:relative;min-height:410px;padding:68px 7%;display:flex;align-items:center;justify-content:space-between;overflow:hidden;background:radial-gradient(ellipse at 78% 42%,#4b111b 0%,#211014 32%,#101010 70%)}
+.about-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0c0c55,transparent 75%);pointer-events:none}
+.about-hero-copy{position:relative;z-index:1;max-width:590px}
+.about-hero h2{font:700 clamp(48px,8vw,100px)/.83 var(--display);letter-spacing:-.04em;margin:20px 0;text-transform:uppercase}
+.about-hero h2 span{color:#b78b55}
+.about-lead{max-width:390px;color:#c2c2c2;font-size:14px;line-height:1.8;margin:25px 0}
+.about-cta{display:inline-flex;gap:24px;align-items:center;border:1px solid #8d6b48;padding:14px 18px;color:#eee;text-decoration:none;font-size:10px;letter-spacing:.12em}
+.about-cta span{color:#d4a66d;font-size:17px}
+.about-monogram{font:700 clamp(130px,23vw,300px)/.8 var(--display);color:#ffffff09;letter-spacing:-.1em;position:absolute;right:7%;top:50%;transform:translateY(-50%);user-select:none}
+.about-season{position:absolute;bottom:20px;right:7%;font-size:8px;letter-spacing:.22em;color:#8d8580}
+.about-intro{padding:75px 9% 55px;max-width:900px}
+.about-intro h3,.about-order h3{font:600 clamp(32px,5vw,58px)/.98 var(--display);text-transform:uppercase;margin:15px 0 20px}
+.about-intro>p{max-width:650px;color:#aaa;font-size:13px;line-height:2}
+.about-values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #292929;border-bottom:1px solid #292929}
+.about-value{padding:34px 9%;border-right:1px solid #292929}
+.about-value:last-child{border-right:0}
+.about-value>span,.about-order li>b{font-size:9px;letter-spacing:.16em;color:#c49a68}
+.about-value h4{font:600 20px var(--display);text-transform:uppercase;margin:20px 0 12px}
+.about-value p{color:#999;font-size:11px;line-height:1.9;margin:0}
+.about-order{padding:65px 9%;display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;background:linear-gradient(120deg,#141414,#171013)}
+.about-order ol{list-style:none;margin:0;padding:0}
+.about-order li{display:flex;gap:22px;padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid #30272a}
+.about-order li:last-child{margin-bottom:0}
+.about-order li>b{font:600 15px var(--display);padding-top:2px}
+.about-order li strong{font-size:12px;letter-spacing:.04em}
+.about-order li p{font-size:11px;line-height:1.7;color:#999;margin:7px 0 0}
+.about-bottom{padding:22px 9%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:#111}
+.about-bottom span{font-size:9px;letter-spacing:.2em;color:#888}
+.about-bottom a{font-size:9px;letter-spacing:.13em;color:#d0a16c;text-decoration:none}
+@media(max-width:700px){
+ .about-page{margin:0 4% 60px}
+ .about-hero{min-height:360px;padding:48px 7%}
+ .about-hero h2{font-size:clamp(48px,14vw,76px)}
+ .about-monogram{right:4%;font-size:145px}
+ .about-season{font-size:7px;right:7%;max-width:75%;text-align:right}
+ .about-intro{padding:48px 7% 35px}
+ .about-values{grid-template-columns:1fr}
+ .about-value{padding:25px 7%;border-right:0;border-bottom:1px solid #292929}
+ .about-value:last-child{border-bottom:0}
+ .about-value h4{margin:13px 0 8px}
+ .about-order{padding:45px 7%;grid-template-columns:1fr;gap:22px}
+ .about-bottom{padding:20px 7%;align-items:flex-start;flex-direction:column}
+}
 </style></head>
 <body>
 <div class="announce">❄ MUSTANG SUPPLY — WINTER EDITION · UKRAINE ❄</div>
@@ -167,13 +213,44 @@ body.winter-snow-off .winter-snow{display:none}
 <div class="winter-snow" id="winterSnow" aria-hidden="true"></div>
 <button class="winter-toggle" id="winterToggle" type="button" aria-pressed="true">❄ СНЕГ: ВКЛ</button>
 
-<header><a class="logo" href="#top">MUSTANG<span>SUPPLY</span><small>WEAR THE FREEDOM</small></a><nav><a href="#catalog">Каталог</a><a href="#about">О бренде</a><a href="#contacts">Контакты</a></nav><div class="actions"><button class="action" id="accountButton" onclick="openAccount()">КАБИНЕТ</button><button class="action" onclick="openCart()">КОРЗИНА <span class="count" id="cartCount">0</span></button></div></header>
+<header><a class="logo" href="#top">MUSTANG<span>SUPPLY</span><small>WEAR THE FREEDOM</small></a><nav><a href="#catalog">Каталог</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav><div class="actions"><button class="action" id="accountButton" onclick="openAccount()">КАБИНЕТ</button><button class="action" onclick="openCart()">КОРЗИНА <span class="count" id="cartCount">0</span></button></div></header>
 <main id="top"><section class="hero"><div class="hero-copy"><div class="eyebrow">❄ Winter drop 2026 · selected pieces</div><h1>MUSTANG<span>SUPPLY</span></h1><p>Выбранные модели культовых брендов для холодного сезона. Чёткий стиль. Никакого лишнего.</p><div class="winter-ribbon"><span>✦</span> WINTER EDITION <i></i> SELECTED FOR THE SEASON <span>✦</span></div><a class="btn" href="#catalog">ОТКРЫТЬ КАТАЛОГ ↗</a></div><div class="hero-side">INDEPENDENT STYLE<br><b>EST. 2026</b></div></section>
 <div class="brands"><span>NIKE</span><span>STONE ISLAND</span><span>MAISON MARGIELA</span><span>POLO RALPH LAUREN</span><span>MONCLER</span></div>
 <section class="section" id="catalog"><div class="section-head"><div><div class="kicker">Curated selection / 01</div><h2>КАТАЛОГ</h2></div><p>Выбери модель, открой карточку товара и укажи размер. Стоимость и наличие уточняются перед подтверждением.</p></div>
 <div class="filters" id="filters"><button class="filter active" data-brand="all">Все</button><button class="filter" data-brand="Nike">Nike</button><button class="filter" data-brand="Stone Island">Stone Island</button><button class="filter" data-brand="Maison Margiela">Maison Margiela</button><button class="filter" data-brand="Polo Ralph Lauren">Polo Ralph Lauren</button><button class="filter" data-brand="Moncler">Moncler</button></div>
 <div class="toolbar"><input class="search" id="search" placeholder="Поиск по каталогу..." oninput="renderProducts()"><select class="sort" id="sort" onchange="renderProducts()"><option value="default">Сначала выбранные</option><option value="name">По названию</option></select></div><div class="grid" id="products"></div></section>
-<section class="editorial" id="about"><div><div class="kicker">MUSTANG SUPPLY</div><h2>WEAR THE<br>FREEDOM.</h2><p>Магазин с подборкой streetwear и premium casual. По каждому заказу менеджер отдельно подтверждает наличие, размер и итоговую стоимость.</p></div><div class="editorial-mark">MS</div></section>
+<section class="about-page" id="about">
+  <div class="about-hero">
+    <div class="about-hero-copy">
+      <div class="kicker">WHO WE ARE / MUSTANG SUPPLY</div>
+      <h2>WEAR THE<br><span>FREEDOM.</span></h2>
+      <p class="about-lead">Стиль — это не просто то, что ты носишь. Это то, как ты выражаешь себя каждый день.</p>
+      <a class="about-cta" href="#catalog">ВЫБРАТЬ СВОЙ СТИЛЬ <span>↗</span></a>
+    </div>
+    <div class="about-monogram" aria-hidden="true">MS</div>
+    <div class="about-season">STREETWEAR · PREMIUM CASUAL · EVERYDAY</div>
+  </div>
+  <div class="about-intro">
+    <div class="kicker">О MUSTANG SUPPLY</div>
+    <h3>Вещи, которые<br>говорят за тебя.</h3>
+    <p>MUSTANG SUPPLY — магазин с подборкой streetwear и premium casual. Мы собрали каталог вещей и обуви, в котором можно найти основу повседневного образа и детали для собственного стиля.</p>
+  </div>
+  <div class="about-values">
+    <article class="about-value"><span>01 / SELECTION</span><h4>Выбор с характером</h4><p>В каталоге — одежда и обувь разных направлений, чтобы ты мог подобрать то, что подходит именно твоему стилю.</p></article>
+    <article class="about-value"><span>02 / DETAILS</span><h4>Важна каждая деталь</h4><p>Показываем доступные варианты, цвета и размеры, чтобы перед заказом было проще определиться.</p></article>
+    <article class="about-value"><span>03 / SUPPORT</span><h4>На связи с тобой</h4><p>Менеджер поможет уточнить наличие, размер, стоимость и детали доставки до подтверждения заказа.</p></article>
+  </div>
+  <div class="about-order">
+    <div><div class="kicker">HOW IT WORKS</div><h3>От выбора<br>до получения.</h3></div>
+    <ol>
+      <li><b>01</b><div><strong>Выбираешь товар</strong><p>Добавляешь понравившиеся позиции в корзину.</p></div></li>
+      <li><b>02</b><div><strong>Оставляешь заявку</strong><p>Указываешь контактные данные и удобный способ доставки.</p></div></li>
+      <li><b>03</b><div><strong>Подтверждаем детали</strong><p>Менеджер связывается с тобой и уточняет наличие, размер и итоговую стоимость.</p></div></li>
+      <li><b>04</b><div><strong>Получаешь заказ</strong><p>После согласования деталей заказ отправляется выбранной службой доставки.</p></div></li>
+    </ol>
+  </div>
+  <div class="about-bottom"><span>FIND YOUR STYLE. MAKE IT YOURS.</span><a href="#contacts">СВЯЗАТЬСЯ С НАМИ ↗</a></div>
+</section>
 </main><footer class="footer" id="contacts"><div class="footer-brand"><a class="logo" href="#top">MUSTANG<span>SUPPLY</span><small>WEAR THE FREEDOM</small></a><p>Selected streetwear. Made for everyday movement.</p></div><div class="footer-col"><h3>ДОСТАВКА</h3><p>Новая почта</p><p>Укрпочта</p><p>Стоимость и сроки зависят от выбранной службы и сообщаются менеджером до подтверждения заказа.</p></div><div class="footer-col"><h3>ОПЛАТА</h3><p>Способ и условия оплаты согласовываются с менеджером после оформления заявки и до подтверждения заказа.</p></div><div class="footer-col"><h3>ВОЗВРАТ И ОБМЕН</h3><p>Если возник вопрос по размеру, товару или возврату, напиши нам до отправки или сразу после получения — поможем согласовать дальнейшие действия.</p></div><div class="footer-bottom"><div class="footer-col"><h3>КОНТАКТЫ</h3><p>Заказы: <a href="mailto:mustangsupplyshop@gmail.com">mustangsupplyshop@gmail.com</a></p><p>Telegram: <a href="https://t.me/mustangsupports" target="_blank" rel="noopener noreferrer">@mustangsupports</a></p></div><small>© 2026 MUSTANG SUPPLY</small></div></footer>
 <div class="overlay" id="productOverlay" onclick="outside(event,'productOverlay')"><div class="modal"><button class="close" onclick="closeModal('productOverlay')">×</button><div id="productDetail"></div></div></div>
 <div class="overlay" id="cartOverlay" onclick="outside(event,'cartOverlay')"><div class="modal" style="max-width:650px"><button class="close" onclick="closeModal('cartOverlay')">×</button><div class="kicker">YOUR SELECTION</div><h2>КОРЗИНА</h2><div id="cartContent"></div></div></div>
