@@ -652,6 +652,7 @@ sb.auth.onAuthStateChange((event,session)=>{
 <script>
 /* Only display genuine GLB/GLTF assets. Never substitute primitive demo geometry for a real product. */
 window.MS_3D_MODELS=window.MS_3D_MODELS||{};
+window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil-tech/mustang-supply./main/assets/3d/nike-air-max-95-og-neon.gltf'};
 (function(){
  const originalOpenProduct=window.openProduct;
  if(typeof originalOpenProduct!=='function')return;
