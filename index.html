@@ -631,4 +631,65 @@ sb.auth.onAuthStateChange((event,session)=>{
 });
 (async()=>{const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;const b=document.getElementById('accountButton');if(b)b.textContent=currentUser?'МОЙ АККАУНТ':'КАБИНЕТ'})();
 
-</script></body></html>
+</script>
+<style>
+/* MUSTANG SUPPLY — 3D STUDIO */
+.ms3d-wrap{margin-top:10px}
+.ms3d-stage{height:470px;min-height:280px;position:relative;overflow:hidden;border:1px solid #394047;background:radial-gradient(ellipse at 50% 40%,#30383d 0,#171a1c 58%,#090a0b);display:flex;align-items:center;justify-content:center}
+.ms3d-stage model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#e8d18a}
+.ms3d-hint{position:absolute;left:12px;top:12px;z-index:2;background:#090909c9;border:1px solid #ffffff25;color:#ddd;padding:7px 9px;font-size:8px;letter-spacing:1px;pointer-events:none}
+.ms3d-empty{max-width:290px;padding:24px;text-align:center;color:#aaa;font-size:10px;line-height:1.8}
+.ms3d-empty strong{display:block;color:#e8d18a;font:600 25px var(--display);margin-bottom:8px}
+.ms3d-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.ms3d-tabs button{background:#171717;border:1px solid #414141;color:#aaa;padding:10px 12px;font-size:8px;font-weight:900;letter-spacing:1px}
+.ms3d-tabs button.active,.ms3d-tabs button:hover{border-color:#e8d18a;color:#e8d18a}
+@media(max-width:800px){.ms3d-stage{height:340px;min-height:260px}}
+@media(max-width:520px){.ms3d-stage{height:285px;min-height:230px}}
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+/* 3D asset registry: add public .glb/.gltf URLs by product ID when assets are ready. */
+window.MS_3D_MODELS = window.MS_3D_MODELS || {};
+(function(){
+ const originalOpenProduct=window.openProduct;
+ window.openProduct=function(id){
+  originalOpenProduct(id);
+  const p=window.productsData && window.productsData.find(x=>Number(x.id)===Number(id));
+  const host=document.getElementById('productGallery');
+  if(!p||!host)return;
+  const assets=window.MS_3D_MODELS[Number(id)]||{};
+  const hasMannequin=!!assets.mannequin,hasProduct=!!assets.product;
+  if(!hasMannequin&&!hasProduct)return;
+  const gallery=host.querySelector('.modal-image');
+  if(!gallery)return;
+  const viewer=document.createElement('div');
+  viewer.className='ms3d-wrap';
+  function render(mode){
+   const url=mode==='mannequin'?assets.mannequin:mode==='product'?assets.product:'';
+   const stage=document.createElement('div');
+   stage.className='ms3d-stage';
+   if(url){
+    stage.innerHTML='<span class="ms3d-hint">DRAG TO ROTATE · 360°</span>';
+    const mv=document.createElement('model-viewer');
+    mv.setAttribute('src',url);mv.setAttribute('alt',p.brand+' '+p.name);
+    mv.setAttribute('camera-controls','');mv.setAttribute('touch-action','pan-y');
+    mv.setAttribute('auto-rotate','');mv.setAttribute('rotation-per-second','22deg');
+    mv.setAttribute('shadow-intensity','1');mv.setAttribute('environment-image','neutral');
+    stage.appendChild(mv);
+   }else{
+    stage.innerHTML='<div class="ms3d-empty"><strong>3D STUDIO</strong>Для этого режима ещё не загружена 3D-модель. Добавим файл GLB/GLTF, чтобы включить вращение на 360°.</div>';
+   }
+   viewer.replaceChildren(stage);
+   const tabs=document.createElement('div');tabs.className='ms3d-tabs';
+   [['mannequin','НА МОДЕЛИ',hasMannequin],['product','ОТДЕЛЬНО · 360°',hasProduct]].forEach(([key,label,available])=>{
+    if(!available)return;
+    const b=document.createElement('button');b.textContent=label;b.classList.toggle('active',key===mode);
+    b.addEventListener('click',()=>render(key));tabs.appendChild(b);
+   });
+   viewer.appendChild(tabs);
+  }
+  gallery.replaceWith(viewer);render(hasMannequin?'mannequin':'product');
+ };
+})();
+</script>
+</body></html>
