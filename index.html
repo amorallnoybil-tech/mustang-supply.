@@ -633,21 +633,25 @@ sb.auth.onAuthStateChange((event,session)=>{
 
 </script>
 <style>
-/* MUSTANG SUPPLY — 3D STUDIO */
+/* MUSTANG SUPPLY — REAL 3D VIEWER */
 .ms3d-wrap{margin-top:10px}
-.ms3d-stage{height:470px;min-height:280px;position:relative;overflow:hidden;border:1px solid #394047;background:radial-gradient(ellipse at 50% 40%,#30383d 0,#171a1c 58%,#090a0b);display:flex;align-items:center;justify-content:center}
+.ms3d-stage{height:470px;min-height:280px;position:relative;overflow:hidden;border:1px solid #3b3b3b;background:radial-gradient(ellipse at 50% 38%,#252525 0,#141414 58%,#090909);display:flex;align-items:center;justify-content:center}
 .ms3d-stage model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#e8d18a}
-.ms3d-hint{position:absolute;left:12px;top:12px;z-index:2;background:#090909c9;border:1px solid #ffffff25;color:#ddd;padding:7px 9px;font-size:8px;letter-spacing:1px;pointer-events:none}
-.ms3d-empty{max-width:290px;padding:24px;text-align:center;color:#aaa;font-size:10px;line-height:1.8}
-.ms3d-empty strong{display:block;color:#e8d18a;font:600 25px var(--display);margin-bottom:8px}
+.ms3d-hint{position:absolute;left:12px;top:12px;z-index:2;background:#090909d9;border:1px solid #ffffff25;color:#ddd;padding:8px 10px;font-size:8px;letter-spacing:1px;pointer-events:none}
+.ms3d-empty{max-width:340px;padding:26px;text-align:center;color:#aaa;font-size:10px;line-height:1.9}
+.ms3d-empty strong{display:block;color:#e8d18a;font:600 27px var(--display);letter-spacing:1px;margin-bottom:10px}
+.ms3d-empty span{display:block;color:#eee;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:7px}
 .ms3d-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 .ms3d-tabs button{background:#171717;border:1px solid #414141;color:#aaa;padding:10px 12px;font-size:8px;font-weight:900;letter-spacing:1px}
 .ms3d-tabs button.active,.ms3d-tabs button:hover{border-color:#e8d18a;color:#e8d18a}
+.ms3d-status{margin-top:9px;padding:11px 13px;border:1px solid #292929;background:#121212;color:#999;font-size:9px;line-height:1.7}
+.ms3d-status b{color:#e8d18a;letter-spacing:1px}
 @media(max-width:800px){.ms3d-stage{height:340px;min-height:260px}}
 @media(max-width:520px){.ms3d-stage{height:285px;min-height:230px}}
 </style>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+<script>
+/* Only display genuine GLB/GLTF assets. Never substitute primitive demo geometry for a real product. */
+window.MS_3D_MODELS=window.MS_3D_MODELS||{};
 (function(){
  const originalOpenProduct=window.openProduct;
  if(typeof originalOpenProduct!=='function')return;
@@ -656,129 +660,40 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const p=typeof productsData!=='undefined'&&productsData.find(x=>Number(x.id)===Number(id));
   const host=document.getElementById('productGallery');
   if(!p||!host)return;
+  const assets=window.MS_3D_MODELS[Number(id)]||{};
+  const modes=[['mannequin','НА МОДЕЛИ',assets.mannequin],['product','ОТДЕЛЬНО · 360°',assets.product]].filter(x=>typeof x[2]==='string'&&x[2].trim());
+  if(!modes.length){
+   const note=document.createElement('div');
+   note.className='ms3d-status';
+   note.innerHTML='<b>3D STUDIO / В РАЗРАБОТКЕ</b><br>Для этой модели пока нет настоящего 3D-файла. Сейчас показываем оригинальные фотографии товара — без поддельной 3D-заготовки.';
+   host.appendChild(note);
+   return;
+  }
   const old=host.querySelector('.modal-image');
   if(!old)return;
   const wrap=document.createElement('div');wrap.className='ms3d-wrap';
   const stage=document.createElement('div');stage.className='ms3d-stage';
-  stage.innerHTML='<span class="ms3d-hint">DRAG TO ROTATE · 360°</span>';
   const tabs=document.createElement('div');tabs.className='ms3d-tabs';
   wrap.append(stage,tabs);old.replaceWith(wrap);
-  const footwear=/кроссов|обув|sneaker|shoe/i.test(p.kind+' '+p.name);
-  let mode='mannequin',scene,camera,renderer,object,raf,drag=false,lastX=0,lastY=0,auto=true;
-  const palette={black:0x252729,navy:0x18283a,white:0xd9d9d5,grey:0x777b7e,accent:0xc7a96b};
-  function material(color,rough=.72){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:.04})}
-  function roundedBox(parent,w,h,d,x,y,z,mat,r=.08){
-   const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
-  }
-  function makeShoe(parent){
-   const g=new THREE.Group();parent.add(g);
-   const upper=material(p.brand==='Nike'?0x282b2d:0x252525),sole=material(0xd8d8d2),detail=material(0xaaa9a2);
-   const base=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.92,6,12),sole);base.rotation.z=Math.PI/2;base.scale.set(1,.48,.52);base.position.y=.18;g.add(base);
-   const body=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.78,6,12),upper);body.rotation.z=Math.PI/2;body.scale.set(1,.55,.55);body.position.set(-.02,.34,0);g.add(body);
-   const toe=new THREE.Mesh(new THREE.SphereGeometry(.22,24,16),upper);toe.scale.set(1.25,.7,1);toe.position.set(.52,.34,0);g.add(toe);
-   for(let i=0;i<5;i++){const lace=roundedBox(g,.26,.025,.035,-.12+i*.09,.52,.0,detail,.01);lace.rotation.z=-.12}
-   const heel=roundedBox(g,.18,.22,.42,-.53,.39,0,detail,.04);
-   for(let i=0;i<4;i++){const stripe=roundedBox(g,.32,.035,.018,.02,.34,.255-i*.13,detail,.015);stripe.rotation.z=-.15}
-   g.rotation.z=-.04;return g;
-  }
-  function makeHoodie(parent,mat){
-   const g=new THREE.Group();parent.add(g);
-   const torso=new THREE.Mesh(new THREE.CylinderGeometry(.43,.52,.95,32,1),mat);torso.position.y=.65;g.add(torso);
-   const shoulders=new THREE.Mesh(new THREE.SphereGeometry(.48,32,20),mat);shoulders.scale.set(1,.42,.62);shoulders.position.y=1.08;g.add(shoulders);
-   for(const side of [-1,1]){
-    const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,.9,20),mat);sleeve.position.set(side*.53,.69,0);sleeve.rotation.z=side*-.28;g.add(sleeve);
-    const cuff=roundedBox(g,.19,.12,.2,side*.65,.2,0,mat,.04);cuff.rotation.z=side*-.28;
-   }
-   const hood=new THREE.Mesh(new THREE.SphereGeometry(.29,24,18),mat);hood.scale.set(.85,.8,.65);hood.position.set(0,1.25,-.2);g.add(hood);
-   const hem=roundedBox(g,.82,.12,.5,0,.18,0,mat,.04);
-   return g;
-  }
-  function makeMannequin(parent){
-   const g=new THREE.Group();parent.add(g);
-   const skin=material(0xaaa39a),pants=material(0x242629),cloth=material(p.brand==='Stone Island'?0x202326:0x292b2d);
-   const head=new THREE.Mesh(new THREE.SphereGeometry(.19,24,20),skin);head.position.y=2.08;g.add(head);
-   const neck=roundedBox(g,.15,.17,.15,0,1.85,0,skin,.05);
-   const upper=makeHoodie(g,cloth);upper.position.y=.55;upper.scale.set(.93,.95,.9);
-   for(const side of [-1,1]){
-    const leg=new THREE.Mesh(new THREE.CylinderGeometry(.14,.12,.95,20),pants);leg.position.set(side*.19,-.15,0);g.add(leg);
-    const foot=roundedBox(g,.19,.13,.38,side*.19,-.67,.08,pants,.05);
-   }
-   return g;
-  }
-  function makeStandalone(){
-   const g=new THREE.Group();
-   if(footwear){makeShoe(g);return g}
-   const garment=makeHoodie(g,material(p.brand==='Stone Island'?0x202326:0x292b2d));garment.position.y=-.45;return g;
-  }
-  function build(){
-   if(raf)cancelAnimationFrame(raf);
-   if(renderer){renderer.dispose();renderer.domElement.remove()}
-   scene=new THREE.Scene();scene.background=new THREE.Color(0x151719);
-   camera=new THREE.PerspectiveCamera(34,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(3.1,2.25,5.2);camera.lookAt(0,.55,0);
-   renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-   stage.appendChild(renderer.domElement);
-   scene.add(new THREE.HemisphereLight(0xffffff,0x30343a,2));
-   const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(3,5,4);scene.add(key);
-   const rim=new THREE.DirectionalLight(0xc7d7e5,1.8);rim.position.set(-4,2,-3);scene.add(rim);
-   const floor=new THREE.Mesh(new THREE.CircleGeometry(2.2,64),new THREE.MeshStandardMaterial({color:0x202326,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.8;scene.add(floor);
-   object=new THREE.Group();scene.add(object);
-   if(mode==='mannequin')makeMannequin(object);else makeStandalone().children.forEach(child=>object.add(child.clone()));
-   object.position.y=mode==='mannequin'?.05:0;
-   function animate(){raf=requestAnimationFrame(animate);if(auto&&!drag)object.rotation.y+=.003;renderer.render(scene,camera)}animate();
-  }
-  function choose(next){mode=next;tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));build()}
-  [['mannequin','НА МОДЕЛИ'],['product',footwear?'ОБУВЬ · 360°':'ОДЕЖДА · 360°']].forEach(([key,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.mode=key;b.addEventListener('click',()=>choose(key));tabs.appendChild(b)});
-  choose('mannequin');
-  stage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId)});
-  stage.addEventListener('pointermove',e=>{if(!drag||!object)return;object.rotation.y+=(e.clientX-lastX)*.012;object.rotation.x=Math.max(-.35,Math.min(.35,object.rotation.x+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY});
-  stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointercancel',()=>drag=false);
-  const resize=new ResizeObserver(()=>{if(!renderer)return;camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix();renderer.setSize(stage.clientWidth,stage.clientHeight)});resize.observe(stage);
-  const observer=new MutationObserver(()=>{if(!document.body.contains(stage)){cancelAnimationFrame(raf);resize.disconnect();observer.disconnect();renderer.dispose()}});observer.observe(document.body,{childList:true,subtree:true});
- };
-})();
-</script>
-<script>
-/* 3D asset registry: add public .glb/.gltf URLs by product ID when assets are ready. */
-window.MS_3D_MODELS = window.MS_3D_MODELS || {};
-(function(){
- const originalOpenProduct=window.openProduct;
- window.openProduct=function(id){
-  originalOpenProduct(id);
-  const p=typeof productsData!=='undefined' && productsData.find(x=>Number(x.id)===Number(id));
-  const host=document.getElementById('productGallery');
-  if(!p||!host)return;
-  const assets=window.MS_3D_MODELS[Number(id)]||{};
-  const hasMannequin=!!assets.mannequin,hasProduct=!!assets.product;
-  if(!hasMannequin&&!hasProduct)return;
-  const gallery=host.querySelector('.modal-image');
-  if(!gallery)return;
-  const viewer=document.createElement('div');
-  viewer.className='ms3d-wrap';
   function render(mode){
-   const url=mode==='mannequin'?assets.mannequin:mode==='product'?assets.product:'';
-   const stage=document.createElement('div');
-   stage.className='ms3d-stage';
-   if(url){
-    stage.innerHTML='<span class="ms3d-hint">DRAG TO ROTATE · 360°</span>';
-    const mv=document.createElement('model-viewer');
-    mv.setAttribute('src',url);mv.setAttribute('alt',p.brand+' '+p.name);
-    mv.setAttribute('camera-controls','');mv.setAttribute('touch-action','pan-y');
-    mv.setAttribute('auto-rotate','');mv.setAttribute('rotation-per-second','22deg');
-    mv.setAttribute('shadow-intensity','1');mv.setAttribute('environment-image','neutral');
-    stage.appendChild(mv);
-   }else{
-    stage.innerHTML='<div class="ms3d-empty"><strong>3D STUDIO</strong>Для этого режима ещё не загружена 3D-модель. Добавим файл GLB/GLTF, чтобы включить вращение на 360°.</div>';
-   }
-   viewer.replaceChildren(stage);
-   const tabs=document.createElement('div');tabs.className='ms3d-tabs';
-   [['mannequin','НА МОДЕЛИ',hasMannequin],['product','ОТДЕЛЬНО · 360°',hasProduct]].forEach(([key,label,available])=>{
-    if(!available)return;
-    const b=document.createElement('button');b.textContent=label;b.classList.toggle('active',key===mode);
-    b.addEventListener('click',()=>render(key));tabs.appendChild(b);
-   });
-   viewer.appendChild(tabs);
+   const entry=modes.find(x=>x[0]===mode)||modes[0];
+   stage.replaceChildren();
+   const hint=document.createElement('span');hint.className='ms3d-hint';hint.textContent='ВРАЩАЙТЕ ПАЛЬЦЕМ · 360°';stage.appendChild(hint);
+   const viewer=document.createElement('model-viewer');
+   viewer.setAttribute('src',entry[2]);viewer.setAttribute('alt',p.brand+' '+p.name);
+   viewer.setAttribute('camera-controls','');viewer.setAttribute('touch-action','pan-y');
+   viewer.setAttribute('auto-rotate','');viewer.setAttribute('rotation-per-second','18deg');
+   viewer.setAttribute('shadow-intensity','1');viewer.setAttribute('environment-image','neutral');
+   viewer.setAttribute('exposure','1.05');viewer.setAttribute('interaction-prompt','auto');
+   stage.appendChild(viewer);
+   tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===entry[0]));
   }
-  gallery.replaceWith(viewer);render(hasMannequin?'mannequin':'product');
+  tabs.replaceChildren();
+  modes.forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.mode=key;b.addEventListener('click',()=>render(key));tabs.appendChild(b)});
+  if(!customElements.get('model-viewer')){
+   const loader=document.createElement('script');loader.type='module';loader.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js';document.head.appendChild(loader);
+  }
+  render(modes[0][0]);
  };
 })();
 </script>
