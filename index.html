@@ -654,7 +654,7 @@ window.MS_3D_MODELS = window.MS_3D_MODELS || {};
  const originalOpenProduct=window.openProduct;
  window.openProduct=function(id){
   originalOpenProduct(id);
-  const p=window.productsData && window.productsData.find(x=>Number(x.id)===Number(id));
+  const p=typeof productsData!=='undefined' && productsData.find(x=>Number(x.id)===Number(id));
   const host=document.getElementById('productGallery');
   if(!p||!host)return;
   const assets=window.MS_3D_MODELS[Number(id)]||{};
