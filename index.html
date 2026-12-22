@@ -683,10 +683,18 @@ window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil
    const viewer=document.createElement('model-viewer');
    viewer.setAttribute('src',entry[2]);viewer.setAttribute('alt',p.brand+' '+p.name);
    viewer.setAttribute('camera-controls','');viewer.setAttribute('touch-action','pan-y');
-   viewer.setAttribute('auto-rotate','');viewer.setAttribute('rotation-per-second','18deg');
-   viewer.setAttribute('shadow-intensity','1');viewer.setAttribute('environment-image','neutral');
-   viewer.setAttribute('exposure','1.05');viewer.setAttribute('interaction-prompt','auto');
-   stage.appendChild(viewer);
+   viewer.setAttribute('auto-rotate','');viewer.setAttribute('rotation-per-second','12deg');
+   viewer.setAttribute('shadow-intensity','1.15');viewer.setAttribute('environment-image','neutral');
+   viewer.setAttribute('exposure','1.15');viewer.setAttribute('interaction-prompt','auto');
+   viewer.setAttribute('camera-orbit','35deg 72deg 2.65m');
+   viewer.setAttribute('min-camera-orbit','auto 35deg 1.6m');
+   viewer.setAttribute('max-camera-orbit','auto 110deg 5m');
+   viewer.setAttribute('field-of-view','30deg');
+   viewer.setAttribute('disable-pan','');
+   const loading=document.createElement('div');loading.className='ms3d-hint';loading.textContent='ЗАГРУЗКА 3D-МОДЕЛИ…';loading.style.top='auto';loading.style.bottom='12px';
+   viewer.addEventListener('load',()=>loading.remove(),{once:true});
+   viewer.addEventListener('error',()=>{loading.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D-МОДЕЛЬ';},{once:true});
+   stage.appendChild(viewer);stage.appendChild(loading);
    tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===entry[0]));
   }
   tabs.replaceChildren();
