@@ -361,9 +361,11 @@ async function submitOrder(e){
  if(error){button.disabled=false;button.textContent='ПОДТВЕРДИТЬ ЗАКАЗ ↗';toast('Не удалось сохранить заказ: '+error.message);return}
  await sb.from('profiles').upsert({id:currentUser.id,full_name:f.get('name'),phone:f.get('phone'),updated_at:new Date().toISOString()});
  const notice=await sb.functions.invoke('order-notification',{body:{order_number:data.order_number}});
- if(notice.error)console.error('Order email notification failed:',notice.error);
+ const notificationFailed=Boolean(notice.error||notice.data?.success===false);
+ if(notificationFailed)console.error('Order email notification failed:',notice.error||notice.data);
  cart=[];saveCart();closeModal('checkoutOverlay');
- document.getElementById('doneMessage').textContent='Заказ №'+data.order_number+' сохранён. Его статус и подробности можно посмотреть в личном кабинете.';
+ const doneMessage=document.getElementById('doneMessage');
+ doneMessage.textContent='Заказ №'+data.order_number+' сохранён. Его статус и подробности можно посмотреть в личном кабинете.'+(notificationFailed?' Внимание: автоматическое уведомление менеджеру не подтвердилось. Заказ сохранён, но уведомление требует проверки.':' Уведомление менеджеру отправлено.');
  openModal('doneOverlay');
 }
 function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}function closeModal(id){document.getElementById(id).classList.remove('open');if(!document.querySelector('.overlay.open'))document.body.style.overflow=''}function outside(e,id){if(e.target.id===id)closeModal(id)}document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(x=>closeModal(x.id))});document.querySelectorAll('.section-head,.filters,.toolbar,.editorial,.footer').forEach(e=>e.classList.add('ms-scroll-reveal'));addHeroSnow();observeReveals();renderProducts();updateCount();refreshCatalogFromDb().then(()=>renderProducts());
