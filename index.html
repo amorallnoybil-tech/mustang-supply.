@@ -710,132 +710,29 @@ window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil
 </script>
 
 <style>
-/* MUSTANG SUPPLY — interactive pixel rose */
+
+/* MUSTANG SUPPLY — optimized luminous lily replacement */
 .hero{isolation:isolate}
-.ms-rose-wrap{position:absolute;z-index:1;right:5%;top:50%;width:min(46vw,570px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 0 28px #fa176c25)}
-.ms-rose-canvas{display:block;width:100%;height:100%;pointer-events:auto;cursor:pointer;touch-action:manipulation}
-.ms-rose-hint{position:absolute;right:10%;bottom:12%;color:#f4a8c7;font:800 8px var(--body);letter-spacing:2px;opacity:.65;text-shadow:0 0 12px #ff2b83;pointer-events:none}
+.ms-lily-wrap{position:absolute;z-index:1;right:3%;top:50%;width:min(48vw,590px);aspect-ratio:620/700;transform:translateY(-50%);pointer-events:none;opacity:.9}
+.ms-lily-wrap .lily-art{position:absolute;inset:0;width:100%;height:100%;opacity:.88;animation:lilySway 12s ease-in-out infinite;transform-origin:70% 90%}
+.ms-lily-wrap .lily-stem{stroke-width:9}
+.ms-lily-wrap .lily-particle{width:4px;height:4px}
 .hero:after{z-index:0}
 .hero-copy,.hero-side{z-index:2}
-@media(max-width:800px){.ms-rose-wrap{right:-7%;top:53%;width:min(66vw,390px);opacity:.82}.hero:after{background:linear-gradient(90deg,#080808 0%,#080808df 35%,#08080855 100%),linear-gradient(0deg,#080808 0,transparent 25%,transparent 80%,#080808 100%)}}
-@media(max-width:520px){.ms-rose-wrap{right:-12%;top:54%;width:76vw;opacity:.64}.ms-rose-hint{display:none}.hero-copy{max-width:78%}}
-@media(prefers-reduced-motion:reduce){.ms-rose-wrap{opacity:.55}}
+@media(max-width:800px){.ms-lily-wrap{right:-7%;top:54%;width:min(68vw,400px);opacity:.72}.hero:after{background:linear-gradient(90deg,#080808 0%,#080808df 35%,#08080855 100%),linear-gradient(0deg,#080808 0,transparent 25%,transparent 80%,#080808 100%)}}
+@media(max-width:520px){.ms-lily-wrap{right:-16%;top:57%;width:82vw;opacity:.56}.hero-copy{max-width:78%}}
+@media(prefers-reduced-motion:reduce){.ms-lily-wrap .lily-art{animation:none!important}}
 </style>
 <script>
 (function(){
  const hero=document.querySelector('.hero');
- if(!hero||hero.querySelector('.ms-rose-wrap'))return;
+ if(!hero||hero.querySelector('.ms-lily-wrap'))return;
  const wrap=document.createElement('div');
- wrap.className='ms-rose-wrap';
- wrap.innerHTML='<canvas class="ms-rose-canvas" width="480" height="480" role="img" aria-label="Интерактивная светящаяся пиксельная роза. Нажмите, чтобы рассыпать её на частицы."></canvas><span class="ms-rose-hint">TOUCH THE ROSE</span>';
+ wrap.className='ms-lily-wrap';
+ wrap.setAttribute('aria-hidden','true');
+ wrap.innerHTML="<svg class=\"lily-art\" viewBox=\"0 0 620 700\"><defs>\n <linearGradient id=\"petalPink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#fff0fa\"/><stop offset=\".42\" stop-color=\"#ff8bc9\"/><stop offset=\"1\" stop-color=\"#c72d82\"/></linearGradient>\n <linearGradient id=\"petalLight\" x1=\"0\" y1=\"0\" x2=\".8\" y2=\"1\"><stop stop-color=\"#fff7fc\"/><stop offset=\".55\" stop-color=\"#ffacd8\"/><stop offset=\"1\" stop-color=\"#e34c9c\"/></linearGradient>\n <linearGradient id=\"stemGreen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#1b7558\"/><stop offset=\".5\" stop-color=\"#62c99a\"/><stop offset=\"1\" stop-color=\"#174b43\"/></linearGradient>\n</defs>\n<path class=\"lily-stem\" d=\"M310 330 C300 440 318 545 286 690 M310 420 C250 410 224 452 178 450 C205 410 250 393 310 420 M304 520 C365 480 402 500 448 478 C421 525 364 540 304 520\"/>\n<g class=\"lily-flower lily-one\" transform=\"translate(300 280)\">\n <g class=\"petals\">\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(60)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(120)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(180)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(240)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(300)\" fill=\"url(#petalLight)\"/>\n </g>\n <circle r=\"13\" fill=\"#ffe5a6\"/><path d=\"M-4 0 Q-24 -46 -42 -70 M2 0 Q17 -48 35 -75 M0 2 Q-2 -42 2 -83\" stroke=\"#f9d88c\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n <g fill=\"#ffe8a8\"><circle cx=\"-42\" cy=\"-70\" r=\"5\"/><circle cx=\"35\" cy=\"-75\" r=\"5\"/><circle cx=\"2\" cy=\"-83\" r=\"5\"/></g>\n</g>\n<g class=\"lily-flower lily-two\" transform=\"translate(118 475) scale(.57) rotate(-18)\">\n <g class=\"petals\">\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(60)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(120)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(180)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(240)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(300)\" fill=\"url(#petalPink)\"/>\n </g><circle r=\"13\" fill=\"#ffe5a6\"/>\n</g>\n<g class=\"lily-flower lily-three\" transform=\"translate(495 510) scale(.48) rotate(18)\">\n <g class=\"petals\">\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(60)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(120)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(180)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(240)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(300)\" fill=\"url(#petalLight)\"/>\n </g><circle r=\"13\" fill=\"#ffe5a6\"/>\n</g>\n</svg><i class=\"lily-particle p1\"></i><i class=\"lily-particle p2\"></i><i class=\"lily-particle p3\"></i><i class=\"lily-particle p4\"></i><i class=\"lily-particle p5\"></i><i class=\"lily-particle p6\"></i><i class=\"lily-particle p7\"></i><i class=\"lily-particle p8\"></i><i class=\"lily-particle p9\"></i><i class=\"lily-particle p10\"></i><i class=\"lily-particle p11\"></i><i class=\"lily-particle p12\"></i>";
  const side=hero.querySelector('.hero-side');
  hero.insertBefore(wrap,side||null);
- const canvas=wrap.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:true});
- if(!ctx)return;
- const W=120,H=120,C=4,particles=[];
- let burst=0,pointer=null,raf=0,last=0;
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- function ellipse(x,y,cx,cy,rx,ry,a){
-  const dx=x-cx,dy=y-cy,ca=Math.cos(a),sa=Math.sin(a);
-  const u=dx*ca+dy*sa,v=-dx*sa+dy*ca;
-  return (u*u)/(rx*rx)+(v*v)/(ry*ry);
- }
- function rosePixel(x,y){
-  let best=0,leaf=0;
-  const cx=60,cy=43;
-  // Layered petal lobes create a dense, recognizable pixel-art bloom.
-  for(let k=0;k<9;k++){
-   const a=k*Math.PI*2/9+(k%2)*.12;
-   const r=k<5?13:22;
-   const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r*.72;
-   const d=ellipse(x,y,px,py,k<5?17:20,k<5?12:14,a+Math.PI/2);
-   if(d<1)best=Math.max(best,1-d);
-  }
-  const core=ellipse(x,y,cx,cy,19,17,0);
-  if(core<1)best=Math.max(best,.35+(1-core)*.55);
-  const inner=ellipse(x,y,cx-1,cy+1,8,7,-.2);
-  if(inner<1)best=Math.max(best,.9);
-  // Stem and two leaves.
-  if(x>=57&&x<=63&&y>=56&&y<=103)leaf=Math.max(leaf,.8);
-  const l1=ellipse(x,y,42,82,19,7,-.48),l2=ellipse(x,y,77,91,20,7,.48);
-  if(l1<1)leaf=Math.max(leaf,1-l1);
-  if(l2<1)leaf=Math.max(leaf,1-l2);
-  if(leaf>best)return {type:'leaf',v:leaf};
-  return best>0?{type:'petal',v:best}:null;
- }
- const field=[];
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  const p=rosePixel(x,y);if(p)field.push({x,y,type:p.type,v:p.v,seed:Math.random()*6.28});
- }
- function burstNow(){
-  if(burst>0)return;
-  burst=1;
-  field.forEach(p=>particles.push({x:p.x,y:p.y,vx:(p.x-60)*(.035+Math.random()*.035),vy:(p.y-55)*(.035+Math.random()*.035)-Math.random()*.8,life:1,size:.7+Math.random()*.9,type:p.type}));
-  if(particles.length>900)particles.splice(0,particles.length-900);
- }
- function draw(t){
-  const dpr=Math.min(window.devicePixelRatio||1,1.5);
-  const rect=canvas.getBoundingClientRect();
-  const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
-  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-  ctx.clearRect(0,0,w,h);
-  const sx=w/W,sy=h/H,unit=Math.min(sx,sy);
-  const now=t*.001;
-  const exploding=burst>0;
-  // Soft ambient halo.
-  const glow=ctx.createRadialGradient(w*.5,h*.38,unit*3,w*.5,h*.42,w*.47);
-  glow.addColorStop(0,'rgba(255,25,112,.16)');glow.addColorStop(1,'rgba(255,20,100,0)');
-  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
-  if(!exploding){
-   field.forEach(p=>{
-    const shimmer=.62+.38*Math.sin(now*2.1+p.seed);
-    const drift=Math.sin(now*.8+p.seed)*.22;
-    const x=(p.x+drift)*sx,y=(p.y+Math.sin(now*1.1+p.seed)*.16)*sy;
-    if(p.type==='leaf'){
-     ctx.fillStyle='rgba(52,224,119,'+(0.68+shimmer*.3)+')';
-     ctx.shadowColor='#35e978';ctx.shadowBlur=unit*2.1;
-    }else{
-     const depth=clamp(p.v,0,1);
-     const red=255,green=Math.round(32+depth*70),blue=Math.round(105+depth*95);
-     ctx.fillStyle='rgba('+red+','+green+','+blue+','+(.62+shimmer*.36)+')';
-     ctx.shadowColor='#ff267e';ctx.shadowBlur=unit*(1.2+shimmer*2.3);
-    }
-    const size=unit*(.72+shimmer*.22);
-    ctx.fillRect(x-size/2,y-size/2,size,size);
-   });
-  }
-  ctx.shadowBlur=0;
-  // Floating pixels orbit and drift around the flower.
-  for(let i=0;i<34;i++){
-   const a=now*(.16+(i%5)*.018)+i*2.399;
-   const radius=31+(i*17%24);
-   const x=(60+Math.cos(a)*radius)*sx,y=(53+Math.sin(a*1.23)*radius*.8)*sy;
-   const alpha=.22+.48*(.5+.5*Math.sin(now*2+i));
-   ctx.fillStyle='rgba(255,92,159,'+alpha+')';ctx.shadowColor='#ff398b';ctx.shadowBlur=unit*3;
-   const size=unit*(.7+(i%3)*.25);ctx.fillRect(x-size/2,y-size/2,size,size);
-  }
-  ctx.shadowBlur=0;
-  if(particles.length){
-   for(let i=particles.length-1;i>=0;i--){
-    const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.992;p.life-=.012;
-    if(p.life<=0||p.y>H+8){particles.splice(i,1);continue}
-    ctx.globalAlpha=p.life;
-    ctx.fillStyle=p.type==='leaf'?'#50ed8b':'#ff4b9a';
-    ctx.shadowColor=p.type==='leaf'?'#50ed8b':'#ff287f';ctx.shadowBlur=unit*3;
-    ctx.fillRect(p.x*sx,p.y*sy,unit*.85,unit*.85);
-   }
-   ctx.globalAlpha=1;ctx.shadowBlur=0;
-  }
-  if(exploding&&particles.length===0){burst=0}
-  raf=requestAnimationFrame(draw);
- }
- canvas.addEventListener('pointerdown',e=>{e.preventDefault();burstNow()},{passive:false});
- canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();burstNow()}});
- if(!reduced){raf=requestAnimationFrame(draw)}else{
-  draw(0);cancelAnimationFrame(raf);
- }
- document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}});
 })();
 </script>
 </body></html>
