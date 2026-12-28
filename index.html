@@ -713,16 +713,32 @@ window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil
 
 /* MUSTANG SUPPLY — optimized luminous lily replacement */
 .hero{isolation:isolate}
-.ms-lily-wrap{position:absolute;z-index:1;right:3%;top:50%;width:min(48vw,590px);aspect-ratio:620/700;transform:translateY(-50%);pointer-events:none;opacity:.9}
+.ms-lily-wrap{position:absolute;z-index:1;right:3%;top:50%;width:min(48vw,590px);aspect-ratio:620/700;transform:translateY(-50%);pointer-events:none;opacity:.9;overflow:visible}
 .ms-lily-wrap .lily-art{position:absolute;inset:0;width:100%;height:100%;opacity:.88;animation:lilySway 12s ease-in-out infinite;transform-origin:70% 90%}
 .ms-lily-wrap .lily-stem{stroke-width:9}
-.ms-lily-wrap .lily-particle{width:4px;height:4px}
+.ms-lily-wrap .lily-flower .petals{transform-box:fill-box;transform-origin:50% 90%;animation:lilyBreath 8s ease-in-out infinite}
+.ms-lily-wrap .lily-two .petals{animation-delay:-2.5s}.ms-lily-wrap .lily-three .petals{animation-delay:-5s}
+.ms-lily-wrap .lily-particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffc4e5;box-shadow:0 0 8px 2px #f36bb4;opacity:.45;animation:lilyFloat 11s ease-in-out infinite}
+.ms-lily-wrap .p1{left:8%;top:12%;animation-delay:-0s;animation-duration:9s}
+.ms-lily-wrap .p2{left:45%;top:41%;animation-delay:-0.83s;animation-duration:11s}
+.ms-lily-wrap .p3{left:82%;top:70%;animation-delay:-1.66s;animation-duration:13s}
+.ms-lily-wrap .p4{left:31%;top:23%;animation-delay:-2.4899999999999998s;animation-duration:15s}
+.ms-lily-wrap .p5{left:68%;top:52%;animation-delay:-3.32s;animation-duration:9s}
+.ms-lily-wrap .p6{left:17%;top:81%;animation-delay:-4.1499999999999995s;animation-duration:11s}
+.ms-lily-wrap .p7{left:54%;top:34%;animation-delay:-4.9799999999999995s;animation-duration:13s}
+.ms-lily-wrap .p8{left:91%;top:63%;animation-delay:-5.81s;animation-duration:15s}
+.ms-lily-wrap .p9{left:40%;top:16%;animation-delay:-6.64s;animation-duration:9s}
+.ms-lily-wrap .p10{left:77%;top:45%;animation-delay:-7.47s;animation-duration:11s}
+.ms-lily-wrap .p11{left:26%;top:74%;animation-delay:-8.299999999999999s;animation-duration:13s}
+.ms-lily-wrap .p12{left:63%;top:27%;animation-delay:-9.129999999999999s;animation-duration:15s}
+@keyframes lilySway{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(-7px,-9px,0) rotate(1deg)}}
+@keyframes lilyBreath{0%,100%{transform:rotate(-1deg) scale(1)}50%{transform:rotate(1deg) scale(1.025)}}
+@keyframes lilyFloat{0%,100%{transform:translate3d(0,10px,0);opacity:.15}50%{transform:translate3d(8px,-18px,0);opacity:.6}}
 .hero:after{z-index:0}
 .hero-copy,.hero-side{z-index:2}
 @media(max-width:800px){.ms-lily-wrap{right:-7%;top:54%;width:min(68vw,400px);opacity:.72}.hero:after{background:linear-gradient(90deg,#080808 0%,#080808df 35%,#08080855 100%),linear-gradient(0deg,#080808 0,transparent 25%,transparent 80%,#080808 100%)}}
 @media(max-width:520px){.ms-lily-wrap{right:-16%;top:57%;width:82vw;opacity:.56}.hero-copy{max-width:78%}}
-@media(prefers-reduced-motion:reduce){.ms-lily-wrap .lily-art{animation:none!important}}
-</style>
+@media(prefers-reduced-motion:reduce){.ms-lily-wrap .lily-art,.ms-lily-wrap .lily-flower .petals,.ms-lily-wrap .lily-particle{animation:none!important}}</style>
 <script>
 (function(){
  const hero=document.querySelector('.hero');
