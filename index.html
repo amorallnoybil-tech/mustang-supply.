@@ -206,6 +206,16 @@ body.winter-snow-off .winter-snow{display:none}
  .about-order{padding:45px 7%;grid-template-columns:1fr;gap:22px}
  .about-bottom{padding:20px 7%;align-items:flex-start;flex-direction:column}
 }
+
+/* SYMBOL LILY — lightweight character-art animation */
+.symbol-lily-canvas{pointer-events:none;display:block}
+body>.symbol-lily-canvas{position:fixed;z-index:0;right:-3%;bottom:-10px;width:min(82vw,510px);height:min(92vh,590px);opacity:.72}
+.hero>.symbol-lily-canvas{position:absolute;z-index:1;right:2%;top:50%;width:min(48vw,500px);height:min(76%,560px);transform:translateY(-50%);opacity:.82}
+@media(max-width:800px){body>.symbol-lily-canvas{right:-17%;width:105vw;height:65vh;opacity:.43}.hero>.symbol-lily-canvas{right:-12%;width:76vw;height:65%;opacity:.48}}
+@media(max-width:520px){.hero>.symbol-lily-canvas{right:-20%;width:90vw;height:58%;opacity:.38}}
+@media(prefers-reduced-motion:reduce){.symbol-lily-canvas{animation:none!important}}
+
+.ms-lily-wrap{display:none!important}
 </style></head>
 <body>
 <div class="announce">❄ MUSTANG SUPPLY — WINTER EDITION · UKRAINE ❄</div>
@@ -749,6 +759,58 @@ window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil
  wrap.innerHTML="<svg class=\"lily-art\" viewBox=\"0 0 620 700\"><defs>\n <linearGradient id=\"petalPink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#fff0fa\"/><stop offset=\".42\" stop-color=\"#ff8bc9\"/><stop offset=\"1\" stop-color=\"#c72d82\"/></linearGradient>\n <linearGradient id=\"petalLight\" x1=\"0\" y1=\"0\" x2=\".8\" y2=\"1\"><stop stop-color=\"#fff7fc\"/><stop offset=\".55\" stop-color=\"#ffacd8\"/><stop offset=\"1\" stop-color=\"#e34c9c\"/></linearGradient>\n <linearGradient id=\"stemGreen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#1b7558\"/><stop offset=\".5\" stop-color=\"#62c99a\"/><stop offset=\"1\" stop-color=\"#174b43\"/></linearGradient>\n</defs>\n<path class=\"lily-stem\" d=\"M310 330 C300 440 318 545 286 690 M310 420 C250 410 224 452 178 450 C205 410 250 393 310 420 M304 520 C365 480 402 500 448 478 C421 525 364 540 304 520\"/>\n<g class=\"lily-flower lily-one\" transform=\"translate(300 280)\">\n <g class=\"petals\">\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(60)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(120)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(180)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(240)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(300)\" fill=\"url(#petalLight)\"/>\n </g>\n <circle r=\"13\" fill=\"#ffe5a6\"/><path d=\"M-4 0 Q-24 -46 -42 -70 M2 0 Q17 -48 35 -75 M0 2 Q-2 -42 2 -83\" stroke=\"#f9d88c\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>\n <g fill=\"#ffe8a8\"><circle cx=\"-42\" cy=\"-70\" r=\"5\"/><circle cx=\"35\" cy=\"-75\" r=\"5\"/><circle cx=\"2\" cy=\"-83\" r=\"5\"/></g>\n</g>\n<g class=\"lily-flower lily-two\" transform=\"translate(118 475) scale(.57) rotate(-18)\">\n <g class=\"petals\">\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(60)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(120)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(180)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(240)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(300)\" fill=\"url(#petalPink)\"/>\n </g><circle r=\"13\" fill=\"#ffe5a6\"/>\n</g>\n<g class=\"lily-flower lily-three\" transform=\"translate(495 510) scale(.48) rotate(18)\">\n <g class=\"petals\">\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(60)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(120)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(180)\" fill=\"url(#petalLight)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(240)\" fill=\"url(#petalPink)\"/>\n  <path d=\"M0 8 C-76 -42 -92 -130 -34 -190 C-8 -155 12 -74 0 8Z\" transform=\"rotate(300)\" fill=\"url(#petalLight)\"/>\n </g><circle r=\"13\" fill=\"#ffe5a6\"/>\n</g>\n</svg><i class=\"lily-particle p1\"></i><i class=\"lily-particle p2\"></i><i class=\"lily-particle p3\"></i><i class=\"lily-particle p4\"></i><i class=\"lily-particle p5\"></i><i class=\"lily-particle p6\"></i><i class=\"lily-particle p7\"></i><i class=\"lily-particle p8\"></i><i class=\"lily-particle p9\"></i><i class=\"lily-particle p10\"></i><i class=\"lily-particle p11\"></i><i class=\"lily-particle p12\"></i>";
  const side=hero.querySelector('.hero-side');
  hero.insertBefore(wrap,side||null);
+})();
+</script>
+
+<script>
+(function(){
+ const host=document.querySelector('.hero')||document.body;
+ if(!host||host.querySelector(':scope > .symbol-lily-canvas'))return;
+ const oldMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const canvas=document.createElement('canvas');
+ canvas.className='symbol-lily-canvas';canvas.setAttribute('aria-hidden','true');
+ canvas.width=420;canvas.height=500;host.appendChild(canvas);
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx)return;
+ const cols=42,rows=50,cellX=10,cellY=10;
+ const glyphs='01 01 10 11 0 1 * + × · : ; / \\ | < > { } [ ] # @ % &';
+ let tick=0,timer=0;
+ function paint(){
+   const w=canvas.width,h=canvas.height;
+   ctx.clearRect(0,0,w,h);
+   const shop=host.classList.contains('hero');
+   const cx=21,cy=14;
+   const sway=Math.sin(tick*.035)*.7;
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='10px ui-monospace,SFMono-Regular,monospace';
+   for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++){
+     const dx=x-cx-sway,dy=(y-cy)*.88;
+     const a=Math.atan2(dy,dx),r=Math.hypot(dx,dy);
+     const petalEdge=2.3+9.2*Math.pow(Math.abs(Math.cos(3*a)),1.15);
+     const inFlower=r<petalEdge;
+     const stemX=21+Math.sin((y-18)*.11)*2.1;
+     const stem=(y>18&&y<48&&Math.abs(x-stemX)<.75);
+     const leafA=(y>29&&y<39&&Math.abs((x-14)-(y-34)*.9)<2.1);
+     const leafB=(y>34&&y<44&&Math.abs((x-28)+(y-39)*.8)<2.1);
+     if(!inFlower&&!stem&&!leafA&&!leafB)continue;
+     const phase=(x*13+y*7+tick)%glyphs.length;
+     const ch=glyphs[phase];
+     const shimmer=.55+.45*Math.sin(tick*.12+x*.55+y*.31);
+     if(inFlower){
+       const core=r<2.2;
+       ctx.fillStyle=core?'rgba(255,231,174,'+(0.65+shimmer*.3)+')':'rgba(255,'+(125+Math.floor(shimmer*90))+','+(185+Math.floor(shimmer*55))+','+(0.42+shimmer*.48)+')';
+       ctx.shadowColor=shop?'rgba(255,205,225,.65)':'rgba(255,105,190,.8)';
+       ctx.shadowBlur=core?5:4;
+     }else{
+       ctx.fillStyle='rgba('+(shop?'177,205,190':'111,211,171')+','+(0.3+shimmer*.35)+')';
+       ctx.shadowColor='rgba(103,220,170,.5)';ctx.shadowBlur=2;
+     }
+     ctx.fillText(ch,x*cellX,y*cellY);
+   }
+   ctx.shadowBlur=0;
+   if(!oldMotion){tick++;timer=setTimeout(paint,100)}
+ }
+ paint();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer)}else if(!oldMotion){clearTimeout(timer);paint()}});
 })();
 </script>
 </body></html>
