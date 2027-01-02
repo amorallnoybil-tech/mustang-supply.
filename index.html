@@ -645,21 +645,24 @@ sb.auth.onAuthStateChange((event,session)=>{
 
 </script>
 <style>
-/* MUSTANG SUPPLY — REAL 3D VIEWER */
-.ms3d-wrap{margin-top:10px}
-.ms3d-stage{height:470px;min-height:280px;position:relative;overflow:hidden;border:1px solid #3b3b3b;background:radial-gradient(ellipse at 50% 38%,#252525 0,#141414 58%,#090909);display:flex;align-items:center;justify-content:center}
-.ms3d-stage model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#e8d18a}
+/* MUSTANG SUPPLY — AIR MAX 95 3D STUDIO */
+.ms3d-wrap{margin-top:12px}
+.ms3d-stage{height:470px;min-height:280px;position:relative;overflow:hidden;border:1px solid #454545;background:radial-gradient(ellipse at 50% 38%,#303438 0,#17191b 56%,#080909);display:flex;align-items:center;justify-content:center;isolation:isolate}
+.ms3d-stage:before{content:'MUSTANG / 3D STUDIO';position:absolute;right:14px;top:14px;color:#ffffff35;font:700 9px var(--body);letter-spacing:2px;z-index:1;pointer-events:none}
+.ms3d-stage model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#e8d18a;--progress-bar-height:3px;outline:none}
 .ms3d-hint{position:absolute;left:12px;top:12px;z-index:2;background:#090909d9;border:1px solid #ffffff25;color:#ddd;padding:8px 10px;font-size:8px;letter-spacing:1px;pointer-events:none}
-.ms3d-empty{max-width:340px;padding:26px;text-align:center;color:#aaa;font-size:10px;line-height:1.9}
-.ms3d-empty strong{display:block;color:#e8d18a;font:600 27px var(--display);letter-spacing:1px;margin-bottom:10px}
-.ms3d-empty span{display:block;color:#eee;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:7px}
+.ms3d-loading{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;background:#080808df;border:1px solid #ffffff25;padding:9px 12px;color:#ddd;font-size:8px;letter-spacing:1px;white-space:nowrap}
+.ms3d-loading[hidden]{display:none}
+.ms3d-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.ms3d-controls button,.ms3d-tabs button{background:#171717;border:1px solid #414141;color:#c7c7c7;padding:10px 12px;font-size:8px;font-weight:900;letter-spacing:1px;transition:border-color .2s,color .2s,background .2s}
+.ms3d-controls button:hover,.ms3d-tabs button:hover{border-color:#e8d18a;color:#e8d18a}
+.ms3d-controls button[aria-pressed="true"],.ms3d-tabs button.active{background:#242116;border-color:#e8d18a;color:#e8d18a}
 .ms3d-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-.ms3d-tabs button{background:#171717;border:1px solid #414141;color:#aaa;padding:10px 12px;font-size:8px;font-weight:900;letter-spacing:1px}
-.ms3d-tabs button.active,.ms3d-tabs button:hover{border-color:#e8d18a;color:#e8d18a}
 .ms3d-status{margin-top:9px;padding:11px 13px;border:1px solid #292929;background:#121212;color:#999;font-size:9px;line-height:1.7}
 .ms3d-status b{color:#e8d18a;letter-spacing:1px}
-@media(max-width:800px){.ms3d-stage{height:340px;min-height:260px}}
-@media(max-width:520px){.ms3d-stage{height:285px;min-height:230px}}
+@media(max-width:800px){.ms3d-stage{height:360px;min-height:260px}}
+@media(max-width:520px){.ms3d-stage{height:300px;min-height:230px}.ms3d-controls button,.ms3d-tabs button{flex:1;min-width:calc(50% - 7px);padding:11px 7px}}
+@media(prefers-reduced-motion:reduce){.ms3d-controls button,.ms3d-tabs button{transition:none}}
 </style>
 <script>
 /* Only display genuine GLB/GLTF assets. Never substitute primitive demo geometry for a real product. */
@@ -679,34 +682,43 @@ window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil
    const note=document.createElement('div');
    note.className='ms3d-status';
    note.innerHTML='<b>3D STUDIO / В РАЗРАБОТКЕ</b><br>Для этой модели пока нет настоящего 3D-файла. Сейчас показываем оригинальные фотографии товара — без поддельной 3D-заготовки.';
-   host.appendChild(note);
-   return;
+   host.appendChild(note);return;
   }
-  const old=host.querySelector('.modal-image');
-  if(!old)return;
+  const old=host.querySelector('.modal-image');if(!old)return;
   const wrap=document.createElement('div');wrap.className='ms3d-wrap';
   const stage=document.createElement('div');stage.className='ms3d-stage';
   const tabs=document.createElement('div');tabs.className='ms3d-tabs';
-  wrap.append(stage,tabs);old.replaceWith(wrap);
+  const controls=document.createElement('div');controls.className='ms3d-controls';
+  wrap.append(stage,tabs,controls);old.replaceWith(wrap);
+  let viewer=null,rotating=true;
+  function control(label,action,pressed){
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));
+   b.addEventListener('click',action);controls.appendChild(b);return b;
+  }
   function render(mode){
    const entry=modes.find(x=>x[0]===mode)||modes[0];
-   stage.replaceChildren();
-   const hint=document.createElement('span');hint.className='ms3d-hint';hint.textContent='ВРАЩАЙТЕ ПАЛЬЦЕМ · 360°';stage.appendChild(hint);
-   const viewer=document.createElement('model-viewer');
-   viewer.setAttribute('src',entry[2]);viewer.setAttribute('alt',p.brand+' '+p.name);
-   viewer.setAttribute('camera-controls','');viewer.setAttribute('touch-action','pan-y');
-   viewer.setAttribute('auto-rotate','');viewer.setAttribute('rotation-per-second','12deg');
-   viewer.setAttribute('shadow-intensity','1.15');viewer.setAttribute('environment-image','neutral');
-   viewer.setAttribute('exposure','1.15');viewer.setAttribute('interaction-prompt','auto');
-   viewer.setAttribute('camera-orbit','35deg 72deg 2.65m');
-   viewer.setAttribute('min-camera-orbit','auto 35deg 1.6m');
-   viewer.setAttribute('max-camera-orbit','auto 110deg 5m');
-   viewer.setAttribute('field-of-view','30deg');
-   viewer.setAttribute('disable-pan','');
-   const loading=document.createElement('div');loading.className='ms3d-hint';loading.textContent='ЗАГРУЗКА 3D-МОДЕЛИ…';loading.style.top='auto';loading.style.bottom='12px';
-   viewer.addEventListener('load',()=>loading.remove(),{once:true});
-   viewer.addEventListener('error',()=>{loading.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D-МОДЕЛЬ';},{once:true});
-   stage.appendChild(viewer);stage.appendChild(loading);
+   stage.replaceChildren();controls.replaceChildren();viewer=null;rotating=true;
+   const hint=document.createElement('span');hint.className='ms3d-hint';hint.textContent='ПЕРЕТАСКИВАЙТЕ ДЛЯ ОБЗОРА · СВЕДИТЕ ПАЛЬЦЫ ДЛЯ ЗУМА';
+   const loading=document.createElement('div');loading.className='ms3d-loading';loading.textContent='ЗАГРУЗКА 3D-МОДЕЛИ…';
+   const model=document.createElement('model-viewer');
+   model.setAttribute('src',entry[2]);model.setAttribute('alt',p.brand+' '+p.name+' — интерактивная 3D-модель');
+   model.setAttribute('camera-controls','');model.setAttribute('touch-action','pan-y');
+   model.setAttribute('auto-rotate','');model.setAttribute('rotation-per-second','18deg');
+   model.setAttribute('shadow-intensity','1.1');model.setAttribute('environment-image','neutral');
+   model.setAttribute('exposure','1.05');model.setAttribute('interaction-prompt','auto');
+   model.setAttribute('camera-orbit','35deg 72deg 2.65m');
+   model.setAttribute('min-camera-orbit','auto 25deg 1.35m');
+   model.setAttribute('max-camera-orbit','auto 115deg 5m');
+   model.setAttribute('field-of-view','30deg');model.setAttribute('disable-pan','');
+   model.addEventListener('load',()=>{loading.hidden=true;}, {once:true});
+   model.addEventListener('error',()=>{loading.textContent='ОШИБКА ЗАГРУЗКИ · ПРОВЕРЬТЕ ПОДКЛЮЧЕНИЕ';}, {once:true});
+   model.addEventListener('camera-change',()=>{loading.hidden=true;});
+   stage.append(hint,model,loading);viewer=model;
+   const rotate=control('ПАУЗА ВРАЩЕНИЯ',()=>{rotating=!rotating;if(rotating){viewer.setAttribute('auto-rotate','');rotate.textContent='ПАУЗА ВРАЩЕНИЯ'}else{viewer.removeAttribute('auto-rotate');rotate.textContent='АВТОПОВОРОТ'}rotate.setAttribute('aria-pressed',String(rotating))},true);
+   control('− УМЕНЬШИТЬ',()=>viewer&&viewer.zoom(1.18));
+   control('+ ПРИБЛИЗИТЬ',()=>viewer&&viewer.zoom(.84));
+   control('СБРОСИТЬ ВИД',()=>{if(!viewer)return;viewer.setAttribute('camera-orbit','35deg 72deg 2.65m');viewer.setAttribute('field-of-view','30deg');});
    tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===entry[0]));
   }
   tabs.replaceChildren();
@@ -718,6 +730,7 @@ window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil
  };
 })();
 </script>
+
 
 <style>
 
