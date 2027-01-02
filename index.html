@@ -378,7 +378,7 @@ async function submitOrder(e){
  doneMessage.textContent='Заказ №'+data.order_number+' сохранён. Его статус и подробности можно посмотреть в личном кабинете.'+(notificationFailed?' Внимание: автоматическое уведомление менеджеру не подтвердилось. Заказ сохранён, но уведомление требует проверки.':' Уведомление менеджеру отправлено.');
  openModal('doneOverlay');
 }
-function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}function closeModal(id){document.getElementById(id).classList.remove('open');if(!document.querySelector('.overlay.open'))document.body.style.overflow=''}function outside(e,id){if(e.target.id===id)closeModal(id)}document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(x=>closeModal(x.id))});document.querySelectorAll('.section-head,.filters,.toolbar,.editorial,.footer').forEach(e=>e.classList.add('ms-scroll-reveal'));addHeroSnow();observeReveals();renderProducts();updateCount();refreshCatalogFromDb().then(()=>renderProducts());
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}function closeModal(id){if(id==='productOverlay'&&typeof window.__ms3dCleanup==='function'){window.__ms3dCleanup();window.__ms3dCleanup=null}document.getElementById(id).classList.remove('open');if(!document.querySelector('.overlay.open'))document.body.style.overflow=''}function outside(e,id){if(e.target.id===id)closeModal(id)}document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(x=>closeModal(x.id))});document.querySelectorAll('.section-head,.filters,.toolbar,.editorial,.footer').forEach(e=>e.classList.add('ms-scroll-reveal'));addHeroSnow();observeReveals();renderProducts();updateCount();refreshCatalogFromDb().then(()=>renderProducts());
 
 /* Winter Edition decorations */
 (function(){
@@ -693,7 +693,7 @@ sb.auth.onAuthStateChange((event,session)=>{
   const buttons=[];
   function mat(color,rough=.78,metal=0,extra={}){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,...extra})}
   function buildShoe(v){
-   if(shoe){scene.remove(shoe);shoe.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+   if(shoe){scene.remove(shoe);shoe.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}})}
    shoe=new THREE.Group();scene.add(shoe);
    const mUpper=mat(v.upper),mSole=mat(v.sole,.55),mAccent=mat(v.accent,.48),mRubber=mat('#080909',.92),mMesh=mat(v.layers[3],.96),mTongue=mat(v.layers[1],.9),mAir=mat(v.air,.22,0,{transparent:true,opacity:.72});
    function loft(name,sections,material,segments=48){
@@ -737,14 +737,14 @@ sb.auth.onAuthStateChange((event,session)=>{
   }
   function resize(){if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
   function updateCamera(){camera.position.set(zoom*Math.sin(phi)*Math.cos(theta),zoom*Math.sin(phi)*Math.sin(theta),zoom*Math.cos(phi));camera.lookAt(0,0,.45)}
-  function animate(){raf=requestAnimationFrame(animate);if(auto&&!drag)theta+=.0035;updateCamera();renderer.render(scene,camera)}
+  function animate(){if(!renderer)return;raf=requestAnimationFrame(animate);if(auto&&!drag)theta+=.0035;updateCamera();renderer.render(scene,camera)}
   function select(v){buttons.forEach((b,i)=>b.classList.toggle('active',variants[i]===v));buildShoe(v)}
   function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);controls.appendChild(b);return b}
   function init(three){
    THREE=three;
    scene=new THREE.Scene();scene.background=null;
    camera=new THREE.PerspectiveCamera(34,1,.1,100);
-   renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;stage.insertBefore(renderer.domElement,stage.firstChild);renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';
+   try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch(err){loader.textContent='3D НЕ ПОДДЕРЖИВАЕТСЯ ЭТИМ БРАУЗЕРОМ';status.textContent='Откройте каталог в актуальном Chrome или другом браузере с поддержкой WebGL.';return}renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;stage.insertBefore(renderer.domElement,stage.firstChild);renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';
    scene.add(new THREE.HemisphereLight(0xe7efff,0x28201b,2.1));
    const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(2,4,5);scene.add(key);
    const rim=new THREE.DirectionalLight(0x9bb8ff,1.8);rim.position.set(-3,1,-4);scene.add(rim);
@@ -760,7 +760,7 @@ sb.auth.onAuthStateChange((event,session)=>{
    el.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.009;phi=Math.max(.38,Math.min(1.48,phi+(e.clientY-lastY)*.009));lastX=e.clientX;lastY=e.clientY;auto=false;rotate.textContent='АВТОПОВОРОТ';rotate.setAttribute('aria-pressed','false')});
    el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointercancel',()=>drag=false);
    el.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(3.1,Math.min(8,zoom+e.deltaY*.004))},{passive:false});
-   resize();window.addEventListener('resize',resize);animate();
+   resize();window.addEventListener('resize',resize);window.__ms3dCleanup=()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);if(renderer){renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();renderer=null}scene=null;camera=null;shoe=null};animate();
   }
   const loader=document.createElement('div');loader.className='ms3d-loading';loader.textContent='СОЗДАЁМ 3D-СЦЕНУ…';stage.appendChild(loader);
   import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(THREE=>{loader.remove();init(THREE)}).catch(()=>{loader.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D-ДВИЖОК';status.textContent='Проверьте подключение к интернету и обновите страницу.'});
