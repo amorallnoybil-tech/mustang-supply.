@@ -741,14 +741,15 @@ sb.auth.onAuthStateChange((event,session)=>{
   function animate(){raf=requestAnimationFrame(animate);if(auto&&!drag)theta+=.0035;updateCamera();renderer.render(scene,camera)}
   function select(v){buttons.forEach((b,i)=>b.classList.toggle('active',variants[i]===v));buildShoe(v)}
   function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);controls.appendChild(b);return b}
-  function init(THREE){
+  function init(three){
+   THREE=three;
    scene=new THREE.Scene();scene.background=null;
    camera=new THREE.PerspectiveCamera(34,1,.1,100);
    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;stage.insertBefore(renderer.domElement,stage.firstChild);renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';
    scene.add(new THREE.HemisphereLight(0xe7efff,0x28201b,2.1));
    const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(2,4,5);scene.add(key);
    const rim=new THREE.DirectionalLight(0x9bb8ff,1.8);rim.position.set(-3,1,-4);scene.add(rim);
-   const floor=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshBasicMaterial({color:0x17191b,transparent:true,opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.z=-.02;scene.add(floor);
+   const floor=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshBasicMaterial({color:0x17191b,transparent:true,opacity:.5}));floor.position.z=-.02;scene.add(floor);
    variants.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v.label;b.addEventListener('click',()=>select(v));tabs.appendChild(b);buttons.push(b)});
    select(variants[0]);
    const rotate=button('ПАУЗА ВРАЩЕНИЯ',()=>{auto=!auto;rotate.textContent=auto?'ПАУЗА ВРАЩЕНИЯ':'АВТОПОВОРОТ';rotate.setAttribute('aria-pressed',String(auto))});rotate.setAttribute('aria-pressed','true');
