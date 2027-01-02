@@ -730,62 +730,7 @@ window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil
  };
 })();
 </script>
-/* Only display genuine GLB/GLTF assets. Never substitute primitive demo geometry for a real product. */
-window.MS_3D_MODELS=window.MS_3D_MODELS||{};
-window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil-tech/mustang-supply./main/assets/3d/nike-air-max-95-og-neon.gltf'};
-(function(){
- const originalOpenProduct=window.openProduct;
- if(typeof originalOpenProduct!=='function')return;
- window.openProduct=function(id){
-  originalOpenProduct(id);
-  const p=typeof productsData!=='undefined'&&productsData.find(x=>Number(x.id)===Number(id));
-  const host=document.getElementById('productGallery');
-  if(!p||!host)return;
-  const assets=window.MS_3D_MODELS[Number(id)]||{};
-  const modes=[['mannequin','НА МОДЕЛИ',assets.mannequin],['product','ОТДЕЛЬНО · 360°',assets.product]].filter(x=>typeof x[2]==='string'&&x[2].trim());
-  if(!modes.length){
-   const note=document.createElement('div');
-   note.className='ms3d-status';
-   note.innerHTML='<b>3D STUDIO / В РАЗРАБОТКЕ</b><br>Для этой модели пока нет настоящего 3D-файла. Сейчас показываем оригинальные фотографии товара — без поддельной 3D-заготовки.';
-   host.appendChild(note);
-   return;
-  }
-  const old=host.querySelector('.modal-image');
-  if(!old)return;
-  const wrap=document.createElement('div');wrap.className='ms3d-wrap';
-  const stage=document.createElement('div');stage.className='ms3d-stage';
-  const tabs=document.createElement('div');tabs.className='ms3d-tabs';
-  wrap.append(stage,tabs);old.replaceWith(wrap);
-  function render(mode){
-   const entry=modes.find(x=>x[0]===mode)||modes[0];
-   stage.replaceChildren();
-   const hint=document.createElement('span');hint.className='ms3d-hint';hint.textContent='ВРАЩАЙТЕ ПАЛЬЦЕМ · 360°';stage.appendChild(hint);
-   const viewer=document.createElement('model-viewer');
-   viewer.setAttribute('src',entry[2]);viewer.setAttribute('alt',p.brand+' '+p.name);
-   viewer.setAttribute('camera-controls','');viewer.setAttribute('touch-action','pan-y');
-   viewer.setAttribute('auto-rotate','');viewer.setAttribute('rotation-per-second','12deg');
-   viewer.setAttribute('shadow-intensity','1.15');viewer.setAttribute('environment-image','neutral');
-   viewer.setAttribute('exposure','1.15');viewer.setAttribute('interaction-prompt','auto');
-   viewer.setAttribute('camera-orbit','35deg 72deg 2.65m');
-   viewer.setAttribute('min-camera-orbit','auto 35deg 1.6m');
-   viewer.setAttribute('max-camera-orbit','auto 110deg 5m');
-   viewer.setAttribute('field-of-view','30deg');
-   viewer.setAttribute('disable-pan','');
-   const loading=document.createElement('div');loading.className='ms3d-hint';loading.textContent='ЗАГРУЗКА 3D-МОДЕЛИ…';loading.style.top='auto';loading.style.bottom='12px';
-   viewer.addEventListener('load',()=>loading.remove(),{once:true});
-   viewer.addEventListener('error',()=>{loading.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D-МОДЕЛЬ';},{once:true});
-   stage.appendChild(viewer);stage.appendChild(loading);
-   tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===entry[0]));
-  }
-  tabs.replaceChildren();
-  modes.forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.mode=key;b.addEventListener('click',()=>render(key));tabs.appendChild(b)});
-  if(!customElements.get('model-viewer')){
-   const loader=document.createElement('script');loader.type='module';loader.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js';document.head.appendChild(loader);
-  }
-  render(modes[0][0]);
- };
-})();
-</script>
+
 
 <style>
 
