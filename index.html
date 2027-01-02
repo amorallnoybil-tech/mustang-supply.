@@ -665,9 +665,9 @@ sb.auth.onAuthStateChange((event,session)=>{
 @media(prefers-reduced-motion:reduce){.ms3d-controls button,.ms3d-tabs button{transition:none}}
 </style>
 <script>
-/* Only display genuine GLB/GLTF assets. Never substitute primitive demo geometry for a real product. */
-window.MS_3D_MODELS=window.MS_3D_MODELS||{};
-window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil-tech/mustang-supply./main/assets/3d/nike-air-max-95-og-neon.gltf'};
+<script>
+/* MUSTANG SUPPLY — original procedural Air Max 95-inspired 3D studio model.
+   Geometry is authored for this storefront; it is not a scan or an official Nike asset. */
 (function(){
  const originalOpenProduct=window.openProduct;
  if(typeof originalOpenProduct!=='function')return;
@@ -675,58 +675,95 @@ window.MS_3D_MODELS[1]={product:'https://raw.githubusercontent.com/amorallnoybil
   originalOpenProduct(id);
   const p=typeof productsData!=='undefined'&&productsData.find(x=>Number(x.id)===Number(id));
   const host=document.getElementById('productGallery');
-  if(!p||!host)return;
-  const assets=window.MS_3D_MODELS[Number(id)]||{};
-  const modes=[['mannequin','НА МОДЕЛИ',assets.mannequin],['product','ОТДЕЛЬНО · 360°',assets.product]].filter(x=>typeof x[2]==='string'&&x[2].trim());
-  if(!modes.length){
-   const note=document.createElement('div');
-   note.className='ms3d-status';
-   note.innerHTML='<b>3D STUDIO / В РАЗРАБОТКЕ</b><br>Для этой модели пока нет настоящего 3D-файла. Сейчас показываем оригинальные фотографии товара — без поддельной 3D-заготовки.';
-   host.appendChild(note);return;
-  }
+  if(!p||!host||Number(id)!==1)return;
   const old=host.querySelector('.modal-image');if(!old)return;
   const wrap=document.createElement('div');wrap.className='ms3d-wrap';
   const stage=document.createElement('div');stage.className='ms3d-stage';
   const tabs=document.createElement('div');tabs.className='ms3d-tabs';
   const controls=document.createElement('div');controls.className='ms3d-controls';
-  wrap.append(stage,tabs,controls);old.replaceWith(wrap);
-  let viewer=null,rotating=true;
-  function control(label,action,pressed){
-   const b=document.createElement('button');b.type='button';b.textContent=label;
-   if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));
-   b.addEventListener('click',action);controls.appendChild(b);return b;
+  const status=document.createElement('div');status.className='ms3d-status';status.textContent='ОРИГИНАЛЬНАЯ ПРОЦЕДУРНАЯ 3D-МОДЕЛЬ · ПЕРЕТАСКИВАЙТЕ ДЛЯ ОБЗОРА';
+  wrap.append(stage,tabs,controls,status);old.replaceWith(wrap);
+  const hint=document.createElement('span');hint.className='ms3d-hint';hint.textContent='360° · ПЕРЕТАСКИВАЙТЕ ДЛЯ ПОВОРОТА · КОЛЁСИКОМ ИЛИ КНОПКАМИ — ЗУМ';
+  stage.appendChild(hint);
+  let renderer,scene,camera,shoe,raf=0,auto=true,zoom=5.1,drag=false,lastX=0,lastY=0,theta=-.45,phi=1.05;
+  const variants=[
+   {key:'neon',label:'OG NEON',upper:'#777b78',layers:['#8c918c','#626965','#a3a6a0','#414746','#242929'],accent:'#d7f000',sole:'#242929',air:'#d7f000'},
+   {key:'black',label:'TRIPLE BLACK',upper:'#202222',layers:['#303333','#181a1a','#3b3e3d','#111313','#090a0a'],accent:'#4b5050',sole:'#111313',air:'#353a39'},
+   {key:'orange',label:'BLACK / ORANGE',upper:'#252727',layers:['#363938','#202323','#444746','#171a19','#0c0e0e'],accent:'#ff5a0a',sole:'#111313',air:'#ff5a0a'}
+  ];
+  const buttons=[];
+  function mat(color,rough=.78,metal=0,extra={}){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,...extra})}
+  function buildShoe(v){
+   if(shoe){scene.remove(shoe);shoe.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+   shoe=new THREE.Group();scene.add(shoe);
+   const mUpper=mat(v.upper),mSole=mat(v.sole,.55),mAccent=mat(v.accent,.48),mRubber=mat('#080909',.92),mMesh=mat(v.layers[3],.96),mTongue=mat(v.layers[1],.9),mAir=mat(v.air,.22,0,{transparent:true,opacity:.72});
+   function loft(name,sections,material,segments=48){
+    const verts=[],idx=[];
+    sections.forEach(s=>{for(let j=0;j<segments;j++){const a=j/segments*Math.PI*2;verts.push(s.x,Math.cos(a)*s.w,s.z+Math.sin(a)*s.h)}});
+    for(let i=0;i<sections.length-1;i++)for(let j=0;j<segments;j++){const a=i*segments+j,b=i*segments+(j+1)%segments,c=(i+1)*segments+(j+1)%segments,d=(i+1)*segments+j;idx.push(a,b,d,b,c,d)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(idx);g.computeVertexNormals();const mesh=new THREE.Mesh(g,material);mesh.name=name;shoe.add(mesh);return mesh;
+   }
+   const xs=[-1.58,-1.42,-1.15,-.82,-.45,0,.42,.8,1.12,1.36,1.52];
+   const widths=[.34,.48,.52,.49,.46,.43,.42,.4,.36,.27,.08];
+   loft('rubber outsole',xs.map((x,i)=>({x,w:widths[i]+.025,h:.13,z:.13})),mRubber);
+   loft('midsole',xs.map((x,i)=>({x,w:widths[i]+.015,h:.16,z:.27})),mSole);
+   loft('upper',xs.map((x,i)=>({x,w:widths[i]*.91,h:[.28,.4,.48,.5,.48,.47,.48,.5,.47,.37,.12][i],z:[.55,.62,.67,.69,.7,.71,.73,.75,.74,.69,.59][i]})),mUpper);
+   // Five sculpted lateral/medial wave overlays characteristic of the 95 profile.
+   function tube(points,r,material,name){const curve=new THREE.CatmullRomCurve3(points.map(a=>new THREE.Vector3(...a)));const g=new THREE.TubeGeometry(curve,64,r,10,false);const o=new THREE.Mesh(g,material);o.name=name;shoe.add(o);return o}
+   for(let side of [-1,1]){
+    for(let k=0;k<4;k++){
+     const z=.48+k*.105,offset=k*.055;
+     const pts=[[-1.35,side*(.36+offset),z-.03],[-.98,side*(.49-offset*.25),z+.015],[-.48,side*(.49-offset*.25),z+.055],[.05,side*(.45-offset*.2),z+.07],[.58,side*(.43-offset*.2),z+.035],[1.08,side*.35,z-.025],[1.34,side*.22,z-.08]];
+     tube(pts,.045,v.layers[k], 'layer '+k);
+    }
+    // Mesh side panel and heel reinforcement.
+    tube([[-1.42,side*.28,.55],[-1.25,side*.43,.73],[-.95,side*.48,.82],[-.55,side*.43,.84]],.035,mMesh,'mesh panel');
+    tube([[-1.48,side*.18,.48],[-1.38,side*.39,.72],[-1.16,side*.46,.82]],.055,mAccent,'heel detail');
+    // Visible air windows in the midsole.
+    for(let i=0;i<3;i++){const pod=new THREE.Mesh(new THREE.SphereGeometry(.105,20,14),mAir);pod.scale.set(1,.42,.68);pod.position.set(-.68+i*.34,side*.43,.29);shoe.add(pod);const rim=new THREE.Mesh(new THREE.TorusGeometry(.105,.018,8,24),mAccent);rim.rotation.y=Math.PI/2;rim.scale.set(1,.68,1);rim.position.copy(pod.position);shoe.add(rim)}
+   }
+   // Tongue, lace bed, laces and eyelets.
+   const tongue=new THREE.Mesh(new THREE.BoxGeometry(.72,.42,.13),mTongue);tongue.position.set(-.05,0,.91);tongue.rotation.y=-.08;shoe.add(tongue);
+   const laceMat=mat('#d4d4d0',.88),eyeMat=mat(v.accent,.35,.25);
+   for(let i=0;i<6;i++){
+    const x=-.78+i*.22,z=.86+(i*.012);
+    for(let side of [-1,1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,12,8),eyeMat);eye.position.set(x,side*.18,z+.025);eye.scale.set(1,.5,.7);shoe.add(eye)}
+    tube([[x,-.18,z+.04],[x+.075,0,z+.105],[x,.18,z+.04]],.018,laceMat,'lace');
+   }
+   // Heel pull tab and subtle stitched seams.
+   tube([[-1.43,-.13,.78],[-1.5,0,1.02],[-1.43,.13,.78]],.035,mAccent,'heel pull');
+   // Raised toe bumper and small embossed side mark (non-logo).
+   tube([[.82,-.3,.49],[1.12,-.25,.48],[1.38,-.12,.43]],.025,mAccent,'toe seam');
+   shoe.rotation.z=.025;shoe.rotation.x=.02;
   }
-  function render(mode){
-   const entry=modes.find(x=>x[0]===mode)||modes[0];
-   stage.replaceChildren();controls.replaceChildren();viewer=null;rotating=true;
-   const hint=document.createElement('span');hint.className='ms3d-hint';hint.textContent='ПЕРЕТАСКИВАЙТЕ ДЛЯ ОБЗОРА · СВЕДИТЕ ПАЛЬЦЫ ДЛЯ ЗУМА';
-   const loading=document.createElement('div');loading.className='ms3d-loading';loading.textContent='ЗАГРУЗКА 3D-МОДЕЛИ…';
-   const model=document.createElement('model-viewer');
-   model.setAttribute('src',entry[2]);model.setAttribute('alt',p.brand+' '+p.name+' — интерактивная 3D-модель');
-   model.setAttribute('camera-controls','');model.setAttribute('touch-action','pan-y');
-   model.setAttribute('auto-rotate','');model.setAttribute('rotation-per-second','18deg');
-   model.setAttribute('shadow-intensity','1.1');model.setAttribute('environment-image','neutral');
-   model.setAttribute('exposure','1.05');model.setAttribute('interaction-prompt','auto');
-   model.setAttribute('camera-orbit','35deg 72deg 2.65m');
-   model.setAttribute('min-camera-orbit','auto 25deg 1.35m');
-   model.setAttribute('max-camera-orbit','auto 115deg 5m');
-   model.setAttribute('field-of-view','30deg');model.setAttribute('disable-pan','');
-   model.addEventListener('load',()=>{loading.hidden=true;}, {once:true});
-   model.addEventListener('error',()=>{loading.textContent='ОШИБКА ЗАГРУЗКИ · ПРОВЕРЬТЕ ПОДКЛЮЧЕНИЕ';}, {once:true});
-   model.addEventListener('camera-change',()=>{loading.hidden=true;});
-   stage.append(hint,model,loading);viewer=model;
-   const rotate=control('ПАУЗА ВРАЩЕНИЯ',()=>{rotating=!rotating;if(rotating){viewer.setAttribute('auto-rotate','');rotate.textContent='ПАУЗА ВРАЩЕНИЯ'}else{viewer.removeAttribute('auto-rotate');rotate.textContent='АВТОПОВОРОТ'}rotate.setAttribute('aria-pressed',String(rotating))},true);
-   control('− УМЕНЬШИТЬ',()=>viewer&&viewer.zoom(1.18));
-   control('+ ПРИБЛИЗИТЬ',()=>viewer&&viewer.zoom(.84));
-   control('СБРОСИТЬ ВИД',()=>{if(!viewer)return;viewer.setAttribute('camera-orbit','35deg 72deg 2.65m');viewer.setAttribute('field-of-view','30deg');});
-   tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===entry[0]));
+  function resize(){if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  function updateCamera(){camera.position.set(zoom*Math.sin(phi)*Math.cos(theta),zoom*Math.sin(phi)*Math.sin(theta),zoom*Math.cos(phi));camera.lookAt(0,0,.45)}
+  function animate(){raf=requestAnimationFrame(animate);if(auto&&!drag)theta+=.0035;updateCamera();renderer.render(scene,camera)}
+  function select(v){buttons.forEach((b,i)=>b.classList.toggle('active',variants[i]===v));buildShoe(v)}
+  function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);controls.appendChild(b);return b}
+  function init(THREE){
+   scene=new THREE.Scene();scene.background=null;
+   camera=new THREE.PerspectiveCamera(34,1,.1,100);
+   renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;stage.insertBefore(renderer.domElement,stage.firstChild);renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';
+   scene.add(new THREE.HemisphereLight(0xe7efff,0x28201b,2.1));
+   const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(2,4,5);scene.add(key);
+   const rim=new THREE.DirectionalLight(0x9bb8ff,1.8);rim.position.set(-3,1,-4);scene.add(rim);
+   const floor=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshBasicMaterial({color:0x17191b,transparent:true,opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.z=-.02;scene.add(floor);
+   variants.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v.label;b.addEventListener('click',()=>select(v));tabs.appendChild(b);buttons.push(b)});
+   select(variants[0]);
+   const rotate=button('ПАУЗА ВРАЩЕНИЯ',()=>{auto=!auto;rotate.textContent=auto?'ПАУЗА ВРАЩЕНИЯ':'АВТОПОВОРОТ';rotate.setAttribute('aria-pressed',String(auto))});rotate.setAttribute('aria-pressed','true');
+   button('− УМЕНЬШИТЬ',()=>{zoom=Math.min(7.5,zoom+.35)});
+   button('+ ПРИБЛИЗИТЬ',()=>{zoom=Math.max(3.4,zoom-.35)});
+   button('СБРОСИТЬ ВИД',()=>{theta=-.45;phi=1.05;zoom=5.1;auto=true;rotate.textContent='ПАУЗА ВРАЩЕНИЯ';rotate.setAttribute('aria-pressed','true')});
+   const el=renderer.domElement;
+   el.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId)});
+   el.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.009;phi=Math.max(.38,Math.min(1.48,phi+(e.clientY-lastY)*.009));lastX=e.clientX;lastY=e.clientY;auto=false;rotate.textContent='АВТОПОВОРОТ';rotate.setAttribute('aria-pressed','false')});
+   el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointercancel',()=>drag=false);
+   el.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(3.1,Math.min(8,zoom+e.deltaY*.004))},{passive:false});
+   resize();window.addEventListener('resize',resize);animate();
   }
-  tabs.replaceChildren();
-  modes.forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.mode=key;b.addEventListener('click',()=>render(key));tabs.appendChild(b)});
-  if(!customElements.get('model-viewer')){
-   const loader=document.createElement('script');loader.type='module';loader.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js';document.head.appendChild(loader);
-  }
-  render(modes[0][0]);
+  const loader=document.createElement('div');loader.className='ms3d-loading';loader.textContent='СОЗДАЁМ 3D-СЦЕНУ…';stage.appendChild(loader);
+  import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(THREE=>{loader.remove();init(THREE)}).catch(()=>{loader.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D-ДВИЖОК';status.textContent='Проверьте подключение к интернету и обновите страницу.'});
  };
 })();
 </script>
