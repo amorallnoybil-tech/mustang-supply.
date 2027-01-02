@@ -760,10 +760,12 @@ sb.auth.onAuthStateChange((event,session)=>{
    el.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.009;phi=Math.max(.38,Math.min(1.48,phi+(e.clientY-lastY)*.009));lastX=e.clientX;lastY=e.clientY;auto=false;rotate.textContent='АВТОПОВОРОТ';rotate.setAttribute('aria-pressed','false')});
    el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointercancel',()=>drag=false);
    el.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(3.1,Math.min(8,zoom+e.deltaY*.004))},{passive:false});
-   resize();window.addEventListener('resize',resize);window.__ms3dCleanup=()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);if(renderer){renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();renderer=null}scene=null;camera=null;shoe=null};animate();
+   resize();window.addEventListener('resize',resize);animate();
   }
+  let disposed=false;
+  window.__ms3dCleanup=()=>{disposed=true;if(raf)cancelAnimationFrame(raf);window.removeEventListener('resize',resize);if(renderer){renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();renderer=null}scene=null;camera=null;shoe=null};
   const loader=document.createElement('div');loader.className='ms3d-loading';loader.textContent='СОЗДАЁМ 3D-СЦЕНУ…';stage.appendChild(loader);
-  import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(THREE=>{loader.remove();init(THREE)}).catch(()=>{loader.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D-ДВИЖОК';status.textContent='Проверьте подключение к интернету и обновите страницу.'});
+  import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(THREE=>{if(disposed)return;loader.remove();init(THREE)}).catch(()=>{if(disposed)return;loader.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D-ДВИЖОК';status.textContent='Проверьте подключение к интернету и обновите страницу.'});
  };
 })();
 </script>
